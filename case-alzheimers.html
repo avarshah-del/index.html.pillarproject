@@ -107,8 +107,9 @@
         .hotspot { cursor: pointer; z-index: 10; background: none; border: 0; padding: 8px; }
         .pulse-dot { width: 20px; height: 20px; background-color: #FFD700; border-radius: 50%; box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); animation: pulse 2s infinite; display: block; }
         .hotspot:hover .pulse-dot, .hotspot.is-open .pulse-dot { background-color: #66FCF1; box-shadow: 0 0 0 0 rgba(102, 252, 241, 0.7); }
-        .tooltip { visibility: hidden; width: 250px; background-color: rgba(5, 11, 20, 0.95); color: #66FCF1; text-align: left; border: 1px solid #66FCF1; border-radius: 6px; padding: 15px; position: absolute; z-index: 100; bottom: 125%; left: 50%; margin-left: -125px; opacity: 0; transition: opacity 0.3s; box-shadow: 0 0 15px rgba(102, 252, 241, 0.3); }
+        .tooltip { visibility: hidden; width: 250px; background-color: rgba(5, 11, 20, 0.95); color: #66FCF1; text-align: left; border: 1px solid #66FCF1; border-radius: 6px; padding: 15px; position: absolute; z-index: 100; bottom: 125%; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.3s; box-shadow: 0 0 15px rgba(102, 252, 241, 0.3); }
         .hotspot:hover .tooltip, .hotspot:focus-visible .tooltip, .hotspot.is-open .tooltip { visibility: visible; opacity: 1; }
+        .map-readout { display: none; }
         .tip-copy { font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: #e0e0e0; }
         @media (prefers-reduced-motion: reduce) {
             .pulse-dot { animation: none; }
@@ -161,7 +162,22 @@
             .cta-btn { margin-right: 8px; }
             .brain-map-container { height: 340px !important; max-width: 100%; overflow: visible; }
             .top-bar { font-size: 15px; }
-            .tooltip { width: min(220px, 70vw); }
+            .brain-map-container .tooltip { display: none; }
+            .map-readout {
+                display: block;
+                width: 100%;
+                max-width: 800px;
+                margin: 16px auto 0;
+                box-sizing: border-box;
+                text-align: left;
+                background: rgba(5, 11, 20, 0.95);
+                color: #66FCF1;
+                border: 1px solid #66FCF1;
+                border-radius: 6px;
+                padding: 15px;
+                box-shadow: 0 0 15px rgba(102, 252, 241, 0.3);
+            }
+            .map-readout[hidden] { display: none; }
             section h2.spy-font { display: block !important; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
             .hof-section { padding: 36px 16px 16px; }
             .hof-section h2 { font-size: 1.55rem; }
@@ -377,7 +393,7 @@
     </section>
 
     <div class="endorsement spy-font">
-        <p>Endorsed by Teepa Snow and Illana Raia. Collaborated with Lori La Bey, HFC, Alice-Kate Lamb, and Anke Hoffman.</p>
+        <p>Endorsed by Teepa Snow and Illana Raia. Collaborated with Lori La Bey, HFC, Alice-Kate Lamb, and Anke Hofmann.</p>
     </div>
 
     <!-- Interactive Brain Map Section -->
@@ -425,6 +441,7 @@
                 </span>
             </button>
         </div>
+        <div id="map-readout" class="map-readout spy-font" role="status" aria-live="polite" hidden></div>
     </section>
 
     <!-- NEW: Portal Links to Rec Room & Parent Guide -->
@@ -519,6 +536,19 @@
             btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             btn.textContent = open ? 'CLOSE' : 'MENU';
         }
+        var mapReadout = document.getElementById('map-readout');
+        var mapNarrow = window.matchMedia('(max-width: 900px)');
+        function showMapReadout(btn, open) {
+            if (!mapReadout || !mapNarrow.matches) return;
+            if (open) {
+                var tip = btn.querySelector('.tooltip');
+                mapReadout.innerHTML = tip ? tip.innerHTML : '';
+                mapReadout.hidden = false;
+            } else {
+                mapReadout.innerHTML = '';
+                mapReadout.hidden = true;
+            }
+        }
         document.querySelectorAll('.hotspot').forEach(function (btn) {
             btn.addEventListener('click', function () {
                 var open = btn.classList.toggle('is-open');
@@ -529,6 +559,7 @@
                         other.setAttribute('aria-expanded', 'false');
                     }
                 });
+                showMapReadout(btn, open);
             });
         });
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
