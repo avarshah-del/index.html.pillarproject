@@ -88,6 +88,22 @@
             outline-offset: 3px;
         }
         #parent-updates [data-signup-status]:empty { display: none; }
+        .heard-on {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.35rem 0;
+            margin: 0.35rem 0 0;
+            padding: 0;
+        }
+        .heard-on li { display: inline-flex; align-items: center; }
+        .heard-on li:not(:last-child)::after {
+            content: "·";
+            color: #9333ea;
+            padding: 0 0.7rem;
+        }
         #parent-updates .is-pending,
         #parent-updates .is-success,
         #parent-updates .is-error {
@@ -197,13 +213,20 @@
     </section>
 
     <!-- Trust & Partnership Bar -->
-    <div class="bg-white border-y border-slate-200 py-6">
-        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-center items-center gap-8 text-slate-500 font-semibold text-sm uppercase tracking-wider">
-            <span>In Partnership With: Brandywine Living</span>
-            <span class="hidden md:inline text-pillar">•</span>
-            <span>As Heard On: Reading With Your Kids</span>
-            <span class="hidden md:inline text-pillar">•</span>
-            <span>Est. 2024</span>
+    <div id="as-heard-on" class="bg-white border-y border-slate-200 py-6">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col items-center gap-4 text-center text-slate-500 font-semibold text-sm uppercase tracking-wider">
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-8">
+                <span>In Partnership With: Brandywine Living</span>
+                <span class="hidden sm:inline text-pillar" aria-hidden="true">•</span>
+                <span>Est. 2024</span>
+            </div>
+            <p class="uppercase tracking-wider">As Heard On</p>
+            <ul class="heard-on max-w-4xl normal-case tracking-normal">
+                <li>Reading With Your Kids podcast</li>
+                <li><a href="https://alzheimersspeaks.com/bridging-the-dementia-generation-gap-the-pillar-project/" target="_blank" rel="noopener" class="text-pillar hover:text-pillar-dark underline underline-offset-4">Alzheimer's Speaks with Lori La Bey</a></li>
+                <li><a href="https://www.etregirls.com/the-epic-mentor-newsletter/from-mic-drop-to-book-launch-when-a-ted-ed-talk-becomes-a-book-two-weeks-later" target="_blank" rel="noopener" class="text-pillar hover:text-pillar-dark underline underline-offset-4">The Epic Mentor Guide newsletter</a></li>
+                <li><a href="https://www.youtube.com/watch?v=rHwoYGU_3UA" target="_blank" rel="noopener" class="text-pillar hover:text-pillar-dark underline underline-offset-4">TED-Ed</a></li>
+            </ul>
         </div>
     </div>
 
@@ -230,7 +253,7 @@
     </section>
 
     <!-- Quick Book Promo -->
-    <section class="py-20 bg-pillar-dark text-white text-center">
+    <section id="case-alzheimers" class="py-20 bg-pillar-dark text-white text-center">
         <div class="max-w-4xl mx-auto px-4">
             <span class="uppercase tracking-widest text-pillar-light font-bold text-sm mb-2 block">Available Now</span>
             <h2 class="font-heading text-4xl mb-6">Case Alzheimer's: A Brain HQ Mystery</h2>
@@ -238,12 +261,76 @@
                 Written for ages 6–12. Join Agent H.M. on a spy adventure inside the brain to learn how memories work and how to show empathy to loved ones.
             </p>
             <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://www.amazon.com/dp/B0HS4D51WL" target="_blank" rel="noopener" class="inline-block bg-yellow-400 text-slate-900 px-8 py-3 rounded-full font-bold hover:bg-yellow-300 transition shadow-lg hover:-translate-y-1">Buy on Amazon</a>
                 <a href="book.html" class="inline-block bg-yellow-400 text-slate-900 px-8 py-3 rounded-full font-bold hover:bg-yellow-300 transition shadow-lg hover:-translate-y-1">Get the Book</a>
                 <a href="case-alzheimers.html" class="inline-block bg-white text-pillar-dark px-8 py-3 rounded-full font-bold hover:bg-slate-100 transition shadow-lg hover:-translate-y-1">Enter Brain HQ</a>
             </div>
             <p class="mt-6 text-base text-slate-200 max-w-2xl mx-auto">
                 The word list — each story word beside its science word — is in the <a href="parent-guide.html#glossary" class="text-white font-semibold underline">Parent Guide glossary</a>.
             </p>
+        </div>
+    </section>
+
+    <section id="recent-visits" class="py-20 bg-white px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-center text-sm font-bold uppercase tracking-widest text-pillar mb-3">Livingston, NJ · November 2026</p>
+            <h2 class="font-heading text-4xl text-center text-slate-900 mb-6">Recent visits</h2>
+            <p class="text-center text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto mb-10">
+                The morning before Thanksgiving break, Ava read <em>Case Alzheimer's</em> to four 6th grade classes at Mount Pleasant Middle School in Livingston, NJ. After the book, each class did a hands-on brain-parts activity.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <figure class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
+                    <img src="mpms-reading-1.jpg" alt="Ava presenting the Brain HQ slide to a 6th grade class" width="1280" height="960" loading="lazy" class="w-full h-auto">
+                    <figcaption class="px-4 py-3 text-sm text-slate-600">Ava presenting the Brain HQ slide to a 6th grade class.</figcaption>
+                </figure>
+                <figure class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
+                    <img src="mpms-reading-2.jpg" alt="Ava starting the Case Alzheimer's reading in a 6th grade classroom" width="960" height="960" loading="lazy" class="w-full h-auto">
+                    <figcaption class="px-4 py-3 text-sm text-slate-600">Ava starting the Case Alzheimer's reading in a 6th grade classroom.</figcaption>
+                </figure>
+                <figure class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
+                    <img src="mpms-reading-3.jpg" alt="Ava reading Case Alzheimer's aloud to a 6th grade class" width="960" height="1280" loading="lazy" class="w-full h-auto">
+                    <figcaption class="px-4 py-3 text-sm text-slate-600">Ava reading Case Alzheimer's aloud to a 6th grade class.</figcaption>
+                </figure>
+                <figure class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
+                    <img src="mpms-reading-4.jpg" alt="Ava and a co-presenter leading a hands-on brain-parts activity with a 6th grade class" width="960" height="1280" loading="lazy" class="w-full h-auto">
+                    <figcaption class="px-4 py-3 text-sm text-slate-600">Ava and a co-presenter leading a hands-on brain-parts activity with a 6th grade class.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="book-a-reading" class="py-20 bg-pillar-light px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="font-heading text-4xl text-slate-900 mb-4">Book a reading</h2>
+            <p class="text-lg text-slate-700 leading-relaxed mb-8">
+                Teachers and librarians can book a visit for grades 3–6. A visit includes the reading of <em>Case Alzheimer's</em>, a hands-on brain activity, and a spy worksheet.
+            </p>
+            <a href="mailto:contactpillarproject@gmail.com?subject=Book%20a%20Case%20Alzheimer%27s%20reading" class="inline-block bg-pillar text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-pillar-dark transition shadow-lg">Book a reading</a>
+            <p class="mt-4 text-sm text-slate-600">contactpillarproject@gmail.com</p>
+        </div>
+    </section>
+
+    <section id="classroom-resources" class="py-20 bg-slate-50 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="font-heading text-4xl text-center text-slate-900 mb-4">Free classroom resources</h2>
+            <p class="text-center text-lg text-slate-600 leading-relaxed mb-8">
+                For a grades 3–6 visit. The one-period classroom flow is on the <a href="educators.html" class="text-pillar font-semibold hover:underline">educators page</a>.
+            </p>
+            <ul class="space-y-4">
+                <li class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                    <h3 class="font-heading text-xl text-slate-900 mb-2">Spy worksheet</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">The mission packet: a debrief, a memory sketch, and a brain-parts page to print for class.</p>
+                    <a href="mission-packet.pdf" class="inline-block bg-pillar text-white px-6 py-3 rounded-full font-bold hover:bg-pillar-dark transition shadow-md">Download the spy worksheet</a>
+                </li>
+                <li class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                    <h3 class="font-heading text-xl text-slate-900 mb-2">Brain papercraft</h3>
+                    <p class="text-slate-600 leading-relaxed">Not posted on this site yet.</p>
+                </li>
+                <li class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                    <h3 class="font-heading text-xl text-slate-900 mb-2">Agent Training Zone <span class="ml-2 align-middle inline-block bg-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Coming soon</span></h3>
+                    <p class="text-slate-600 leading-relaxed">Still in reviewer preview.</p>
+                </li>
+            </ul>
         </div>
     </section>
 
@@ -265,7 +352,7 @@
     <section id="partners" class="py-20 bg-slate-100 border-t border-slate-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="font-heading text-4xl text-center text-slate-900 mb-6">Endorsements and collaborations</h2>
-            <p class="text-center text-slate-600 mb-12 max-w-3xl mx-auto">Teepa Snow and Illana Raia formally endorsed <em>Case Alzheimer's</em>. Lori La Bey collaborated with the project. The Alzheimer's Association link is a public resource for families, not a partnership.</p>
+            <p class="text-center text-slate-600 mb-12 max-w-3xl mx-auto">Teepa Snow and Illana Raia formally endorsed <em>Case Alzheimer's</em>. Lori La Bey collaborated with the project.</p>
             <div class="grid md:grid-cols-3 gap-6">
                 <a href="https://teepasnow.com/" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-slate-200 transition duration-300 hover:-translate-y-2">
                     <p class="text-sm font-bold uppercase tracking-widest text-pillar mb-2">Endorsed the book</p>
@@ -283,7 +370,7 @@
                     <p class="text-slate-600">Dementia Map.</p>
                 </a>
             </div>
-            <p class="text-center text-slate-600 mt-10 max-w-3xl mx-auto">The project has also collaborated with <a href="https://wearehfc.org/team/" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">HFC (Hilarity for Charity)</a>, <a href="https://litlitpublishing.com/about" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">Alice-Kate Lamb</a>, and <a href="https://www.imdb.com/name/nm6214398/" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">Anke Hofmann</a>. Families who need support can use the <a href="https://www.alz.org/" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">Alzheimer's Association</a> helpline and local groups.</p>
+            <p class="text-center text-slate-600 mt-10 max-w-3xl mx-auto">The project has also collaborated with <a href="https://wearehfc.org/team/" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">HFC (Hilarity for Charity)</a>, <a href="https://litlitpublishing.com/about" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">Alice-Kate Lamb</a>, and <a href="https://www.imdb.com/name/nm6214398/" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">Anke Hofmann</a>. Families who need support can use the <a href="https://www.alz.org/" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">Alzheimer's Association</a> helpline and local groups. <span class="block text-xs text-slate-500 mt-2">The Alzheimer's Association link is a public resource for families, not a partnership.</span></p>
         </div>
     </section>
 
