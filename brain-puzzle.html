@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Puzzle | Agent Training Zone</title>
+    <meta name="description" content="Put the brain back together. Ten levels for ages 6 to 12, from the Case Alzheimer's training zone.">
+    <link rel="icon" href="favicon-hq.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #66FCF1; --green: #39FF14; --gold: #FFD700; --ink: #1c140f; --paper: #f4efe4; --pink: #FF007F; }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; max-width: 100%; overflow-x: hidden; }
+        body { min-height: 100vh; background: #050b14; color: #fff; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+        body.is-dragging { overflow: hidden; touch-action: none; }
+        .spy { font-family: "Share Tech Mono", ui-monospace, monospace; letter-spacing: 1px; text-transform: uppercase; }
+        .kid { font-family: Fredoka, ui-rounded, sans-serif; }
+        header { padding: 12px 14px; border-bottom: 2px solid var(--neon); display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: space-between; align-items: center; background: rgba(5,11,20,0.95); }
+        header a { color: #fff; text-decoration: none; padding: 8px 0; }
+        .brand { color: var(--neon); }
+        main { width: min(980px, 100%); margin: 0 auto; padding: 16px 14px 40px; }
+        h1 { color: var(--neon); font-size: clamp(1.4rem, 5vw, 2rem); margin: 8px 0; }
+        .lede { color: #d5dde8; font-size: 1.05rem; line-height: 1.45; }
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+        .pill { border: 1px solid rgba(102,252,241,0.45); border-radius: 999px; padding: 8px 12px; color: var(--gold); }
+        .banner { background: rgba(255,215,0,0.12); border: 1px solid var(--gold); border-radius: 12px; padding: 10px 12px; }
+        .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+        .level {
+            min-height: 88px; text-align: left; background: rgba(10,25,47,0.9); color: #fff;
+            border: 2px solid rgba(102,252,241,0.4); border-radius: 14px; padding: 12px; cursor: pointer; font: inherit;
+        }
+        .level strong { display: block; font-size: 1.05rem; }
+        .level:disabled { opacity: 0.5; cursor: not-allowed; }
+        .level.is-cleared { border-color: var(--green); }
+        .help { color: #d5dde8; font-size: 1rem; line-height: 1.4; }
+        .board-wrap { position: relative; width: 100%; margin: 10px 0; touch-action: none; }
+        .board-wrap svg { width: 100%; height: auto; display: block; }
+        .slot, .weed {
+            position: absolute; transform: translate(-50%, -50%); min-width: 64px; min-height: 64px;
+            border-radius: 16px; border: 3px dashed #1c140f; background: rgba(244,239,228,0.92); color: #1c140f;
+            font-family: Fredoka, sans-serif; font-size: 0.78rem; line-height: 1.15; padding: 4px; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; touch-action: none;
+        }
+        .slot.is-filled { border-style: solid; background: #b7e38b; }
+        .slot.bad, .piece.bad { animation: shake 0.35s linear; }
+        .slot svg, .piece svg, .weed svg { width: 36px; height: 36px; }
+        .weed { background: rgba(244, 239, 228, 0.94); border: 3px solid #1c140f; border-radius: 50%; min-width: 56px; min-height: 56px; }
+        .weed.is-gone { visibility: hidden; }
+        .row-board { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 8px 0; }
+        .row-board .slot { position: static; transform: none; width: 30%; min-width: 96px; min-height: 84px; }
+        .tray { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+        .piece {
+            flex: 1 1 140px; min-height: 64px; max-width: 100%; display: flex; align-items: center; gap: 8px;
+            background: #f4efe4; color: #1c140f; border: 3px solid #1c140f; border-radius: 14px; padding: 8px 10px;
+            font-family: Fredoka, sans-serif; font-size: 1rem; cursor: grab; touch-action: none; text-align: left;
+        }
+        .piece.is-picked { outline: 3px solid var(--gold); }
+        .piece.is-source-hidden { visibility: hidden; }
+        .piece svg { width: 42px; height: 42px; flex: 0 0 auto; }
+        .drag-ghost { pointer-events: none; position: fixed; z-index: 50; width: 160px; margin: 0; }
+        .match-col { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        @media (min-width: 700px) {
+            .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        }
+        .match-btn {
+            width: 100%; min-height: 56px; border-radius: 12px; border: 2px solid var(--neon); background: rgba(5,11,20,0.8);
+            color: #fff; font-family: Fredoka, sans-serif; font-size: 1.02rem; text-align: left; padding: 10px 12px; cursor: pointer;
+        }
+        .match-btn.is-picked { outline: 3px solid var(--gold); }
+        .match-btn.is-locked { border-color: var(--green); color: var(--green); }
+        .spy-btn {
+            min-height: 48px; padding: 12px 14px; border-radius: 10px; border: 2px solid var(--neon); background: transparent;
+            color: var(--neon); font-family: "Share Tech Mono", monospace; letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+        }
+        .spy-btn.solid { background: var(--neon); color: #050b14; font-weight: 700; }
+        #level-card {
+            width: min(560px, calc(100vw - 24px)); max-height: min(82vh, 680px); overflow: auto;
+            border: 4px solid #1c140f; border-radius: 18px; background: var(--paper); color: #1c140f; padding: 16px;
+        }
+        #level-card::backdrop { background: rgba(12,10,8,0.72); }
+        #level-card h2, #level-card p { font-family: Fredoka, sans-serif; }
+        #level-card h2 { margin: 0 0 8px; font-size: 1.5rem; }
+        #level-card p { font-size: 1.05rem; line-height: 1.45; }
+        .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .card-actions button { min-height: 48px; border-radius: 10px; border: 3px solid #1c140f; background: #1c140f; color: #f7f3ea; font-family: Fredoka, sans-serif; font-size: 1rem; padding: 10px 12px; cursor: pointer; }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        [hidden] { display: none !important; }
+        footer { text-align: center; color: var(--neon); font-size: 0.78rem; padding: 12px; }
+        footer a { color: var(--gold); margin: 0 6px; }
+        @keyframes shake { 25% { transform: translate(-50%, -50%) translateX(-4px); } 75% { transform: translate(-50%, -50%) translateX(4px); } }
+        .row-board .slot.bad { animation-name: shakeRow; }
+        @keyframes shakeRow { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+        @media (max-width: 420px) { .piece { flex-basis: 100%; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand spy">BRAIN HQ // BRAIN PUZZLE</div>
+        <a class="spy" id="back-defense" href="training-zone.html">DEFENSE SIMULATOR</a>
+    </header>
+    <main>
+        <p id="preview-banner" class="banner kid" hidden><strong>PREVIEW.</strong> Levels reset when you leave. Nothing is saved.</p>
+        <h1 class="spy">Put the brain back together</h1>
+        <p class="lede kid">Ten cases, from one piece to a mixed rebuild. Book names sit beside the science names.</p>
+        <div class="pills">
+            <div class="pill kid" id="clear-line">Cleared 0/10</div>
+            <div class="pill kid" id="xp-line">XP</div>
+        </div>
+        <p id="live" class="sr-only" aria-live="polite"></p>
+        <section id="puzzle-select" aria-label="Level select"></section>
+        <section id="puzzle-play" hidden>
+            <p class="spy" id="level-kicker" style="color: var(--gold); margin: 0;"></p>
+            <h2 class="kid" id="level-title"></h2>
+            <p class="kid help" id="level-goal"></p>
+            <p class="kid help" id="level-help"></p>
+            <p class="kid" id="star-time" hidden></p>
+            <div id="board"></div>
+            <div id="tray" class="tray"></div>
+            <button type="button" class="spy-btn" id="back-select">Level select</button>
+        </section>
+    </main>
+    <footer class="spy">
+        <a href="training-zone.html">TRAINING ZONE</a>
+        <a href="sources.html">SOURCES</a>
+        <a href="privacy.html">PRIVACY</a>
+    </footer>
+    <dialog id="level-card" aria-labelledby="card-heading">
+        <h2 id="card-heading"></h2>
+        <p id="card-stars"></p>
+        <p id="card-xp"></p>
+        <p id="card-fact"></p>
+        <div class="card-actions">
+            <button type="button" id="card-next">Next level</button>
+            <button type="button" id="card-select">Level select</button>
+        </div>
+    </dialog>
+    <script src="brain-art.js"></script>
+    <script src="hq-progress.js"></script>
+    <script src="brain-puzzle.js"></script>
+</body>
+</html>
