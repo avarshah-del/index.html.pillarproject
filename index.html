@@ -99,6 +99,32 @@
             font-size: 1.08rem;
             line-height: 1.5;
         }
+        .signup-zone {
+            margin: 0 0 0.9rem;
+            color: #fff;
+            font-size: 1.02rem;
+            line-height: 1.45;
+        }
+        .signup-zone a {
+            color: #fff;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        #signup select {
+            display: block;
+            width: 100%;
+            min-height: 2.85rem;
+            border: 0;
+            border-radius: 0.85rem;
+            background: #fff;
+            color: #0f172a;
+            padding: 0.55rem 1rem;
+            font-size: 1rem;
+        }
+        #signup .signup-heard { margin-top: 0.35rem; }
+        #signup .signup-heard label { display: block; margin-bottom: 0.4rem; }
+        #signup .signup-heard-other { margin-top: 0.55rem; min-height: 2.85rem; border-radius: 0.85rem; }
         .signup-form { position: relative; margin: 0; }
         .signup-primary {
             display: grid;
@@ -392,6 +418,7 @@
                     <p class="signup-lead">Free activities, visit news, and Alzheimer's tips for your family. Occasional emails, sent by hand. No account.</p>
                 </div>
                 <form class="signup-form" data-parent-signup data-page="Home" novalidate>
+                    <p class="signup-zone">Try the <a href="training-zone.html">Agent Training Zone</a> with your kids.</p>
                     <div class="signup-primary">
                         <p id="signup-status" data-signup-status role="status" aria-live="polite" tabindex="-1" class="is-pending">Sign-ups open soon</p>
                         <div data-signup-fields>
@@ -418,7 +445,28 @@
                                         <input type="checkbox" name="interests" value="Case Alzheimer's book news">
                                         <span>Case Alzheimer's book news</span>
                                     </label>
+                                    <label class="signup-choice">
+                                        <input type="checkbox" name="interests" value="Agent Training Zone missions">
+                                        <span>Tell me about new Agent Training Zone missions</span>
+                                    </label>
                                 </fieldset>
+                                <div class="signup-heard">
+                                    <label for="signup-heard">How did you hear about us? <span class="signup-optional">(optional)</span></label>
+                                    <select id="signup-heard" data-heard>
+                                        <option value="">Choose one</option>
+                                        <option>A school visit</option>
+                                        <option>The book</option>
+                                        <option>Instagram</option>
+                                        <option>TED-Ed</option>
+                                        <option>A podcast</option>
+                                        <option>A friend or family member</option>
+                                        <option value="__other">Other</option>
+                                    </select>
+                                    <input id="signup-heard-other" data-heard-other type="text" maxlength="284" hidden autocomplete="off" placeholder="Tell us where">
+                                </div>
+                                <div class="signup-hp" aria-hidden="true">
+                                    <input type="checkbox" name="interests" value="" data-heard-interest tabindex="-1">
+                                </div>
                                 <label class="signup-choice">
                                     <input id="signup-consent" type="checkbox" name="consent" value="yes" required aria-required="true">
                                     <span>I agree to get emails from The Pillar Project. I can unsubscribe anytime by emailing contactpillarproject@gmail.com.</span>
@@ -552,8 +600,9 @@
                     <a href="brain-papercraft.pdf" target="_blank" rel="noopener" class="inline-block bg-pillar text-white px-6 py-3 rounded-full font-bold hover:bg-pillar-dark transition shadow-md">Download the brain papercraft</a>
                 </li>
                 <li class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                    <h3 class="font-heading text-xl text-slate-900 mb-2">Agent Training Zone <span class="ml-2 align-middle inline-block bg-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Coming soon</span></h3>
-                    <p class="text-slate-600 leading-relaxed">Still in reviewer preview.</p>
+                    <h3 class="font-heading text-xl text-slate-900 mb-2"><a href="training-zone.html" class="hover:text-pillar">Agent Training Zone</a></h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">Kids play through four brain zones with a first name or nickname. No account.</p>
+                    <a href="training-zone.html" class="inline-block bg-pillar text-white px-6 py-3 rounded-full font-bold hover:bg-pillar-dark transition shadow-md">Open the Agent Training Zone</a>
                 </li>
             </ul>
         </div>
@@ -660,6 +709,7 @@
         }
     </script>
     <script src="pillar-chat.js"></script>
+    <script src="heard-signup.js"></script>
     <script src="signup.js"></script>
 </body>
 </html>

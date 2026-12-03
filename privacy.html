@@ -126,7 +126,7 @@
     <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-10 text-stone-700 leading-relaxed">
         <section aria-labelledby="stored-title">
             <h2 id="stored-title" class="font-serif text-3xl text-stone-900 mb-3">What is stored</h2>
-            <p class="mb-4">The Agent Training Zone keeps progress only in <code>localStorage</code> on that browser. There is no account and no password. On each visit, the Training Zone deletes any old password it finds: the <code>password</code> field inside <code>hq_users</code>, and any <code>localStorage</code> key, <code>sessionStorage</code> key, or cookie whose name contains "password".</p>
+            <p class="mb-4">Kids in the Agent Training Zone use only a first name or nickname. There is no account and no password, and progress is saved only in that browser (<code>localStorage</code>). On each visit, the Training Zone deletes any old password it finds: the <code>password</code> field inside <code>hq_users</code>, and any <code>localStorage</code> key, <code>sessionStorage</code> key, or cookie whose name contains "password".</p>
             <div class="bg-white border border-stone-200 rounded-xl p-5 mb-4">
                 <h3 class="font-serif text-xl text-stone-900 mb-2"><code>hq_users</code></h3>
                 <p>One record for each first name or nickname typed on this browser. The name is the key. Each record can hold:</p>
@@ -171,9 +171,8 @@
 
         <section aria-labelledby="signup-title">
             <h2 id="signup-title" class="font-serif text-3xl text-stone-900 mb-3">Parent email sign-up</h2>
-            <p class="mb-3">The forms on Home and on Case Alzheimer's are for parents and caregivers. When a sign-up is sent, it goes to a Google Sheet owned by The Pillar Project. The sheet is used only to send updates. The fields are the name (optional), the email, the interests that were checked, the page the form was on, and a consent "yes".</p>
-            <p class="mb-3">Emails are sent by hand from <a href="mailto:contactpillarproject@gmail.com" class="underline text-stone-900">contactpillarproject@gmail.com</a>. There is no account. Anyone can unsubscribe by emailing that same address.</p>
-            <p>Until the sheet connection is turned on, both forms say "Sign-ups open soon" and do not send anything.</p>
+            <p class="mb-3">The forms on Home and on Case Alzheimer's are for parents and caregivers. A sign-up is stored in a Google Sheet owned by The Pillar Project. The sheet is used only to send updates. The form collects a name (optional), the email, the interests that were checked, and the page the form was on. Interests can include the optional Agent Training Zone missions choice and an optional how-you-heard answer, saved as "Heard about us:" plus that answer. The form also sends a consent "yes".</p>
+            <p>Emails are sent by hand from <a href="mailto:contactpillarproject@gmail.com" class="underline text-stone-900">contactpillarproject@gmail.com</a>. There is no account. Anyone can unsubscribe by emailing that same address.</p>
         </section>
 
         <section aria-labelledby="hof-title">
