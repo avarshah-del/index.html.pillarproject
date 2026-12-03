@@ -6,6 +6,23 @@
     var mq = window.matchMedia("(max-width: 640px)");
     var scrolling = false;
     var timer = 0;
+    var insetRight = 0;
+    var insetBottom = 0;
+
+    function readEnvPx(name) {
+        var probe = document.createElement("div");
+        probe.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;";
+        probe.style.width = "env(" + name + ", 0px)";
+        document.body.appendChild(probe);
+        var px = parseFloat(window.getComputedStyle(probe).width) || 0;
+        probe.remove();
+        return px;
+    }
+
+    function readInsets() {
+        insetRight = readEnvPx("safe-area-inset-right");
+        insetBottom = readEnvPx("safe-area-inset-bottom");
+    }
 
     function buttons() {
         var list = [];
@@ -29,10 +46,10 @@
         var top = view ? view.offsetTop : 0;
         var size = 48;
         return {
-            left: left + width - size,
-            top: top + height - size,
-            right: left + width,
-            bottom: top + height
+            left: left + width - insetRight - size,
+            top: top + height - insetBottom - size,
+            right: left + width - insetRight,
+            bottom: top + height - insetBottom
         };
     }
 
@@ -89,7 +106,10 @@
         }, 350);
     }, { passive: true, capture: true });
 
-    window.addEventListener("resize", apply);
+    window.addEventListener("resize", function () {
+        readInsets();
+        apply();
+    });
     if (window.visualViewport) window.visualViewport.addEventListener("resize", apply);
     if (mq.addEventListener) mq.addEventListener("change", apply);
     else if (mq.addListener) mq.addListener(apply);
@@ -98,7 +118,11 @@
     document.addEventListener("pause", apply, true);
     document.addEventListener("ended", apply, true);
 
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
-    else apply();
-    window.addEventListener("load", apply);
+    function boot() {
+        readInsets();
+        apply();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+    else boot();
+    window.addEventListener("load", boot);
 })();

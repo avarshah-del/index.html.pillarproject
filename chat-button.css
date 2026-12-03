@@ -10,7 +10,14 @@
     #pillar-chat-btn,
     #hq-bot-bubble {
         position: fixed !important;
-        z-index: 1000 !important;
+    }
+
+    #pillar-chat-btn { z-index: 1000 !important; }
+    /* Stay under the Master Agent certificate overlay (z-index 200). */
+    #hq-bot-bubble { z-index: 140 !important; }
+
+    #pillar-chat-btn,
+    #hq-bot-bubble {
         width: 48px !important;
         height: 48px !important;
         min-width: 48px !important;
