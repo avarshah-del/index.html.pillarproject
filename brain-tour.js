@@ -197,17 +197,17 @@
             name: "Emotion-Land",
             real: "Amygdala",
             kicker: "Stop 5",
-            lead: "The sign buzzes on: Emotion-Land, the amygdala, where feelings run wild. The park is full, and nobody is having fun.",
+            lead: "The sign buzzes on: Emotion-Land, home of the amygdala, the park's alarm system. The park is full, and nobody is having fun.",
             next: "the Data Library",
             hotspots: [
                 { id: "em-sign", name: "Emotion-Land sign", x: 62, y: 22, card: card(
                     "A giant sign lights up and H.M. sounds it out: Emo-tiooo-n laaa-nd. She knows this is the amygdala.",
-                    "The amygdala helps run feelings: fear, joy, anger, surprise. The book turns it into an amusement park.",
+                    "The amygdala is the brain's alarm system. It spots danger and sets off quick body reactions. Feelings like fear, joy, anger, and surprise come from many brain parts working together. The book turns that whole team into an amusement park.",
                     "Alzheimer's can make feelings come out bigger or more sudden. The feeling is still real even when the reason is hard to explain."
                 ) },
                 { id: "em-hm", name: "Agent H.M.", x: 36, y: 60, card: card(
                     "H.M. frowns. The rides are out of whack. She wants to know where the tangles come from.",
-                    "Noticing that someone feels off is empathy. The amygdala is part of how brains tag what matters emotionally.",
+                    "Noticing that someone feels off is empathy. The amygdala helps brains notice what matters or might be dangerous, then other parts build the feeling.",
                     "If a person with Alzheimer's seems scared or angry, start with comfort. The Training Zone says gentle words and a hug beat a loud whistle."
                 ) },
                 { id: "em-manager", name: "The Manager", x: 18, y: 52, card: card(
@@ -232,7 +232,7 @@
                 ) }
             ],
             quiz: [
-                { id: "em-1", q: "What does the amygdala help run?", options: ["Feelings, especially fear", "Only your toenails", "Digesting lunch"], answer: 0 },
+                { id: "em-1", q: "What is the amygdala's job?", options: ["Spotting danger and sounding the body's alarm", "Only your toenails", "Digesting lunch"], answer: 0 },
                 { id: "em-2", q: "Someone with Alzheimer's feels scared. What helps?", options: ["A loud whistle", "A calm voice and comfort", "Running away"], answer: 1 },
                 { id: "em-3", q: "If memories slip, are feelings still real?", options: ["Yes. Love and fear can still be felt.", "No. Feelings turn off.", "Only on Tuesdays"], answer: 0 }
             ]
