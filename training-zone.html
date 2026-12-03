@@ -341,6 +341,7 @@
             .reward-card .spy-btn, .download-row .spy-btn { white-space: normal; line-height: 1.35; }
         }
     </style>
+    <link rel="stylesheet" href="chat-button.css">
 </head>
 <body>
     <div class="scanlines"></div>
@@ -420,9 +421,9 @@
                 <p class="kid-font">One learning goal for each zone, in the words the zone already teaches. Students with the book still use the printed code. This preview does not replace it.</p>
                 <ol class="kid-font">
                     <li><strong>Brain HQ, prefrontal cortex.</strong> Point behind the forehead. This part makes the big decisions and solves puzzles. Alzheimer's is the condition causing the tangles and glitches.</li>
-                    <li><strong>Word Warehouse, Broca's and Wernicke's areas.</strong> These areas build words and talk. Aphasia is the glitch that makes the right word hard to find. If a word drops, be kind and patient.</li>
-                    <li><strong>Emotion Land, amygdala.</strong> This part controls feelings. When someone is scared or confused, gentle words and a comforting hug help. Feelings stay real even when memories slip.</li>
-                    <li><strong>Data Library, hippocampus.</strong> This memory vault is shaped like a tiny seahorse. New things are usually forgotten first. Photo albums and old songs are how you help someone remember happily.</li>
+                    <li><strong>Word Warehouse, Broca's and Wernicke's areas.</strong> These areas build words and talk. Aphasia is the glitch that makes the right word hard to find. The class number in the story is drama, not a medical grade. If a word drops, be kind and patient.</li>
+                    <li><strong>Emotion Land, amygdala.</strong> This part helps run feelings, especially fear. When someone is scared or confused, gentle words and a comforting hug help. Feelings stay real even when memories slip.</li>
+                    <li><strong>Data Library, hippocampus.</strong> This part files new memories. It is shaped like a tiny seahorse. New things are usually forgotten first. Photos and old songs are comfort, not a cure.</li>
                 </ol>
                 <p class="kid-font"><a href="sources.html">Sources for these zones</a> · <a href="educators.html">Classroom lesson</a> · <a href="privacy.html">Privacy</a></p>
             </section>
@@ -650,7 +651,7 @@
                 <div class="bb-question" data-qid="amygdala-2" data-answer="0">
                     <p class="kid-font" style="font-size: 1.2rem; color: #fff; margin-bottom: 12px;">2. What does the amygdala do?</p>
                     <div class="bb-options">
-                        <button type="button" class="bb-option" data-index="0">It controls your feelings and emotions</button>
+                        <button type="button" class="bb-option" data-index="0">It helps run feelings, especially fear</button>
                         <button type="button" class="bb-option" data-index="1">It chews your food</button>
                         <button type="button" class="bb-option" data-index="2">It makes your hair grow</button>
                         <button type="button" class="bb-option" data-index="3">It pumps your blood</button>
@@ -1436,17 +1437,17 @@ function submitDoodleSheet() {
             },
             emotion: {
                 title: "EMOTION LAND", character: "RIDE OPERATOR", cssClass: "char-ride", emoji: "🎢",
-                explanation: "WHAT IS IT? The Amygdala (Ah-MIG-dah-la) is the part of the brain that controls your feelings. It's like a roller coaster of emotions!",
+                explanation: "WHAT IS IT? The Amygdala (Ah-MIG-dah-la) helps run feelings, especially fear. It's like a roller coaster of emotions!",
                 dialog: "\"Welcome to the Amygdala! Normally, this place is a fun park of feelings, but the rides are totally out of whack. Prove your empathy to reboot the tracks!\"",
                 questions: [
-                    { q: "What does the Amygdala control?", options: ["Your hearing", "Your feelings and emotions", "Your muscles"], answer: 1 },
+                    { q: "What does the Amygdala help run?", options: ["Your hearing", "Feelings, especially fear", "Your muscles"], answer: 1 },
                     { q: "When a person with Alzheimer's feels scared or confused, what is the best gadget to use?", options: ["Gentle words and a comforting hug", "A loud whistle", "Running away"], answer: 0 },
                     { q: "True or False: Even if someone forgets things, their feelings are still real.", options: ["True! Love and kindness are always felt.", "False."], answer: 0 }
                 ]
             },
             library: {
                 title: "DATA LIBRARY", character: "HEAD LIBRARIAN", cssClass: "char-librarian", emoji: "📖",
-                explanation: "WHAT IS IT? The Hippocampus is the brain's giant memory vault. It stores all your favorite memories like books on a shelf!",
+                explanation: "WHAT IS IT? The Hippocampus files new memories. Older favorite memories often last longer than new ones, but they are not guaranteed forever.",
                 dialog: "\"Agent! Some of our memory shelves have glitched. Help me check the archive files so we can preserve our oldest, most treasured memories!\"",
                 questions: [
                     { q: "What is the Hippocampus shaped like?", options: ["A tiny seahorse", "A basketball", "A slice of pizza"], answer: 0 },
@@ -1989,6 +1990,7 @@ function submitDoodleSheet() {
       link.click();
     }
   <\/script>
+    <script src="chat-button.js"></script>
 </body>
 </html>`;
         }

@@ -50,6 +50,7 @@
         .skip-link:focus { top: 0.5rem; }
         :target, section[id] { scroll-margin-top: 9rem; }
     </style>
+    <link rel="stylesheet" href="chat-button.css">
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -116,9 +117,10 @@
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div>
                     <span class="uppercase tracking-widest text-pillar-light font-bold text-sm mb-4 block">Available Now on Amazon</span>
-                    <h1 class="font-heading text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    <h1 class="font-heading text-5xl md:text-6xl font-bold mb-3 leading-tight">
                         Case Alzheimer's: <br><span class="text-pillar-light">A Brain HQ Mystery</span>
                     </h1>
+                    <p class="text-base text-slate-200 mb-6 leading-relaxed">Written by Ava Shah · Illustrated by Carlie Cohen · 36 pages · In honor of Jayant</p>
                     <p class="text-lg text-slate-200 mb-8 leading-relaxed">
                         Written for ages 6–12. Instead of a scary medical talk, this book takes kids on a spy adventure inside Brain HQ to learn how memories work and how to show empathy to a loved one facing dementia.
                     </p>
@@ -135,7 +137,7 @@
                 <div class="relative">
                     <div class="absolute inset-0 bg-gradient-to-tr from-pillar to-pillar-light rounded-3xl blur-2xl opacity-40"></div>
                     <div class="relative bg-white p-4 rounded-2xl shadow-2xl transform rotate-2 hover:rotate-0 transition duration-500 overflow-hidden">
-                        <img src="titlenew.jpg" alt="Case Alzheimer's Book Cover" class="w-full h-auto rounded-xl border border-white/20 shadow-2xl object-cover">
+                        <img src="titlenew.jpg" alt="Case Alzheimer's book cover, illustrated by Carlie Cohen" class="w-full h-auto rounded-xl border border-white/20 shadow-2xl object-cover">
                     </div>
                 </div>
             </div>
@@ -229,5 +231,6 @@
         }
     </script>
     <script src="pillar-chat.js"></script>
+    <script src="chat-button.js"></script>
 </body>
 </html>
