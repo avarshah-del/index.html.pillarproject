@@ -1,3 +1,4 @@
+@import url("chat-button.css");
 /* Microglia's lounge. Shared by the Rec Room and its activity pages. */
 :root {
     --bg: #050b14;
@@ -132,6 +133,12 @@ nav {
     line-height: 1.35;
     position: relative;
     box-shadow: 0 8px 0 rgba(28, 36, 48, 0.06);
+}
+.real-line {
+    margin: 8px 0 0;
+    color: #1c2430;
+    font-size: 0.95rem;
+    line-height: 1.4;
 }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .badge {

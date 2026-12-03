@@ -232,7 +232,7 @@
                 ) }
             ],
             quiz: [
-                { id: "em-1", q: "What does the amygdala help run?", options: ["Feelings and emotions", "Only your toenails", "Digesting lunch"], answer: 0 },
+                { id: "em-1", q: "What does the amygdala help run?", options: ["Feelings, especially fear", "Only your toenails", "Digesting lunch"], answer: 0 },
                 { id: "em-2", q: "Someone with Alzheimer's feels scared. What helps?", options: ["A loud whistle", "A calm voice and comfort", "Running away"], answer: 1 },
                 { id: "em-3", q: "If memories slip, are feelings still real?", options: ["Yes. Love and fear can still be felt.", "No. Feelings turn off.", "Only on Tuesdays"], answer: 0 }
             ]
@@ -272,7 +272,7 @@
                 ) },
                 { id: "lib-proteasome", name: "Proteasome", x: 78, y: 68, card: card(
                     "On the way here the agents hear that the proteasome unit is backed up all over the brain.",
-                    "The proteasome is the clean-up crew. It breaks down proteins the cell does not need.",
+                    "The proteasome is a tiny protein disposal inside cells (not Microglia). It breaks down proteins the cell does not need.",
                     "When cleanup falls behind, junk such as tangled proteins is harder to clear. The book does not let the crew erase the disease."
                 ) }
             ],
