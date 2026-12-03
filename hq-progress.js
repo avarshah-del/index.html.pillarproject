@@ -1,0 +1,127 @@
+/* Shared HQ Clearance progress for pages outside training-zone.html.
+   Writes the same hq_users record the Training Zone already uses.
+   ?preview=1 never reads or writes storage. */
+(function () {
+    function isPreview() {
+        try {
+            return new URLSearchParams(location.search).get("preview") === "1";
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function agentName() {
+        if (isPreview()) return "";
+        try {
+            return sessionStorage.getItem("active_hq_agent") || "";
+        } catch (e) {
+            return "";
+        }
+    }
+
+    function loadDb() {
+        try {
+            const db = JSON.parse(localStorage.getItem("hq_users") || "{}");
+            return db && typeof db === "object" ? db : {};
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function current() {
+        const name = agentName();
+        if (!name) return null;
+        const db = loadDb();
+        if (!db || !db[name] || typeof db[name] !== "object") return null;
+        return { name: name, db: db, user: db[name] };
+    }
+
+    function persist(rec) {
+        delete rec.user.password;
+        rec.db[rec.name] = rec.user;
+        localStorage.setItem("hq_users", JSON.stringify(rec.db));
+    }
+
+    function readBag(field) {
+        if (isPreview()) return {};
+        const rec = current();
+        if (!rec || !rec.user[field] || typeof rec.user[field] !== "object") return {};
+        return rec.user[field];
+    }
+
+    function readXp() {
+        const rec = current();
+        return rec ? (Number(rec.user.xp) || 0) : 0;
+    }
+
+    /* Mark itemId inside user[field]. Adds amount XP the first time only. */
+    function award(field, itemId, amount) {
+        const base = { ok: false, preview: isPreview(), fresh: false, gained: 0, xp: 0, signedOut: false };
+        if (isPreview()) return base;
+        const rec = current();
+        if (!rec) {
+            base.signedOut = true;
+            return base;
+        }
+        const bag = rec.user[field] && typeof rec.user[field] === "object" ? rec.user[field] : {};
+        if (bag[itemId]) {
+            return { ok: true, preview: false, fresh: false, gained: 0, xp: Number(rec.user.xp) || 0, signedOut: false };
+        }
+        bag[itemId] = true;
+        rec.user[field] = bag;
+        const gain = Number(amount) || 0;
+        rec.user.xp = (Number(rec.user.xp) || 0) + gain;
+        try {
+            persist(rec);
+        } catch (e) {
+            return base;
+        }
+        return { ok: true, preview: false, fresh: true, gained: gain, xp: rec.user.xp, signedOut: false };
+    }
+
+    /* Puzzle levels store stars plus a one-time XP flag. */
+    function savePuzzleLevel(levelId, stars, amount) {
+        const base = { ok: false, preview: isPreview(), fresh: false, gained: 0, stars: stars, xp: 0, signedOut: false };
+        if (isPreview()) return base;
+        const rec = current();
+        if (!rec) {
+            base.signedOut = true;
+            return base;
+        }
+        const bag = rec.user.brainPuzzle && typeof rec.user.brainPuzzle === "object" ? rec.user.brainPuzzle : {};
+        const prev = bag[levelId] && typeof bag[levelId] === "object" ? bag[levelId] : { stars: 0, xp: false };
+        const nextStars = Math.max(Number(prev.stars) || 0, Number(stars) || 0);
+        let gained = 0;
+        if (!prev.xp) {
+            prev.xp = true;
+            gained = Number(amount) || 0;
+            rec.user.xp = (Number(rec.user.xp) || 0) + gained;
+        }
+        prev.stars = nextStars;
+        bag[levelId] = prev;
+        rec.user.brainPuzzle = bag;
+        try {
+            persist(rec);
+        } catch (e) {
+            return base;
+        }
+        return { ok: true, preview: false, fresh: gained > 0, gained: gained, stars: nextStars, xp: rec.user.xp, signedOut: false };
+    }
+
+    function readPuzzle() {
+        if (isPreview()) return {};
+        const rec = current();
+        if (!rec || !rec.user.brainPuzzle || typeof rec.user.brainPuzzle !== "object") return {};
+        return rec.user.brainPuzzle;
+    }
+
+    window.HQProgress = {
+        isPreview: isPreview,
+        agentName: agentName,
+        readBag: readBag,
+        readXp: readXp,
+        award: award,
+        savePuzzleLevel: savePuzzleLevel,
+        readPuzzle: readPuzzle
+    };
+})();

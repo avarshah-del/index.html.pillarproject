@@ -227,15 +227,6 @@
         .progress-stat { background: rgba(10, 25, 47, 0.8); border-radius: 10px; padding: 10px 8px; text-align: center; }
         .progress-stat .stat-label { color: #a0aec0; font-size: 0.68rem; }
         .progress-stat .stat-value { color: var(--gold); font-size: 1.15rem; margin-top: 4px; }
-        .progress-note { color: #a0aec0; font-size: 0.85rem; margin: 10px 0 4px; }
-        .next-label { color: var(--neon-blue); font-size: 0.75rem; margin-top: 8px; }
-        .next-missions { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-        .next-mission {
-            width: 100%; text-align: left; background: rgba(5, 11, 20, 0.6);
-            border: 1px solid rgba(102, 252, 241, 0.35); color: #fff; border-radius: 8px;
-            padding: 10px 12px; font-family: 'Fredoka', cursive; font-size: 1rem; cursor: pointer;
-        }
-        .next-mission:hover { border-color: var(--neon-blue); }
         .hub-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
         .hub-links .spy-btn { padding: 10px 14px; font-size: 0.72rem; }
         .chat-safety { color: #FFD700; font-size: 0.82rem; line-height: 1.35; }
@@ -480,9 +471,6 @@
                             <div id="progress-xp" class="stat-value spy-font">0 XP</div>
                         </div>
                     </div>
-                    <p id="progress-note" class="progress-note kid-font">Level 1 is the rank printed on your agent certificate.</p>
-                    <div class="next-label spy-font">DO THESE NEXT</div>
-                    <ul id="next-missions" class="next-missions"></ul>
                     <div class="hub-links">
                         <a href="guide-under-5.html#doodle-scavenger-hunt" class="spy-btn spy-font">PRINT DOODLE WORKSHEET</a>
                         <a href="parent-guide.html#glossary" class="spy-btn spy-font">BRAIN WORD GLOSSARY</a>
@@ -513,7 +501,13 @@
                         <div class="zone-icon">🛡️</div>
                         <div class="spy-font" style="color: var(--neon-green); font-weight: bold; font-size: 1.2rem;">DEFENSE SIMULATOR</div>
                         <div class="kid-font" style="font-size: 0.95rem; color: #a0aec0; margin-top: 8px;">Daily Habits Mini-Game</div>
+                        <div class="kid-font" style="font-size: 0.85rem; color: var(--gold); margin-top: 6px;">Brain Puzzle inside</div>
                     </div>
+                    <a id="link-brain-tour" href="brain-tour.html" class="zone-card" style="border-color: var(--neon-blue); background: rgba(5, 11, 20, 0.6); text-decoration: none; display: block;">
+                        <div class="zone-icon">🚂</div>
+                        <div class="spy-font" style="color: var(--neon-blue); font-weight: bold; font-size: 1.2rem;">BRAIN TOUR</div>
+                        <div class="kid-font" style="font-size: 0.95rem; color: #a0aec0; margin-top: 8px;">Ride the Synaptic Express</div>
+                    </a>
                     <div class="zone-card" onclick="showScreen('screen-clearance')" style="border-color: var(--gold); background: rgba(5, 11, 20, 0.6);">
                         <div class="zone-icon">🏅</div>
                         <div class="spy-font" style="color: var(--gold); font-weight: bold; font-size: 1.2rem;">CLEARANCE REWARDS</div>
@@ -808,9 +802,14 @@
             <button class="spy-btn spy-font" style="padding: 5px 15px; font-size: 0.85rem; align-self: flex-start; margin-bottom: 20px;" onclick="showScreen('screen-hub')">← BACK TO TRAINING CENTER</button>
             <div style="text-align: center;">
                 <h2 class="spy-font" style="color: var(--neon-green); font-size: 2.5rem;">DEFENSE SIMULATOR</h2>
-                <p class="kid-font" style="color: #cbd5e1; font-size: 1.1rem; max-width: 600px; margin: 10px auto 30px;">
+                <p class="kid-font" style="color: #cbd5e1; font-size: 1.1rem; max-width: 600px; margin: 10px auto 18px;">
                     Every day, your choices build up the brain's defense shields! Help Agent <span class="player-name-display" style="color: var(--neon-blue);"></span> make healthy choices to block the memory glitches.
                 </p>
+                <a id="link-brain-puzzle" href="brain-puzzle.html" class="zone-card" style="border-color: var(--gold); background: rgba(5, 11, 20, 0.6); text-decoration: none; display: block; max-width: 440px; margin: 0 auto 22px;">
+                    <div class="zone-icon">🧩</div>
+                    <div class="spy-font" style="color: var(--gold); font-weight: bold; font-size: 1.15rem;">BRAIN PUZZLE</div>
+                    <div class="kid-font" style="font-size: 0.95rem; color: #a0aec0; margin-top: 8px;">Put the brain back together · 10 levels</div>
+                </a>
                 <!-- Shield Health Bar -->
                 <div style="background: rgba(5, 11, 20, 0.8); border: 2px solid var(--neon-green); padding: 15px; border-radius: 12px; max-width: 500px; margin: 0 auto 30px;">
                     <div class="spy-font" style="color: var(--neon-green); font-size: 1.2rem; margin-bottom: 10px;">BRAIN SHIELD POWER: <span id="shield-text">100%</span></div>
@@ -975,7 +974,16 @@
             if (status) status.textContent = 'PREVIEW';
             updateBadgeDisplay();
             updateHubStatus();
+            syncActivityLinks();
             showScreen('screen-book-protocol');
+        }
+
+        function syncActivityLinks() {
+            const q = previewMode ? '?preview=1' : '';
+            const tour = document.getElementById('link-brain-tour');
+            const puzzle = document.getElementById('link-brain-puzzle');
+            if (tour) tour.href = 'brain-tour.html' + q;
+            if (puzzle) puzzle.href = 'brain-puzzle.html' + q;
         }
 
         window.onload = function() {
@@ -1008,6 +1016,7 @@
                     loginUser(activeUser, db[activeUser]);
                 }
             }
+            syncActivityLinks();
         };
 
         // --- AUTHENTICATION & LOGIN ---
@@ -1189,43 +1198,17 @@
             const cleared = Object.values(completedZones).filter(Boolean).length;
             zonesEl.textContent = `${cleared}/4`;
             const levelEl = document.getElementById('level-display');
-            const noteEl = document.getElementById('progress-note');
             if (masterUnlocked) {
                 levelEl.textContent = 'MASTER';
                 levelEl.classList.add('level-long');
-                if (noteEl) noteEl.textContent = 'Highest Clearance: Master Agent (Director\u2019s Circle).';
             } else if (level2Unlocked) {
                 levelEl.textContent = '2';
                 levelEl.classList.remove('level-long');
-                if (noteEl) noteEl.textContent = 'Clearance Level 2: Synaptic Specialist.';
             } else {
                 levelEl.textContent = '1';
                 levelEl.classList.remove('level-long');
-                if (noteEl) noteEl.textContent = 'Level 1 is the rank printed on your agent certificate.';
             }
             document.getElementById('progress-xp').textContent = `${xpPoints} XP`;
-            const missions = [
-                { done: !!completedZones.hq, label: 'Reboot Brain HQ', action: "requirePassword('book')" },
-                { done: !!completedZones.warehouse, label: 'Reboot the Word Warehouse', action: "requirePassword('book')" },
-                { done: !!completedZones.emotion, label: 'Reboot Emotion Land', action: "requirePassword('book')" },
-                { done: !!completedZones.library, label: 'Reboot the Data Library', action: "requirePassword('book')" },
-                { done: brainBitsClaimed, label: "Watch Saara's Brain Bits (+50 XP)", action: "showScreen('screen-brain-bits')" },
-                { done: BRAIN_BITS_QUESTION_IDS.every(id => brainBitsQuiz[id]), label: "Amygdala quiz (+10 XP each)", action: "showScreen('screen-brain-bits')" },
-                { done: doodleClaimed, label: 'Scan your doodle sheet (+100 XP)', action: "showScreen('screen-doodle-upload')" },
-                { done: defenseClaimed, label: 'Run the Defense Simulator (+50 XP)', action: "showScreen('screen-defense')" }
-            ];
-            const next = missions.filter(mission => !mission.done);
-            const list = document.getElementById('next-missions');
-            if (!next.length) {
-                const rankLine = masterUnlocked
-                    ? 'All missions clear. You can reread any zone. Your clearance is Master Agent.'
-                    : level2Unlocked
-                        ? 'All missions clear. You can reread any zone. Your clearance is Level 2, Synaptic Specialist.'
-                        : 'All missions clear. You can reread any zone. Your rank stays Level 1.';
-                list.innerHTML = `<li class="kid-font" style="color:#cbd5e1;">${rankLine}</li>`;
-                return;
-            }
-            list.innerHTML = next.map(mission => `<li><button type="button" class="next-mission" onclick="${mission.action}">${mission.label}</button></li>`).join('');
         }
 
         function applyBonusButtons() {
