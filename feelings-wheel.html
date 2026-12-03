@@ -37,14 +37,21 @@
             <h1>Feelings wheel</h1>
             <p class="intro">Some feelings are easier to point at than to say. Make a wheel, then point.</p>
             <section class="video-block no-print" aria-label="Video">
-                <!-- VIDEO ID: ZxfJicfyCdg
-                     Swap this id in the iframe address when our own video is ready. -->
+                <!-- HOW-TO VIDEO
+                     File: videos/feelings-wheel-how-to.mp4
+                     Poster: videos/feelings-wheel-how-to-poster.jpg
+                     To swap in a new video, replace those two files (keep the same names)
+                     or change the src and poster on the video element below. -->
                 <div class="video-frame">
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/ZxfJicfyCdg?rel=0"
-                        title="Sesame Street: Name That Emotion with Murray!"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen></iframe>
+                    <video
+                        controls
+                        playsinline
+                        preload="metadata"
+                        poster="videos/feelings-wheel-how-to-poster.jpg"
+                        src="videos/feelings-wheel-how-to.mp4"
+                        aria-label="How to play Feelings wheel">
+                        <a href="videos/feelings-wheel-how-to.mp4">Watch the Feelings wheel how-to</a>
+                    </video>
                 </div>
             </section>
             <section class="guide" id="guide">

@@ -37,14 +37,21 @@
             <h1>Then and now</h1>
             <p class="intro">Two pictures. One from a while ago, and one from today. Look, and tell one small thing.</p>
             <section class="video-block no-print" aria-label="Video">
-                <!-- VIDEO ID: h75YP52JYMo
-                     Swap this id in the iframe address when our own video is ready. -->
+                <!-- HOW-TO VIDEO
+                     File: videos/then-and-now-how-to.mp4
+                     Poster: videos/then-and-now-how-to-poster.jpg
+                     To swap in a new video, replace those two files (keep the same names)
+                     or change the src and poster on the video element below. -->
                 <div class="video-frame">
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/h75YP52JYMo?rel=0"
-                        title="Quick Tip: How to Make a Dementia Memory Book"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen></iframe>
+                    <video
+                        controls
+                        playsinline
+                        preload="metadata"
+                        poster="videos/then-and-now-how-to-poster.jpg"
+                        src="videos/then-and-now-how-to.mp4"
+                        aria-label="How to play Then and now">
+                        <a href="videos/then-and-now-how-to.mp4">Watch the Then and now how-to</a>
+                    </video>
                 </div>
             </section>
             <section class="guide" id="guide">
