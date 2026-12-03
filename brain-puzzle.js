@@ -52,7 +52,7 @@
                 { id: "hippocampus", accept: "hippocampus", label: "Data Library", x: 54, y: 70 }
             ],
             pieces: ["amygdala", "hippocampus"],
-            fact: fact("The amygdala helps run feelings. The hippocampus files new memories and is shaped a bit like a seahorse. New memories often slip first in Alzheimer's. Feelings can still be real.")
+            fact: fact("The amygdala is the brain's alarm system: it spots danger and sets off quick body reactions. Feelings are built by many parts working together. The hippocampus files new memories and is shaped a bit like a seahorse. New memories often slip first in Alzheimer's. Feelings can still be real.")
         },
         {
             id: "4", title: "The whole map", timer: 0,
@@ -75,10 +75,10 @@
             pairs: [
                 { id: "hq", left: "Brain HQ · prefrontal cortex", right: "Makes big decisions and solves puzzles" },
                 { id: "words", left: "Word Warehouse · Broca's and Wernicke's", right: "Builds words and helps people talk" },
-                { id: "feel", left: "Emotion-Land · amygdala", right: "Helps run feelings" },
+                { id: "feel", left: "Emotion-Land · amygdala", right: "Spots danger and sounds the alarm" },
                 { id: "lib", left: "Data Library · hippocampus", right: "Files new memories" }
             ],
-            fact: fact("The jobs match the Training Zone and Agent H.M.'s glossary. Decisions up front, words in the language areas, feelings in the amygdala, new memories in the hippocampus.")
+            fact: fact("The jobs match the Training Zone and Agent H.M.'s glossary. Decisions up front, words in the language areas, the alarm system in the amygdala, new memories in the hippocampus.")
         },
         {
             id: "6", title: "Rebuild a neuron", timer: 0,
@@ -122,7 +122,7 @@
                 { id: "hippocampus", accept: "hippocampus", label: "Hippocampus", x: 54, y: 72 }
             ],
             pieces: ["hippocampus", "pfc", "wernicke", "amygdala", "broca"],
-            fact: fact("You rebuilt the map with fewer picture hints. The places did not move: front for plans, language areas for words, amygdala for feelings, hippocampus for new memories.")
+            fact: fact("You rebuilt the map with fewer picture hints. The places did not move: front for plans, language areas for words, amygdala for the alarm system, hippocampus for new memories.")
         },
         {
             id: "9", title: "Express line", timer: 0,
