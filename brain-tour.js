@@ -20,7 +20,7 @@
             lead: "Big Boss calls Agent H.M. in. The brain is glitching, machines are broken, and the double-chocolate-chunk cookie recipe is gone.",
             next: "the Synaptic Express",
             hotspots: [
-                { id: "hq-boss", name: "Big Boss", x: 20, y: 46, card: card(
+                { id: "hq-boss", name: "Big Boss", x: 16, y: 50, card: card(
                     "Big Boss runs Brain HQ. He sends Agent H.M. on Case Alzheimer's before the pancakes disappear too.",
                     "Brain HQ is the prefrontal cortex, the boss area just behind your forehead. It helps you make plans, choose what to do, and solve puzzles.",
                     "Alzheimer's is the condition in this case. Later on it can reach the cortex, so planning and decisions get harder. The person is still the person."
@@ -40,7 +40,7 @@
                     "Those machines stand for the networks that carry plans and ideas through the front of the brain.",
                     "As Alzheimer's damages brain cells, signals get less reliable. That is the glitch. It is not the person being careless."
                 ) },
-                { id: "hq-tangles", name: "Tangles", x: 68, y: 50, card: card(
+                { id: "hq-tangles", name: "Tangles", x: 78, y: 58, card: card(
                     "Mysterious tangles are taking over. In the pictures they look like weeds choking the equipment.",
                     "Tangles are twisted proteins inside neurons, the brain's messenger cells. They clog the cell's inner tracks.",
                     "The book calls them weeds. They are a real change in Alzheimer's. This tour cannot make them disappear, and neither can the agents in the story."
@@ -70,12 +70,12 @@
                     "The ride is a picture of an action potential: a fast electrical zap that shoots a message down a neuron.",
                     "Tangles and damaged cells can interrupt those zaps, so messages arrive late, fuzzy, or not at all."
                 ) },
-                { id: "ex-myelin", name: "Myelin boosters", x: 24, y: 70, card: card(
+                { id: "ex-myelin", name: "Myelin boosters", x: 16, y: 62, card: card(
                     "Gold speed boosters wrap the track. The express zooms where the boosters are.",
                     "Myelin is a real wrapping around many axons. It helps the electrical message travel fast.",
                     "The book does not show Alzheimer's peeling the myelin off. In this case the weeds clog other tracks. Myelin's job is still the speed wrap on a healthy message."
                 ) },
-                { id: "ex-hm", name: "Agent H.M.", x: 40, y: 36, card: card(
+                { id: "ex-hm", name: "Agent H.M.", x: 40, y: 28, card: card(
                     "H.M. settles into her seat, then the train stops with a huge SCREECH. She holds on.",
                     "You notice a sudden stop because your brain is built to catch changes. That noticing is part of paying attention.",
                     "Attention can get harder when the brain is injured by Alzheimer's. A calm repeat helps more than anger."
@@ -90,7 +90,7 @@
                     "Real neurons can stop firing when they are damaged or when the signal is blocked.",
                     "A stop in the story is not a punishment. It is the case: Alzheimer's is interfering with the usual route."
                 ) },
-                { id: "ex-rail", name: "Axon rail", x: 30, y: 80, card: card(
+                { id: "ex-rail", name: "Axon rail", x: 36, y: 84, card: card(
                     "The rail under the train is the track the message rides.",
                     "That track is the axon, the long arm of a neuron. The message runs along it to the axon terminal, the launch pad.",
                     "Tangles inside the cell clog transport along that arm. The book draws the clog as weeds on the tracks."
@@ -907,6 +907,7 @@
         document.getElementById("preview-banner").hidden = false;
         document.getElementById("back-zone").href = "training-zone.html?preview=1";
         document.getElementById("finish-zone").href = "training-zone.html?preview=1";
+        document.getElementById("footer-zone").href = "training-zone.html?preview=1";
     }
     renderMap();
     window.BRAIN_TOUR_REGIONS = REGIONS;

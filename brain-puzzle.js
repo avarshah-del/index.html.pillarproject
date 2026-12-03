@@ -532,12 +532,14 @@
         if (!drag.moved && Math.hypot(dx, dy) < 8) return;
         if (!drag.moved) {
             drag.moved = true;
-            drag.el.classList.add("is-source-hidden");
             const ghost = drag.el.cloneNode(true);
+            ghost.classList.remove("is-source-hidden");
             ghost.classList.add("drag-ghost");
+            ghost.style.visibility = "visible";
             ghost.removeAttribute("id");
             document.body.appendChild(ghost);
             drag.ghost = ghost;
+            drag.el.classList.add("is-source-hidden");
             document.body.classList.add("is-dragging");
         }
         if (event.cancelable) event.preventDefault();
@@ -694,7 +696,7 @@
     if (P.isPreview()) {
         document.getElementById("preview-banner").hidden = false;
         document.getElementById("back-defense").href = "training-zone.html?preview=1";
-        document.querySelector("footer a").href = "training-zone.html?preview=1";
+        document.getElementById("footer-zone").href = "training-zone.html?preview=1";
     }
     renderSelect();
     window.BRAIN_PUZZLE_LEVELS = LEVELS;

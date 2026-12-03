@@ -59,7 +59,7 @@
         .piece.is-picked { outline: 3px solid var(--gold); }
         .piece.is-source-hidden { visibility: hidden; }
         .piece svg { width: 42px; height: 42px; flex: 0 0 auto; }
-        .drag-ghost { pointer-events: none; position: fixed; z-index: 50; width: 160px; margin: 0; }
+        .drag-ghost { pointer-events: none; position: fixed; z-index: 50; width: 160px; margin: 0; visibility: visible; }
         .match-col { display: grid; grid-template-columns: 1fr; gap: 8px; }
         @media (min-width: 700px) {
             .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -123,7 +123,7 @@
         </section>
     </main>
     <footer class="spy">
-        <a href="training-zone.html">TRAINING ZONE</a>
+        <a id="footer-zone" href="training-zone.html">TRAINING ZONE</a>
         <a href="sources.html">SOURCES</a>
         <a href="privacy.html">PRIVACY</a>
     </footer>

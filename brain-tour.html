@@ -56,7 +56,7 @@
         .map-hero, .scene-frame { width: 100%; max-width: 100%; }
         .map-hero svg { width: 100%; height: auto; display: block; border-radius: 16px; }
         .scene-frame { position: relative; margin: 8px 0 48px; width: 100%; }
-        #scene-art svg { width: 100%; height: auto; min-height: 560px; display: block; border-radius: 16px; }
+        #scene-art svg { width: 100%; height: auto; aspect-ratio: 900 / 540; display: block; border-radius: 16px; }
         #scene-pins { position: absolute; inset: 0; z-index: 2; }
         .route { list-style: none; margin: 14px 0 0; padding: 0 0 0 26px; position: relative; display: flex; flex-direction: column; gap: 10px; }
         .route::before {
@@ -220,7 +220,7 @@
         <div style="margin-top: 8px;">
             <a href="privacy.html">PRIVACY</a>
             <a href="sources.html">SOURCES</a>
-            <a href="training-zone.html">TRAINING ZONE</a>
+            <a id="footer-zone" href="training-zone.html">TRAINING ZONE</a>
         </div>
     </footer>
 
