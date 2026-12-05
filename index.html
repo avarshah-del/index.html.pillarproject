@@ -325,18 +325,15 @@
             padding: 0 0.7rem;
         }
         .donate-note {
-            margin: 0;
-            padding: 0.4rem 1rem 0.55rem;
+            margin: 0.85rem auto 0;
+            max-width: 40rem;
+            padding: 0 0.25rem;
             text-align: center;
             font-size: 0.8125rem;
             line-height: 1.45;
             color: #475569;
-            background: #fff;
         }
-        .home-hero { padding-top: 13.5rem; }
-        @media (max-width: 700px) {
-            .home-hero { padding-top: 16.5rem; }
-        }
+        .home-hero { padding-top: 9rem; }
     </style>
     <link rel="stylesheet" href="chat-button.css">
 </head>
@@ -377,7 +374,7 @@
                     <a href="book.html" class="font-medium text-slate-600 hover:text-pillar transition">The Book</a>
                     <a href="media.html" class="font-medium text-slate-600 hover:text-pillar transition">Media</a>
                     <a href="#signup" class="whitespace-nowrap text-sm font-bold text-pillar border-2 border-pillar px-3 py-1.5 rounded-full hover:bg-pillar-light transition">Parent sign-up</a>
-                    <a href="https://gofund.me/1da835a42" target="_blank" class="bg-pillar text-white px-5 py-2 rounded-full font-semibold hover:bg-pillar-dark transition shadow-md hover:shadow-lg">Donate</a>
+                    <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="bg-pillar text-white px-5 py-2 rounded-full font-semibold hover:bg-pillar-dark transition shadow-md hover:shadow-lg">Donate</a>
                 </div>
                 <button type="button" class="lg:hidden ml-auto inline-flex items-center justify-center w-11 h-11 rounded-full text-slate-700 hover:bg-pillar-light" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" onclick="toggleMobileMenu(this)">
                     <svg class="menu-icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
@@ -392,11 +389,10 @@
                 <a href="media.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">Media</a>
                 <a href="#signup" class="block px-3 py-3 rounded-lg font-bold text-pillar bg-pillar-light/70">Parent sign-up</a>
                 <a href="sponsor-portal.html" class="md:hidden block px-3 py-3 rounded-lg font-medium text-teal-700">Sponsor Portal</a>
-                <a href="https://gofund.me/1da835a42" target="_blank" class="mt-2 block bg-pillar text-white px-5 py-3 rounded-full font-semibold text-center shadow-md">Donate</a>
+                <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="mt-2 block bg-pillar text-white px-5 py-3 rounded-full font-semibold text-center shadow-md">Donate</a>
             </div>
         </div>
     </nav>
-    <p class="donate-note">The Pillar Project is not a registered 501(c)(3) nonprofit, so donations are not tax-deductible.</p>
     </div>
 
     <main id="main">
@@ -496,6 +492,14 @@
                     </div>
                 </form>
             </div>
+        </div>
+    </section>
+
+    <section id="donate" class="bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-12" aria-labelledby="donate-heading">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 id="donate-heading" class="font-heading text-3xl text-slate-900 mb-5">Support The Pillar Project</h2>
+            <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="inline-block bg-pillar text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-pillar-dark transition shadow-lg">Donate</a>
+            <p class="donate-note">The Pillar Project is fiscally sponsored by Hack Club (HCB), a 501(c)(3) nonprofit (EIN 81-2908499), so donations are tax-deductible.</p>
         </div>
     </section>
 
