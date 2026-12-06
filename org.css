@@ -226,6 +226,38 @@ section[id] { scroll-margin-top: var(--header-offset); }
     .mobile-menu { display: none !important; }
 }
 
+/* Companion links kept on the educators page. */
+.edu-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    align-items: center;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.35rem 1rem 0.55rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--sage);
+    font-size: 0.9rem;
+}
+.edu-links a {
+    color: var(--olive);
+    font-weight: 500;
+    text-decoration: none;
+}
+.edu-links a[aria-current="page"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+.site-header:has(.edu-links) + header {
+    padding-top: 12.5rem;
+}
+@media (max-width: 700px) {
+    .site-header:has(.edu-links) + header {
+        padding-top: 15.5rem;
+    }
+}
+
 .btn-plum,
 .btn-marigold,
 .btn-outline {
