@@ -13,8 +13,9 @@
     <title>Privacy | The Pillar Project</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,600&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="org.css">
     <script>
         tailwind.config = {
             theme: {
@@ -22,16 +23,16 @@
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         serif: ['Fraunces', 'Georgia', 'serif'],
-                        heading: ['Montserrat', 'sans-serif'],
+                        heading: ['Fraunces', 'Georgia', 'serif'],
                         mono: ['Share Tech Mono', 'monospace'],
                     },
                     colors: {
-                        paper: '#faf8f5',
-                        ink: '#1c1917',
+                        paper: '#F8F6EF',
+                        ink: '#2D2D2E',
                         pillar: {
-                            light: '#f3e8ff',
-                            DEFAULT: '#9333ea',
-                            dark: '#581c87',
+                            light: '#E9DFEE',
+                            DEFAULT: '#5E3A73',
+                            dark: '#432850',
                         }
                     }
                 }
@@ -43,12 +44,12 @@
         code { font-family: 'Share Tech Mono', monospace; font-size: 0.92em; }
         main a, main code, main p, main li, main h3 { overflow-wrap: anywhere; }
         a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
-            outline: 3px solid #581c87 !important;
+            outline: 3px solid #5E3A73 !important;
             outline-offset: 3px;
         }
         .skip-link {
             position: absolute; left: 1rem; top: -3rem; z-index: 80;
-            background: #581c87; color: #fff; font-weight: 700;
+            background: #5E3A73; color: #fff; font-weight: 700;
             padding: 0.6rem 1rem; border-radius: 999px;
         }
         .skip-link:focus { top: 0.5rem; }
@@ -61,62 +62,36 @@
     </style>
     <link rel="stylesheet" href="chat-button.css">
 </head>
-<body class="read-easy bg-paper text-ink font-sans antialiased selection:bg-amber-200">
+<body class="org read-easy bg-paper text-ink font-sans antialiased selection:bg-amber-200">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="site-header fixed top-0 inset-x-0 z-50">
-    <div class="bg-slate-100 border-b border-slate-200 px-3 sm:px-6 py-2 flex justify-between items-center gap-2 text-sm font-sans text-slate-600 shadow-sm">
-        <span class="font-medium tracking-wide leading-snug min-w-0">Current Hub: The Pillar Project (Main)</span>
-        <a href="case-alzheimers.html" class="shrink-0 whitespace-nowrap bg-pillar text-white px-3 sm:px-4 py-1 rounded-full font-semibold hover:bg-pillar-dark transition-colors shadow-sm">
-            ⟲ Switch to Case Alzheimer's
-        </a>
+        <div class="site-header">
+    <div class="hub-switch">
+        <span>Current Hub: The Pillar Project (Main)</span>
+        <a href="case-alzheimers.html">Switch to Case Alzheimer's</a>
     </div>
-
-    <nav class="bg-white/95 backdrop-blur-md shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <div class="flex-shrink-0">
-                    <a href="index.html">
-                        <img src="The Pillar Project.PNG" alt="The Pillar Project Logo" class="h-14 w-auto drop-shadow-sm hover:scale-105 transition">
-                    </a>
-                </div>
-
-                <div class="hidden md:block ml-4">
-                    <a href="sponsor-portal.html" class="text-teal-700 border-2 border-teal-600 px-5 py-2 rounded-full font-semibold text-sm hover:bg-teal-50 hover:shadow-sm transition-all flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                        Sponsor Portal
-                    </a>
-                </div>
-
-                <div class="hidden lg:flex gap-x-3 xl:gap-x-4 items-center ml-auto">
-                    <a href="index.html" class="font-medium text-slate-600 hover:text-pillar transition">Home</a>
-                    <a href="about.html" class="font-medium text-slate-600 hover:text-pillar transition">Our Story</a>
-                    <a href="volunteer.html" class="font-medium text-slate-600 hover:text-pillar transition">Volunteer</a>
-                    <a href="book.html" class="font-medium text-slate-600 hover:text-pillar transition">The Book</a>
-                    <a href="media.html" class="font-medium text-slate-600 hover:text-pillar transition">Media</a>
-                    <a href="index.html#signup" class="whitespace-nowrap text-sm font-bold text-pillar border-2 border-pillar px-3 py-1.5 rounded-full hover:bg-pillar-light transition">Parent sign-up</a>
-                    <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="bg-pillar text-white px-5 py-2 rounded-full font-semibold hover:bg-pillar-dark transition shadow-md hover:shadow-lg">Donate</a>
-                </div>
-                <button type="button" class="lg:hidden ml-auto inline-flex items-center justify-center w-11 h-11 rounded-full text-slate-700 hover:bg-pillar-light" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" onclick="toggleMobileMenu(this)">
-                    <svg class="menu-icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                    <svg class="menu-icon-close hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
+    <nav class="site-nav" aria-label="Main">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo"><img src="The Pillar Project.PNG" alt="The Pillar Project Logo"></a>
+            <a href="sponsor-portal.html" class="nav-sponsor"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg> Sponsor Portal</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a> <a href="about.html">Our Story</a> <a href="volunteer.html">Volunteer</a> <a href="book.html">The Book</a> <a href="media.html">Media</a>
+                <a href="index.html#signup" class="btn-outline btn-sm">Parent sign-up</a>
+                <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="btn-marigold btn-sm">Donate</a>
             </div>
-            <div id="mobile-menu" class="lg:hidden hidden border-t border-slate-100 pb-4">
-                <a href="index.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">Home</a>
-                <a href="about.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">Our Story</a>
-                <a href="volunteer.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">Volunteer</a>
-                <a href="book.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">The Book</a>
-                <a href="media.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">Media</a>
-                <a href="index.html#signup" class="block px-3 py-3 rounded-lg font-bold text-pillar bg-pillar-light/70">Parent sign-up</a>
-                <a href="sponsor-portal.html" class="md:hidden block px-3 py-3 rounded-lg font-medium text-teal-700">Sponsor Portal</a>
-                <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="mt-2 block bg-pillar text-white px-5 py-3 rounded-full font-semibold text-center shadow-md">Donate</a>
-            </div>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" onclick="toggleMobileMenu(this)"><svg class="menu-icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <svg class="menu-icon-close hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+        </div>
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a href="index.html">Home</a> <a href="about.html">Our Story</a> <a href="volunteer.html">Volunteer</a> <a href="book.html">The Book</a> <a href="media.html">Media</a>
+            <a href="index.html#signup">Parent sign-up</a>
+            <a href="sponsor-portal.html" class="only-mobile">Sponsor Portal</a>
+            <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="btn-marigold">Donate</a>
         </div>
     </nav>
     </div>
 
-    <header id="main" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-8">
+<header id="main" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-8">
         <p class="font-mono text-xs uppercase tracking-widest text-stone-500 mb-3">Your browser, this site</p>
         <h1 class="font-serif text-4xl sm:text-5xl text-stone-900 leading-tight mb-5">Privacy</h1>
         <p class="text-lg text-stone-600 leading-relaxed">
@@ -198,23 +173,19 @@
         </section>
     </main>
 
-    <section class="py-12 bg-slate-900 text-white text-center">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="font-heading text-3xl mb-6">Contact Us</h2>
-            <div class="flex flex-col sm:flex-row justify-center gap-6 mb-8">
-                <a href="mailto:contactpillarproject@gmail.com" class="text-pillar-light hover:text-white transition font-semibold">📧 contactpillarproject@gmail.com</a>
-                <a href="https://instagram.com/thepillarproject1" target="_blank" rel="noopener noreferrer" class="text-pillar-light hover:text-white transition font-semibold">📱 @thepillarproject1</a>
-            </div>
-            <div class="border-t border-slate-700 pt-8 text-sm text-slate-400">
-                &copy; 2026 The Pillar Project. All rights reserved.
-                <p class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2">
-                    <a href="index.html#signup" class="text-pillar-light hover:text-white underline font-semibold">Parent sign-up</a>
-                    <a href="privacy.html" class="hover:text-white underline" aria-current="page">Privacy</a>
-                    <a href="sources.html" class="hover:text-white underline">Sources</a>
-                </p>
-            </div>
+    <footer class="site-footer">
+        <p class="sign-off">The Pillar Project</p>
+        <h2>Contact Us</h2>
+        <div class="footer-links">
+            <a href="mailto:contactpillarproject@gmail.com">contactpillarproject@gmail.com</a>
+            <a href="https://instagram.com/thepillarproject1" target="_blank" rel="noopener noreferrer">@thepillarproject1</a>
         </div>
-    </section>
+        <div class="footer-meta">
+            <p>&copy; 2026 The Pillar Project. All rights reserved.</p>
+            <p><a href="index.html#signup">Parent sign-up</a> <a href="privacy.html" aria-current="page">Privacy</a> <a href="sources.html">Sources</a></p>
+        </div>
+    </footer>
+
 
     <button type="button" id="pillar-chat-btn" onclick="toggleChat()" aria-label="Ask Microglia" data-page="Privacy">
         <img src="microglia_sprite.png" alt="" width="60" height="60">

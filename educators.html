@@ -14,8 +14,9 @@
 <title>Educators | Case Alzheimer's Companion</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,600&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="org.css">
     <script>
         tailwind.config = {
             theme: {
@@ -25,7 +26,7 @@
                         serif: ['Fraunces', 'Georgia', 'serif'],
                         mono: ['Share Tech Mono', 'monospace'],
                     },
-                    colors: { paper: '#faf8f5', ink: '#1c1917' }
+                    colors: { paper: '#F8F6EF', ink: '#2D2D2E' }
                 }
             }
         }
@@ -50,45 +51,35 @@
     <link rel="stylesheet" href="guide-ease.css">
     <link rel="stylesheet" href="chat-button.css">
 </head>
-<body class="read-easy bg-paper text-ink font-sans antialiased selection:bg-amber-200">
+<body class="org read-easy bg-paper text-ink font-sans antialiased selection:bg-amber-200">
 
-    <div class="no-print w-full bg-stone-900 text-stone-300 px-4 sm:px-6 py-2.5 flex flex-wrap justify-between items-center gap-x-4 gap-y-1 text-[11px] sm:text-xs font-mono">
-        <span class="leading-snug">PARENT &amp; EDUCATOR COMPANION // CLASSROOMS</span>
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <a href="parent-guide.html" class="text-amber-300 hover:underline">← All Age Guides</a>
-            <span class="text-stone-600" aria-hidden="true">/</span>
-            <a href="case-alzheimers.html" class="hover:text-white transition">Case Alzheimer's Hub</a>
-        </div>
+    <div class="site-header no-print">
+    <div class="hub-switch">
+        <span>Current Hub: The Pillar Project (Main)</span>
+        <a href="case-alzheimers.html">Switch to Case Alzheimer's</a>
     </div>
-
-    <nav class="no-print w-full bg-paper/95 backdrop-blur-sm border-b border-stone-200 sticky top-0 z-40">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="h-16 flex justify-between items-center gap-3">
-                <a href="parent-guide.html" class="flex items-center gap-3 min-w-0">
-                    <img src="The Pillar Project.PNG" alt="The Pillar Project" class="h-10 w-auto shrink-0">
-                    <span class="font-serif text-base sm:text-lg font-semibold text-stone-900 tracking-tight truncate">Educators</span>
-                </a>
-                <div class="hidden md:flex items-center gap-2 text-xs font-mono shrink-0">
-                    <a href="educators.html" class="bg-stone-900 text-white px-2.5 py-1.5 rounded">Educators</a>
-                    <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="bg-amber-400 text-stone-950 px-3 py-1.5 rounded-full font-sans font-semibold hover:bg-amber-300 transition">Donate</a>
-                </div>
-                <button type="button" class="md:hidden shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full text-stone-700 hover:bg-stone-200/80" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" onclick="toggleMobileMenu(this)">
-                    <svg class="menu-icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                    <svg class="menu-icon-close hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
+    <nav class="site-nav" aria-label="Main">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo"><img src="The Pillar Project.PNG" alt="The Pillar Project Logo"></a>
+            <a href="sponsor-portal.html" class="nav-sponsor"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg> Sponsor Portal</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a> <a href="about.html">Our Story</a> <a href="volunteer.html">Volunteer</a> <a href="book.html">The Book</a> <a href="media.html">Media</a>
+                <a href="index.html#signup" class="btn-outline btn-sm">Parent sign-up</a>
+                <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="btn-marigold btn-sm">Donate</a>
             </div>
-            <div id="mobile-menu" class="md:hidden hidden border-t border-stone-200 pb-3">
-                <a href="educators.html" class="block px-2 py-3 rounded-lg text-sm font-medium text-stone-900 bg-amber-100/80">Educators</a>
-                <a href="parent-guide.html" class="block px-2 py-3 rounded-lg text-sm font-medium text-stone-700">Parent Guide &amp; glossary</a>
-                <a href="the-book.html" class="block px-2 py-3 rounded-lg text-sm font-medium text-stone-700">The Book</a>
-                <a href="training-zone.html" class="block px-2 py-3 rounded-lg text-sm font-medium text-stone-700">Agent Training Zone</a>
-                <a href="rec-room.html" class="block px-2 py-3 rounded-lg text-sm font-medium text-stone-700">HQ Rec Room</a>
-                <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="mt-2 block bg-amber-400 text-stone-950 px-4 py-3 rounded-full text-sm font-sans font-semibold text-center">Donate</a>
-            </div>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" onclick="toggleMobileMenu(this)"><svg class="menu-icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <svg class="menu-icon-close hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+        </div>
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a href="index.html">Home</a> <a href="about.html">Our Story</a> <a href="volunteer.html">Volunteer</a> <a href="book.html">The Book</a> <a href="media.html">Media</a>
+            <a href="index.html#signup">Parent sign-up</a>
+            <a href="sponsor-portal.html" class="only-mobile">Sponsor Portal</a>
+            <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="btn-marigold">Donate</a>
         </div>
     </nav>
+    </div>
 
-    <header class="no-print max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 border-b border-stone-200">
+    <header class="no-print max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-10 border-b border-stone-200">
         <p class="font-mono text-xs uppercase tracking-widest text-stone-500 mb-3">A classroom companion, separate from the family age router</p>
         <h1 class="font-serif text-4xl sm:text-5xl text-stone-900 leading-tight mb-5">
             Teach the story. Do not teach a diagnosis.
@@ -97,15 +88,15 @@
             <em>Case Alzheimer's</em> is informational fiction: a spy mission through Brain HQ that lines up with real words for neurons, memory, language, and feelings. In a classroom it works as a read-aloud plus a printable, not as a unit on anyone's grandparent. The sponsor briefing describes a school pilot for 4th, 5th, and 6th grade science in Livingston, New Jersey, with the book and a neuroscience author visit. This page is the zero-prep flow for that kind of visit, and for any other room that has the book.
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-            <a href="#lesson-flow" class="bg-stone-900 text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-stone-700 transition">Lesson flow</a>
+            <a href="#lesson-flow" class="bg-plum text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:opacity-90 transition">Lesson flow</a>
             <a href="#guides" class="bg-white border border-stone-300 text-stone-900 text-sm font-medium px-5 py-2.5 rounded-lg hover:border-stone-900 transition">All four guides</a>
             <a href="sources.html" class="bg-white border border-stone-300 text-stone-900 text-sm font-medium px-5 py-2.5 rounded-lg hover:border-stone-900 transition">Sources</a>
-            <button type="button" onclick="window.print()" class="bg-amber-400 text-stone-950 text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-amber-300 transition">Print the lesson card</button>
+            <button type="button" onclick="window.print()" class="bg-plum text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:opacity-90 transition">Print the lesson card</button>
         </div>
         <div id="book-a-reading" class="mt-8 bg-white border border-stone-200 rounded-xl p-5">
             <h2 class="font-serif text-2xl text-stone-900 mb-2">Book a reading</h2>
             <p class="text-stone-700 leading-relaxed">Teachers and librarians can book a visit for grades 3–6. A visit includes the reading of <em>Case Alzheimer's</em>, a hands-on brain activity, and a spy worksheet.</p>
-            <a href="index.html#book-a-reading" class="inline-block mt-4 bg-stone-900 text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-stone-700 transition">Book a reading on the home page</a>
+            <a href="index.html#book-a-reading" class="inline-block mt-4 bg-plum text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:opacity-90 transition">Book a reading on the home page</a>
         </div>
         <div id="classroom-resources" class="mt-4 bg-white border border-stone-200 rounded-xl p-5">
             <h2 class="font-serif text-2xl text-stone-900 mb-2">Free classroom resources</h2>
@@ -215,7 +206,7 @@
         </div>
 
         <div class="mt-4 grid sm:grid-cols-2 gap-4 text-sm">
-            <div class="bg-amber-50/90 border border-amber-200 rounded-xl p-5">
+            <div class="border border-sage rounded-xl p-5">
                 <h3 class="font-serif text-lg text-stone-900 mb-2">Say this</h3>
                 <p class="text-stone-700 leading-relaxed">Alzheimer's is a disease that can hide new memories, scramble word-finding, and make feelings surge. The person is still there. Patience is the assignment. The science words are the ones in the glossary, used as the book uses them.</p>
             </div>
@@ -256,15 +247,15 @@
                 <p class="text-stone-600">Shadow, then lead art, music, or sensory sessions. Under 18 needs a guardian waiver. Optional Alzheimer's Association courses.</p>
             </a>
         </div>
-        <div class="mt-8 bg-stone-900 text-stone-100 rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="mt-8 quiet-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" style="background: var(--lilac);">
             <div class="flex items-start gap-4 min-w-0">
                 <img src="microglia_sprite.png" alt="Microglia" class="w-12 h-12 shrink-0">
                 <div>
                     <h3 class="font-serif text-lg text-white">A student question you want to check first?</h3>
-                    <p class="text-sm text-stone-300">Ask Microglia for a classroom-safe explanation before you answer out loud.</p>
+                    <p class="text-sm">Ask Microglia for a classroom-safe explanation before you answer out loud.</p>
                 </div>
             </div>
-            <button type="button" onclick="openMicrogliaChat()" class="w-full sm:w-auto bg-amber-400 text-stone-950 text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-amber-300 transition">Ask Microglia</button>
+            <button type="button" onclick="openMicrogliaChat()" class="w-full sm:w-auto bg-plum text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:opacity-90 transition">Ask Microglia</button>
         </div>
     
 </div>
@@ -281,7 +272,7 @@
 
         <div class="flex flex-wrap items-center justify-between gap-4">
             <h2 class="font-serif text-2xl text-stone-900">Clipboard lesson card</h2>
-            <button type="button" onclick="window.print()" class="bg-stone-900 text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-stone-700 transition">Print lesson card</button>
+            <button type="button" onclick="window.print()" class="bg-plum text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:opacity-90 transition">Print lesson card</button>
         </div>
     
 </div>
@@ -333,18 +324,19 @@
         </p>
     </section>
 
-    <footer class="no-print border-t border-stone-200 bg-paper py-10 text-center text-xs text-stone-500">
-        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <span>&copy; 2026 The Pillar Project. All rights reserved.</span>
-            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-                <a href="parent-guide.html" class="hover:text-stone-900">Parent guide</a>
-                <a href="guide-9-12.html" class="hover:text-stone-900">Core book agents</a>
-                <a href="sources.html" class="hover:text-stone-900">Sources</a>
-                <a href="privacy.html" class="hover:text-stone-900">Privacy</a>
-                <a href="mailto:contactpillarproject@gmail.com" class="hover:text-stone-900">contactpillarproject@gmail.com</a>
-            </div>
+    <footer class="site-footer no-print">
+        <p class="sign-off">The Pillar Project</p>
+        <h2>Contact Us</h2>
+        <div class="footer-links">
+            <a href="mailto:contactpillarproject@gmail.com">contactpillarproject@gmail.com</a>
+            <a href="https://instagram.com/thepillarproject1" target="_blank" rel="noopener noreferrer">@thepillarproject1</a>
+        </div>
+        <div class="footer-meta">
+            <p>&copy; 2026 The Pillar Project. All rights reserved.</p>
+            <p><a href="index.html#signup">Parent sign-up</a> <a href="privacy.html">Privacy</a> <a href="sources.html">Sources</a></p>
         </div>
     </footer>
+
 
     
     <button type="button" id="pillar-chat-btn" onclick="toggleChat()" aria-label="Ask Microglia">

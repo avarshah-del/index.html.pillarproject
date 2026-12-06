@@ -13,10 +13,9 @@
     <meta property="og:image" content="https://pillarproject.online/visit-company-soft.jpg">
 <title>The Pillar Project | Gen Z Memory Care Respite</title>
     
-    <!-- Google Fonts: Montserrat (Headings) & Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -25,15 +24,22 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        heading: ['Montserrat', 'sans-serif'],
-                        mono: ['Share Tech Mono', 'monospace'],
+                        heading: ['Fraunces', 'Georgia', 'serif'],
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        hand: ['Caveat', 'cursive'],
                     },
                     colors: {
-                        paper: '#faf8f5',
+                        paper: '#F8F6EF',
+                        ink: '#2D2D2E',
+                        olive: '#53573C',
+                        sage: '#AAAD95',
+                        lilac: '#E9DFEE',
+                        plum: '#5E3A73',
+                        marigold: '#E0A526',
                         pillar: {
-                            light: '#f3e8ff',
-                            DEFAULT: '#9333ea',
-                            dark: '#581c87',
+                            light: '#E9DFEE',
+                            DEFAULT: '#5E3A73',
+                            dark: '#432850',
                         }
                     },
                     animation: {
@@ -49,14 +55,15 @@
             }
         }
     </script>
+    <link rel="stylesheet" href="org.css">
     <style>
         a:focus-visible, button:focus-visible, input:focus-visible {
-            outline: 3px solid #581c87 !important;
+            outline: 3px solid #5E3A73 !important;
             outline-offset: 3px;
         }
         .skip-link {
             position: absolute; left: 1rem; top: -3rem; z-index: 80;
-            background: #581c87; color: #fff; font-weight: 700;
+            background: #5E3A73; color: #fff; font-weight: 700;
             padding: 0.6rem 1rem; border-radius: 999px;
         }
         .skip-link:focus { top: 0.5rem; }
@@ -65,11 +72,11 @@
         #signup button,
         #signup [data-signup-status] { scroll-margin-top: 9rem; }
         .signup-band {
-            background: linear-gradient(115deg, #581c87 0%, #6d28d9 52%, #9333ea 100%);
+            background: #5E3A73;
             color: #fff;
             padding: 2.75rem 0 2.5rem;
-            border-top: 4px solid #f3e8ff;
-            border-bottom: 4px solid #f3e8ff;
+            border-top: 4px solid #E9DFEE;
+            border-bottom: 4px solid #E9DFEE;
         }
         .signup-band-grid {
             display: grid;
@@ -83,7 +90,7 @@
             font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: #f3e8ff;
+            color: #E9DFEE;
         }
         .signup-band h2 {
             margin: 0 0 0.7rem;
@@ -95,7 +102,7 @@
         .signup-lead {
             margin: 0;
             max-width: 36rem;
-            color: #f3e8ff;
+            color: #E9DFEE;
             font-size: 1.08rem;
             line-height: 1.5;
         }
@@ -145,8 +152,18 @@
             color: #fff;
             font-weight: 700;
         }
-        #signup .signup-required { color: #fde68a; font-weight: 700; }
-        #signup .signup-optional { color: #e9d5ff; font-weight: 500; }
+        #signup .signup-required { color: #E9DFEE; font-weight: 700; }
+        #signup .signup-optional { color: #E9DFEE; font-weight: 500; }
+        #signup .signup-options { margin: 0 0 0.75rem; }
+        #signup .signup-options summary {
+            cursor: pointer;
+            color: #fff;
+            font-weight: 600;
+            width: fit-content;
+            list-style: none;
+        }
+        #signup .signup-options summary::-webkit-details-marker { display: none; }
+        #signup .signup-options[open] summary { margin-bottom: 0.75rem; }
         #signup input[type="email"],
         #signup input[type="text"] {
             display: block;
@@ -165,8 +182,8 @@
             border: 0;
             border-radius: 999px;
             background: #fff;
-            color: #581c87;
-            font-family: Montserrat, sans-serif;
+            color: #5E3A73;
+            font-family: Fraunces, Georgia, serif;
             font-size: 1.05rem;
             font-weight: 800;
             line-height: 1.1;
@@ -174,7 +191,7 @@
             cursor: pointer;
             box-shadow: 0 10px 24px rgba(49, 10, 80, 0.28);
         }
-        #signup .signup-submit:hover:not(:disabled) { background: #f3e8ff; }
+        #signup .signup-submit:hover:not(:disabled) { background: #E9DFEE; }
         #signup .signup-submit:disabled {
             opacity: 0.55;
             cursor: not-allowed;
@@ -217,14 +234,14 @@
             place-content: center;
         }
         #signup .signup-choice input:checked {
-            background: #fde68a;
-            border-color: #fde68a;
+            background: #E9DFEE;
+            border-color: #E9DFEE;
         }
         #signup .signup-choice input:checked::after {
             content: "";
             width: 0.32rem;
             height: 0.6rem;
-            border: solid #581c87;
+            border: solid #5E3A73;
             border-width: 0 2px 2px 0;
             transform: rotate(45deg) translate(-1px, -1px);
         }
@@ -272,7 +289,7 @@
             overflow-wrap: anywhere;
         }
         #signup .is-pending {
-            color: #581c87;
+            color: #5E3A73;
             background: #fff;
             border: 2px solid #e9d5ff;
         }
@@ -321,102 +338,87 @@
         .heard-on li { display: inline-flex; align-items: center; }
         .heard-on li:not(:last-child)::after {
             content: "·";
-            color: #9333ea;
+            color: #53573C;
             padding: 0 0.7rem;
         }
         .donate-note {
             margin: 0.85rem auto 0;
             max-width: 40rem;
             padding: 0 0.25rem;
-            text-align: center;
+            text-align: left;
+            margin-left: 0;
             font-size: 0.8125rem;
             line-height: 1.45;
-            color: #475569;
+            color: #2D2D2E;
         }
-        .home-hero { padding-top: 9rem; }
     </style>
     <link rel="stylesheet" href="chat-button.css">
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+<body class="org bg-paper text-ink font-sans antialiased overflow-x-hidden">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="site-header fixed top-0 inset-x-0 z-50">
-    <!-- TOP HUB SWITCHER -->
-    <div class="bg-slate-100 border-b border-slate-200 px-3 sm:px-6 py-2 flex justify-between items-center gap-2 text-sm font-sans text-slate-600 shadow-sm">
-        <span class="font-medium tracking-wide leading-snug min-w-0 text-sm">Current Hub: The Pillar Project (Main)</span>
-        <a href="case-alzheimers.html" class="shrink-0 whitespace-nowrap bg-pillar text-white px-3 sm:px-4 py-1 rounded-full font-semibold hover:bg-pillar-dark transition-colors shadow-sm">
-            ⟲ Switch to Case Alzheimer's
-        </a>
+    <div class="site-header">
+    <div class="hub-switch">
+        <span>Current Hub: The Pillar Project (Main)</span>
+        <a href="case-alzheimers.html">Switch to Case Alzheimer's</a>
     </div>
-
-    <!-- Navigation -->
-    <nav class="bg-white/95 backdrop-blur-md shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <div class="flex-shrink-0">
-                    <a href="index.html">
-                        <img src="The Pillar Project.PNG" alt="The Pillar Project Logo" class="h-14 w-auto drop-shadow-sm hover:scale-105 transition">
-                    </a>
-                </div>
-                
-                <!-- SPONSOR PORTAL BUTTON -->
-                <div class="hidden md:block ml-4">
-                    <a href="sponsor-portal.html" class="text-teal-700 border-2 border-teal-600 px-5 py-2 rounded-full font-semibold text-sm hover:bg-teal-50 hover:shadow-sm transition-all flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                        Sponsor Portal
-                    </a>
-                </div>
-
-                <div class="hidden lg:flex gap-x-3 xl:gap-x-4 items-center ml-auto">
-                    <a href="index.html" class="font-medium text-pillar transition" aria-current="page">Home</a>
-                    <a href="about.html" class="font-medium text-slate-600 hover:text-pillar transition">Our Story</a>
-                    <a href="volunteer.html" class="font-medium text-slate-600 hover:text-pillar transition">Volunteer</a>
-                    <a href="book.html" class="font-medium text-slate-600 hover:text-pillar transition">The Book</a>
-                    <a href="media.html" class="font-medium text-slate-600 hover:text-pillar transition">Media</a>
-                    <a href="#signup" class="whitespace-nowrap text-sm font-bold text-pillar border-2 border-pillar px-3 py-1.5 rounded-full hover:bg-pillar-light transition">Parent sign-up</a>
-                    <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="bg-pillar text-white px-5 py-2 rounded-full font-semibold hover:bg-pillar-dark transition shadow-md hover:shadow-lg">Donate</a>
-                </div>
-                <button type="button" class="lg:hidden ml-auto inline-flex items-center justify-center w-11 h-11 rounded-full text-slate-700 hover:bg-pillar-light" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" onclick="toggleMobileMenu(this)">
-                    <svg class="menu-icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                    <svg class="menu-icon-close hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
+    <nav class="site-nav" aria-label="Main">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <img src="The Pillar Project.PNG" alt="The Pillar Project Logo">
+            </a>
+            <a href="sponsor-portal.html" class="nav-sponsor">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                Sponsor Portal
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="is-current" aria-current="page">Home</a>
+                <a href="about.html">Our Story</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="book.html">The Book</a>
+                <a href="media.html">Media</a>
+                <a href="#signup" class="btn-outline btn-sm">Parent sign-up</a>
+                <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="btn-marigold btn-sm">Donate</a>
             </div>
-            <div id="mobile-menu" class="lg:hidden hidden border-t border-slate-100 pb-4">
-                <a href="index.html" class="block px-3 py-3 rounded-lg font-medium text-pillar bg-pillar-light/70" aria-current="page">Home</a>
-                <a href="about.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">Our Story</a>
-                <a href="volunteer.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">Volunteer</a>
-                <a href="book.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">The Book</a>
-                <a href="media.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">Media</a>
-                <a href="#signup" class="block px-3 py-3 rounded-lg font-bold text-pillar bg-pillar-light/70">Parent sign-up</a>
-                <a href="sponsor-portal.html" class="md:hidden block px-3 py-3 rounded-lg font-medium text-teal-700">Sponsor Portal</a>
-                <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="mt-2 block bg-pillar text-white px-5 py-3 rounded-full font-semibold text-center shadow-md">Donate</a>
-            </div>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" onclick="toggleMobileMenu(this)">
+                <svg class="menu-icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <svg class="menu-icon-close hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a href="index.html" class="is-current" aria-current="page">Home</a>
+            <a href="about.html">Our Story</a>
+            <a href="volunteer.html">Volunteer</a>
+            <a href="book.html">The Book</a>
+            <a href="media.html">Media</a>
+            <a href="#signup">Parent sign-up</a>
+            <a href="sponsor-portal.html" class="only-mobile">Sponsor Portal</a>
+            <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="btn-marigold">Donate</a>
         </div>
     </nav>
     </div>
 
     <main id="main">
-    <!-- HERO SECTION -->
-    <section class="home-hero pb-16 px-4 sm:px-6 lg:px-8 bg-slate-50">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div class="text-left md:pr-4">
-                <h1 class="font-heading text-5xl md:text-6xl text-slate-900 tracking-tight mb-6">
-                    Bridging the Gap in <span class="text-transparent bg-clip-text bg-gradient-to-r from-pillar to-pillar-dark">Memory Care</span>
-                </h1>
-                <p class="mt-4 text-xl text-slate-600 leading-relaxed">
-                    When Alzheimer's impacts a family, primary caregivers shoulder immense burnout. The Pillar Project is a Gen Z-led initiative providing grassroots, intergenerational respite through our "Divide &amp; Pamper" model.
-                </p>
-                <div class="mt-10 flex flex-col sm:flex-row gap-4">
-                    <a href="#about-model" class="bg-pillar text-white text-center px-8 py-3 rounded-full font-bold text-lg hover:bg-pillar-dark transition shadow-lg">Learn How We Help</a>
-                    <a href="volunteer.html" class="bg-white text-pillar text-center border-2 border-pillar px-8 py-3 rounded-full font-bold text-lg hover:bg-pillar-light transition shadow-lg">Join the Movement</a>
-                </div>
-                <p class="mt-8 text-sm font-bold text-slate-800">Based in Livingston, NJ</p>
-            </div>
-            <div class="mt-2 md:mt-0">
-                <div class="overflow-hidden rounded-2xl border-4 border-white shadow-xl bg-slate-200 aspect-[3/4] mx-auto w-full">
-                    <img src="visit-company-soft.jpg" alt="Gen Z volunteers with memory care residents during a visit" class="w-full h-full object-cover object-center">
+    <section class="home-hero">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <h1>Time with the person. A <span class="plum-word">break</span> for the person caring for them.</h1>
+                <p class="hero-lead">When someone has Alzheimer's, the person caring for them rarely gets a break.</p>
+                <div class="hero-actions">
+                    <a href="#about-model" class="btn-plum">See how a visit works</a>
+                    <a href="volunteer.html" class="text-link">Volunteer with us</a>
                 </div>
             </div>
+            <figure class="hero-figure">
+                <div class="hero-frame">
+                    <img class="hero-photo" src="images/hero-hands.jpg" alt="A younger person's hands holding an older person's hands" width="1600" height="1143">
+                    <img class="leaf leaf-a" src="images/leaf-vine.png" alt="">
+                    <img class="leaf leaf-b" src="images/leaf-curl.png" alt="">
+                    <img class="leaf leaf-c" src="images/leaf-tip.png" alt="">
+                </div>
+                <figcaption class="hand-caption">Small moments, real company.</figcaption>
+                <p class="photo-credit">Photo: Shamim Nakhaei / Unsplash</p>
+            </figure>
         </div>
     </section>
 
@@ -438,6 +440,8 @@
                                 <input id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="254" aria-required="true">
                             </div>
                             <div class="signup-more">
+                                <details class="signup-options">
+                                    <summary>More options</summary>
                                 <div class="signup-name">
                                     <label for="signup-name">Parent name <span class="signup-optional">(optional)</span></label>
                                     <input id="signup-name" name="name" type="text" autocomplete="name" maxlength="200">
@@ -478,6 +482,7 @@
                                 <div class="signup-hp" aria-hidden="true">
                                     <input type="checkbox" name="interests" value="" data-heard-interest tabindex="-1">
                                 </div>
+                                </details>
                                 <label class="signup-choice">
                                     <input id="signup-consent" type="checkbox" name="consent" value="yes" required aria-required="true">
                                     <span>I agree to get emails from The Pillar Project. I can unsubscribe anytime by emailing contactpillarproject@gmail.com.</span>
@@ -495,196 +500,178 @@
         </div>
     </section>
 
-    <section id="donate" class="bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-12" aria-labelledby="donate-heading">
-        <div class="max-w-2xl mx-auto text-center">
-            <h2 id="donate-heading" class="font-heading text-3xl text-slate-900 mb-5">Support The Pillar Project</h2>
-            <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="inline-block bg-pillar text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-pillar-dark transition shadow-lg">Donate</a>
+    <section id="donate" class="section" aria-labelledby="donate-heading">
+        <div class="wrap-narrow">
+            <h2 id="donate-heading">Support The Pillar Project</h2>
+            <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="btn-marigold">Donate</a>
             <p class="donate-note">The Pillar Project is fiscally sponsored by Hack Club (HCB), a 501(c)(3) nonprofit (EIN 81-2908499), so donations are tax-deductible.</p>
         </div>
     </section>
 
-    <!-- Trust & Partnership Bar -->
-    <div id="as-heard-on" class="bg-white border-y border-slate-200 py-6">
-        <div class="max-w-6xl mx-auto px-4 flex flex-col items-center gap-4 text-center text-slate-500 font-semibold text-sm uppercase tracking-wider">
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-8">
-                <span>In Partnership With: Brandywine Living</span>
-                <span class="hidden sm:inline text-pillar" aria-hidden="true">•</span>
-                <span>Est. 2024</span>
-            </div>
-            <p class="uppercase tracking-wider">As Heard On</p>
-            <ul class="heard-on max-w-4xl normal-case tracking-normal">
-                <li><a href="https://youtu.be/gt-3szETZjg" target="_blank" rel="noopener" class="text-pillar hover:text-pillar-dark underline underline-offset-4">Reading With Your Kids podcast</a></li>
-                <li><a href="https://alzheimersspeaks.com/bridging-the-dementia-generation-gap-the-pillar-project/" target="_blank" rel="noopener" class="text-pillar hover:text-pillar-dark underline underline-offset-4">Alzheimer's Speaks with Lori La Bey</a></li>
-                <li><a href="https://www.etregirls.com/the-epic-mentor-newsletter/from-mic-drop-to-book-launch-when-a-ted-ed-talk-becomes-a-book-two-weeks-later" target="_blank" rel="noopener" class="text-pillar hover:text-pillar-dark underline underline-offset-4">The Epic Mentor Guide newsletter</a></li>
-                <li><a href="https://www.youtube.com/watch?v=rHwoYGU_3UA" target="_blank" rel="noopener" class="text-pillar hover:text-pillar-dark underline underline-offset-4">TED-Ed</a></li>
+    <div id="as-heard-on" class="section band-soft">
+        <div class="wrap">
+            <p class="kicker">In Partnership With: Brandywine Living · Est. 2024</p>
+            <p class="kicker">As Heard On</p>
+            <ul class="heard-row">
+                <li><a href="https://youtu.be/gt-3szETZjg" target="_blank" rel="noopener">Reading With Your Kids podcast</a></li>
+                <li><a href="https://alzheimersspeaks.com/bridging-the-dementia-generation-gap-the-pillar-project/" target="_blank" rel="noopener">Alzheimer's Speaks with Lori La Bey</a></li>
+                <li><a href="https://www.etregirls.com/the-epic-mentor-newsletter/from-mic-drop-to-book-launch-when-a-ted-ed-talk-becomes-a-book-two-weeks-later" target="_blank" rel="noopener">The Epic Mentor Guide newsletter</a></li>
+                <li><a href="https://www.youtube.com/watch?v=rHwoYGU_3UA" target="_blank" rel="noopener">TED-Ed</a></li>
             </ul>
         </div>
     </div>
 
-    <!-- Divide &amp; Pamper Section -->
-    <section id="about-model" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 bg-slate-50">
-        <h2 class="font-heading text-4xl text-center text-slate-900 mb-16">Our "Divide &amp; Pamper" Model</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 transition duration-300 hover:-translate-y-2 hover:shadow-md group">
-                <svg class="w-12 h-12 text-pillar mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
-                <h3 class="font-heading text-xl mb-3 text-slate-900">Company and a break</h3>
-                <p class="text-slate-600 leading-relaxed">A visit is company, a simple sensory activity, and time for the caregiver to step away.</p>
-            </div>
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 transition duration-300 hover:-translate-y-2 hover:shadow-md group">
-                <svg class="w-12 h-12 text-pillar mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8zm12 2h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-2m-7-9v2m4-2v2M7 5v2"></path></svg>
-                <h3 class="font-heading text-xl mb-3 text-slate-900">Caregiver Respite</h3>
-                <p class="text-slate-600 leading-relaxed">While patients are safely and actively engaged, primary family caregivers receive dedicated, guilt-free time to step away, breathe, and recharge their own batteries.</p>
-            </div>
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 transition duration-300 hover:-translate-y-2 hover:shadow-md group">
-                <svg class="w-12 h-12 text-pillar mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-                <h3 class="font-heading text-xl mb-3 text-slate-900">Intergenerational Connection</h3>
-                <p class="text-slate-600 leading-relaxed">Bridging the gap between Gen Z and seniors, we foster meaningful, one-on-one relationships that bring joy and dignity back to aging while instilling deep empathy in our youth volunteers.</p>
+    <section id="about-model" class="section">
+        <div class="wrap">
+            <h2>Our "Divide &amp; Pamper" Model</h2>
+            <div class="model-row">
+                <article>
+                    <img class="sprig" src="images/leaf-round.png" alt="">
+                    <h3>Company and a break</h3>
+                    <p>A visit is company, a simple sensory activity, and time for the caregiver to step away.</p>
+                </article>
+                <article>
+                    <img class="sprig" src="images/leaf-tip.png" alt="">
+                    <h3>Caregiver Respite</h3>
+                    <p>While patients are safely and actively engaged, primary family caregivers receive dedicated, guilt-free time to step away, breathe, and recharge their own batteries.</p>
+                </article>
+                <article>
+                    <img class="sprig" src="images/leaf-wave.png" alt="">
+                    <h3>Intergenerational Connection</h3>
+                    <p>Bridging the gap between Gen Z and seniors, we foster meaningful, one-on-one relationships that bring joy and dignity back to aging while instilling deep empathy in our youth volunteers.</p>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Quick Book Promo -->
-    <section id="case-alzheimers" class="py-20 bg-pillar-dark text-white text-center">
-        <div class="max-w-4xl mx-auto px-4">
-            <span class="uppercase tracking-widest text-pillar-light font-bold text-sm mb-2 block">Available Now</span>
-            <h2 class="font-heading text-4xl mb-6">Case Alzheimer's: A Brain HQ Mystery</h2>
-            <p class="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">
-                Written for ages 6–12. Join Agent H.M. on a spy adventure inside the brain to learn how memories work and how to show empathy to loved ones.
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="https://www.amazon.com/dp/B0HS4D51WL" target="_blank" rel="noopener" class="inline-block bg-yellow-400 text-slate-900 px-8 py-3 rounded-full font-bold hover:bg-yellow-300 transition shadow-lg hover:-translate-y-1">Buy on Amazon</a>
-                <a href="book.html" class="inline-block bg-yellow-400 text-slate-900 px-8 py-3 rounded-full font-bold hover:bg-yellow-300 transition shadow-lg hover:-translate-y-1">Get the Book</a>
-                <a href="case-alzheimers.html" class="inline-block bg-white text-pillar-dark px-8 py-3 rounded-full font-bold hover:bg-slate-100 transition shadow-lg hover:-translate-y-1">Enter Brain HQ</a>
+    <section id="case-alzheimers" class="book-band">
+        <div class="book-band-grid">
+            <img class="book-cover" src="titlenew.jpg" alt="Case Alzheimer's book cover, illustrated by Carlie Cohen" width="1600" height="1600">
+            <div>
+                <p class="kicker">Available Now</p>
+                <h2>Case Alzheimer's: A Brain HQ Mystery</h2>
+                <p class="lede">Written for ages 6–12. Join Agent H.M. on a spy adventure inside the brain to learn how memories work and how to show empathy to loved ones.</p>
+                <div class="book-actions">
+                    <a href="https://www.amazon.com/dp/B0HS4D51WL" target="_blank" rel="noopener" class="btn-marigold">Buy on Amazon</a>
+                    <a href="book.html" class="btn-plum">Get the Book</a>
+                    <a href="case-alzheimers.html" class="btn-outline">Enter Brain HQ</a>
+                </div>
+                <p>The word list — each story word beside its science word — is in the <a href="parent-guide.html#glossary" class="text-link">Parent Guide glossary</a>.</p>
             </div>
-            <p class="mt-6 text-base text-slate-200 max-w-2xl mx-auto">
-                The word list — each story word beside its science word — is in the <a href="parent-guide.html#glossary" class="text-white font-semibold underline">Parent Guide glossary</a>.
-            </p>
         </div>
     </section>
 
-    <section id="recent-visits" class="py-20 bg-white px-4 sm:px-6 lg:px-8 border-b border-slate-200">
-        <div class="max-w-6xl mx-auto">
-            <p class="text-center text-sm font-bold uppercase tracking-widest text-pillar mb-3">A Livingston, NJ middle school · fall 2026</p>
-            <h2 class="font-heading text-4xl text-center text-slate-900 mb-6">Recent visits</h2>
-            <p class="text-center text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto mb-10">
-                In fall 2026, Ava read <em>Case Alzheimer's</em> with 6th grade classes at a Livingston, NJ middle school. After the book, each class did a hands-on brain-parts activity.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                <figure class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
-                    <img src="reading-visit-1.jpg" alt="Ava presenting the Brain HQ slide to a 6th grade class" width="1280" height="960" loading="lazy" class="w-full h-auto">
-                    <figcaption class="px-4 py-3 text-sm text-slate-600">Ava presenting the Brain HQ slide to a 6th grade class.</figcaption>
+    <section id="recent-visits" class="section">
+        <div class="wrap">
+            <p class="kicker">A Livingston, NJ middle school · fall 2026</p>
+            <h2>Recent visits</h2>
+            <p class="lede">In fall 2026, Ava read <em>Case Alzheimer's</em> with 6th grade classes at a Livingston, NJ middle school. After the book, each class did a hands-on brain-parts activity.</p>
+            <figure class="visits-wide">
+                <img src="reading-visit-1.jpg" alt="Ava presenting the Brain HQ slide to a 6th grade class" width="1280" height="960" loading="lazy">
+                <figcaption class="visit-caption">Ava presenting the Brain HQ slide to a 6th grade class.</figcaption>
+            </figure>
+            <div class="visits-row">
+                <figure>
+                    <img src="reading-visit-2.jpg" alt="Ava starting the Case Alzheimer's reading in a 6th grade classroom" width="960" height="960" loading="lazy">
+                    <figcaption class="visit-caption">Ava starting the Case Alzheimer's reading in a 6th grade classroom.</figcaption>
                 </figure>
-                <figure class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
-                    <img src="reading-visit-2.jpg" alt="Ava starting the Case Alzheimer's reading in a 6th grade classroom" width="960" height="960" loading="lazy" class="w-full h-auto">
-                    <figcaption class="px-4 py-3 text-sm text-slate-600">Ava starting the Case Alzheimer's reading in a 6th grade classroom.</figcaption>
+                <figure>
+                    <img src="reading-visit-3.jpg" alt="Ava reading Case Alzheimer's aloud to a 6th grade class" width="960" height="1280" loading="lazy">
+                    <figcaption class="visit-caption">Ava reading Case Alzheimer's aloud to a 6th grade class.</figcaption>
                 </figure>
-                <figure class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
-                    <img src="reading-visit-3.jpg" alt="Ava reading Case Alzheimer's aloud to a 6th grade class" width="960" height="1280" loading="lazy" class="w-full h-auto">
-                    <figcaption class="px-4 py-3 text-sm text-slate-600">Ava reading Case Alzheimer's aloud to a 6th grade class.</figcaption>
-                </figure>
-                <figure class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
-                    <img src="reading-visit-4.jpg" alt="Ava and a co-presenter leading a hands-on brain-parts activity with a 6th grade class" width="960" height="1280" loading="lazy" class="w-full h-auto">
-                    <figcaption class="px-4 py-3 text-sm text-slate-600">Ava and a co-presenter leading a hands-on brain-parts activity with a 6th grade class.</figcaption>
+                <figure>
+                    <img src="reading-visit-4.jpg" alt="Ava and a co-presenter leading a hands-on brain-parts activity with a 6th grade class" width="960" height="1280" loading="lazy">
+                    <figcaption class="visit-caption">Ava and a co-presenter leading a hands-on brain-parts activity with a 6th grade class.</figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
-    <section id="book-a-reading" class="py-20 bg-pillar-light px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mx-auto text-center">
-            <h2 class="font-heading text-4xl text-slate-900 mb-4">Book a reading</h2>
-            <p class="text-lg text-slate-700 leading-relaxed mb-8">
-                Teachers and librarians can book a visit for grades 3–6. A visit includes the reading of <em>Case Alzheimer's</em>, a hands-on brain activity, and a spy worksheet.
-            </p>
-            <a href="mailto:contactpillarproject@gmail.com?subject=Book%20a%20Case%20Alzheimer%27s%20reading" class="inline-block bg-pillar text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-pillar-dark transition shadow-lg">Book a reading</a>
-            <p class="mt-4 text-sm text-slate-600">contactpillarproject@gmail.com</p>
+    <section id="book-a-reading" class="section band-lilac">
+        <div class="wrap-narrow">
+            <h2>Book a reading</h2>
+            <p class="lede">Teachers and librarians can book a visit for grades 3–6. A visit includes the reading of <em>Case Alzheimer's</em>, a hands-on brain activity, and a spy worksheet.</p>
+            <a href="mailto:contactpillarproject@gmail.com?subject=Book%20a%20Case%20Alzheimer%27s%20reading" class="btn-plum">Book a reading</a>
+            <p class="photo-credit" style="margin-top:0.8rem;">contactpillarproject@gmail.com</p>
         </div>
     </section>
 
-    <section id="classroom-resources" class="py-20 bg-slate-50 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
-        <div class="max-w-3xl mx-auto">
-            <h2 class="font-heading text-4xl text-center text-slate-900 mb-4">Free classroom resources</h2>
-            <p class="text-center text-lg text-slate-600 leading-relaxed mb-8">
-                For a grades 3–6 visit. The one-period classroom flow is on the <a href="educators.html" class="text-pillar font-semibold hover:underline">educators page</a>.
-            </p>
-            <ul class="space-y-4">
-                <li class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                    <h3 class="font-heading text-xl text-slate-900 mb-2">Spy worksheet</h3>
-                    <p class="text-slate-600 leading-relaxed mb-4">The mission packet: a debrief, a memory sketch, and a brain-parts page to print for class.</p>
-                    <a href="mission-packet.pdf" class="inline-block bg-pillar text-white px-6 py-3 rounded-full font-bold hover:bg-pillar-dark transition shadow-md">Download the spy worksheet</a>
+    <section id="classroom-resources" class="section">
+        <div class="wrap-narrow">
+            <h2>Free classroom resources</h2>
+            <p class="lede">For a grades 3–6 visit. The one-period classroom flow is on the <a href="educators.html" class="text-link">educators page</a>.</p>
+            <ul class="stack">
+                <li class="quiet-card">
+                    <h3>Spy worksheet</h3>
+                    <p class="lede">The mission packet: a debrief, a memory sketch, and a brain-parts page to print for class.</p>
+                    <a href="mission-packet.pdf" class="btn-plum">Download the spy worksheet</a>
                 </li>
-                <li class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                    <h3 class="font-heading text-xl text-slate-900 mb-2">Brain papercraft</h3>
-                    <p class="text-slate-600 leading-relaxed mb-4">A printable 2-page build kit. Print at 100%.</p>
-                    <a href="brain-papercraft.pdf" target="_blank" rel="noopener" class="inline-block bg-pillar text-white px-6 py-3 rounded-full font-bold hover:bg-pillar-dark transition shadow-md">Download the brain papercraft</a>
+                <li class="quiet-card">
+                    <h3>Brain papercraft</h3>
+                    <p class="lede">A printable 2-page build kit. Print at 100%.</p>
+                    <a href="brain-papercraft.pdf" target="_blank" rel="noopener" class="btn-plum">Download the brain papercraft</a>
                 </li>
-                <li class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                    <h3 class="font-heading text-xl text-slate-900 mb-2"><a href="training-zone.html" class="hover:text-pillar">Agent Training Zone</a></h3>
-                    <p class="text-slate-600 leading-relaxed mb-4">Kids play through four brain zones with a first name or nickname. No account.</p>
-                    <a href="training-zone.html" class="inline-block bg-pillar text-white px-6 py-3 rounded-full font-bold hover:bg-pillar-dark transition shadow-md">Open the Agent Training Zone</a>
+                <li class="quiet-card">
+                    <h3><a href="training-zone.html" class="text-link">Agent Training Zone</a></h3>
+                    <p class="lede">Kids play through four brain zones with a first name or nickname. No account.</p>
+                    <a href="training-zone.html" class="btn-plum">Open the Agent Training Zone</a>
                 </li>
             </ul>
         </div>
     </section>
 
-    <section class="py-16 bg-slate-50 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
-        <div class="max-w-3xl mx-auto text-center">
-            <h2 class="font-heading text-3xl md:text-4xl text-slate-900 mb-4">Watch and follow along</h2>
-            <p class="text-lg text-slate-600 leading-relaxed">
-                Ava's talk and photos from visits are on the Media page.
+    <section class="section band-soft">
+        <div class="wrap-narrow">
+            <h2>Watch and follow along</h2>
+            <p class="lede">Ava's talk and photos from visits are on the Media page.</p>
+            <div class="book-actions">
+                <a href="media.html" class="btn-plum">Watch Ava's talk</a>
+                <a href="media.html#the-gram" class="btn-outline">See Instagram on the Media page</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="partners" class="section">
+        <div class="wrap">
+            <h2>Endorsements and collaborations</h2>
+            <p class="lede">Teepa Snow and Illana Raia formally endorsed <em>Case Alzheimer's</em>. Lori La Bey collaborated with the project.</p>
+            <div class="partner-grid">
+                <a href="https://teepasnow.com/" target="_blank" rel="noopener noreferrer">
+                    <p class="kicker">Endorsed the book</p>
+                    <h3>Teepa Snow ↗</h3>
+                    <p>Positive Approach to Care.</p>
+                </a>
+                <a href="https://www.etregirls.com/the-epic-mentor-newsletter/from-mic-drop-to-book-launch-when-a-ted-ed-talk-becomes-a-book-two-weeks-later" target="_blank" rel="noopener noreferrer">
+                    <p class="kicker">Endorsed the book</p>
+                    <h3>Illana Raia ↗</h3>
+                    <p>Epic Mentor. She featured the book in her newsletter.</p>
+                </a>
+                <a href="https://www.dementiamap.com/" target="_blank" rel="noopener noreferrer">
+                    <p class="kicker">Collaborated</p>
+                    <h3>Lori La Bey ↗</h3>
+                    <p>Dementia Map.</p>
+                </a>
+            </div>
+            <p class="lede" style="margin-top:1.75rem;">The project has also collaborated with <a href="https://wearehfc.org/team/" target="_blank" rel="noopener noreferrer" class="text-link">HFC (Hilarity for Charity)</a>, <a href="https://litlitpublishing.com/about" target="_blank" rel="noopener noreferrer" class="text-link">Alice-Kate Lamb</a>, and <a href="https://www.imdb.com/name/nm6214398/" target="_blank" rel="noopener noreferrer" class="text-link">Anke Hofmann</a>. Families who need support can use the <a href="https://www.alz.org/" target="_blank" rel="noopener noreferrer" class="text-link">Alzheimer's Association</a> helpline and local groups. <span class="photo-credit" style="display:block;margin-top:0.45rem;">The Alzheimer's Association link is a public resource for families, not a partnership.</span></p>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p class="sign-off">The Pillar Project</p>
+        <h2>Contact Us</h2>
+        <div class="footer-links">
+            <a href="mailto:contactpillarproject@gmail.com">contactpillarproject@gmail.com</a>
+            <a href="https://instagram.com/thepillarproject1" target="_blank" rel="noopener noreferrer">@thepillarproject1</a>
+        </div>
+        <div class="footer-meta">
+            <p>&copy; 2026 The Pillar Project. All rights reserved.</p>
+            <p>
+                <a href="index.html#signup">Parent sign-up</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="sources.html">Sources</a>
             </p>
-            <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-                <a href="media.html" class="bg-pillar text-white text-center px-8 py-3 rounded-full font-bold text-lg hover:bg-pillar-dark transition shadow-lg">Watch Ava's talk</a>
-                <a href="media.html#the-gram" class="bg-white text-pillar text-center border-2 border-pillar px-8 py-3 rounded-full font-bold text-lg hover:bg-pillar-light transition">See Instagram on the Media page</a>
-            </div>
         </div>
-    </section>
-
-
-    <!-- Our Partners Section -->
-    <section id="partners" class="py-20 bg-slate-100 border-t border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="font-heading text-4xl text-center text-slate-900 mb-6">Endorsements and collaborations</h2>
-            <p class="text-center text-slate-600 mb-12 max-w-3xl mx-auto">Teepa Snow and Illana Raia formally endorsed <em>Case Alzheimer's</em>. Lori La Bey collaborated with the project.</p>
-            <div class="grid md:grid-cols-3 gap-6">
-                <a href="https://teepasnow.com/" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-slate-200 transition duration-300 hover:-translate-y-2">
-                    <p class="text-sm font-bold uppercase tracking-widest text-pillar mb-2">Endorsed the book</p>
-                    <h3 class="font-heading text-xl text-pillar-dark mb-2">Teepa Snow ↗</h3>
-                    <p class="text-slate-600">Positive Approach to Care.</p>
-                </a>
-                <a href="https://www.etregirls.com/the-epic-mentor-newsletter/from-mic-drop-to-book-launch-when-a-ted-ed-talk-becomes-a-book-two-weeks-later" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-slate-200 transition duration-300 hover:-translate-y-2">
-                    <p class="text-sm font-bold uppercase tracking-widest text-pillar mb-2">Endorsed the book</p>
-                    <h3 class="font-heading text-xl text-pillar-dark mb-2">Illana Raia ↗</h3>
-                    <p class="text-slate-600">Epic Mentor. She featured the book in her newsletter.</p>
-                </a>
-                <a href="https://www.dementiamap.com/" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-md border border-slate-200 transition duration-300 hover:-translate-y-2">
-                    <p class="text-sm font-bold uppercase tracking-widest text-slate-600 mb-2">Collaborated</p>
-                    <h3 class="font-heading text-xl text-pillar-dark mb-2">Lori La Bey ↗</h3>
-                    <p class="text-slate-600">Dementia Map.</p>
-                </a>
-            </div>
-            <p class="text-center text-slate-600 mt-10 max-w-3xl mx-auto">The project has also collaborated with <a href="https://wearehfc.org/team/" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">HFC (Hilarity for Charity)</a>, <a href="https://litlitpublishing.com/about" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">Alice-Kate Lamb</a>, and <a href="https://www.imdb.com/name/nm6214398/" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">Anke Hofmann</a>. Families who need support can use the <a href="https://www.alz.org/" target="_blank" rel="noopener noreferrer" class="text-pillar font-semibold hover:underline">Alzheimer's Association</a> helpline and local groups. <span class="block text-xs text-slate-500 mt-2">The Alzheimer's Association link is a public resource for families, not a partnership.</span></p>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <section class="py-12 bg-slate-900 text-white text-center">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="font-heading text-3xl mb-6">Contact Us</h2>
-            <div class="flex flex-col sm:flex-row justify-center gap-6 mb-8">
-                <a href="mailto:contactpillarproject@gmail.com" class="text-pillar-light hover:text-white transition font-semibold">📧 contactpillarproject@gmail.com</a>
-                <a href="https://instagram.com/thepillarproject1" target="_blank" class="text-pillar-light hover:text-white transition font-semibold">📱 @thepillarproject1</a>
-            </div>
-            <div class="border-t border-slate-700 pt-8 text-sm text-slate-400">
-                &copy; 2026 The Pillar Project. All rights reserved.
-                <p class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2">
-                    <a href="index.html#signup" class="text-pillar-light hover:text-white underline font-semibold">Parent sign-up</a>
-                    <a href="privacy.html" class="hover:text-white underline">Privacy</a>
-                    <a href="sources.html" class="hover:text-white underline">Sources</a>
-                </p>
-            </div>
-        </div>
-    </section>
+    </footer>
     </main>
 
     <!-- MICROGLIA CHAT WIDGET -->

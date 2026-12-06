@@ -16,22 +16,23 @@
     <!-- Google Fonts: Montserrat & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="org.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        heading: ['Montserrat', 'sans-serif'],
+                        heading: ['Fraunces', 'Georgia', 'serif'],
                     },
                     colors: {
                         pillar: {
-                            light: '#f3e8ff',
-                            DEFAULT: '#9333ea',
-                            dark: '#581c87',
+                            light: '#E9DFEE',
+                            DEFAULT: '#5E3A73',
+                            dark: '#432850',
                         }
                     }
                 }
@@ -40,12 +41,12 @@
     </script>
     <style>
         a:focus-visible, button:focus-visible, input:focus-visible {
-            outline: 3px solid #581c87 !important;
+            outline: 3px solid #5E3A73 !important;
             outline-offset: 3px;
         }
         .skip-link {
             position: absolute; left: 1rem; top: -3rem; z-index: 80;
-            background: #581c87; color: #fff; font-weight: 700;
+            background: #5E3A73; color: #fff; font-weight: 700;
             padding: 0.6rem 1rem; border-radius: 999px;
         }
         .skip-link:focus { top: 0.5rem; }
@@ -53,106 +54,73 @@
     </style>
     <link rel="stylesheet" href="chat-button.css">
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+<body class="org bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="site-header fixed top-0 inset-x-0 z-50">
-    <!-- TOP HUB SWITCHER -->
-    <div class="bg-slate-100 border-b border-slate-200 px-3 sm:px-6 py-2 flex justify-between items-center gap-2 text-sm font-sans text-slate-600 shadow-sm">
-        <span class="font-medium tracking-wide leading-snug min-w-0">Current Hub: The Pillar Project (Main)</span>
-        <a href="case-alzheimers.html" class="shrink-0 whitespace-nowrap bg-pillar text-white px-3 sm:px-4 py-1 rounded-full font-semibold hover:bg-pillar-dark transition-colors shadow-sm">
-            ⟲ Switch to Case Alzheimer's
-        </a>
+        <div class="site-header">
+    <div class="hub-switch">
+        <span>Current Hub: The Pillar Project (Main)</span>
+        <a href="case-alzheimers.html">Switch to Case Alzheimer's</a>
     </div>
-
-    <!-- Navigation -->
-    <nav class="bg-white/95 backdrop-blur-md shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <div class="flex-shrink-0">
-                    <a href="index.html">
-                        <img src="The Pillar Project.PNG" alt="The Pillar Project Logo" class="h-14 w-auto drop-shadow-sm hover:scale-105 transition">
-                    </a>
-                </div>
-                <!-- SPONSOR PORTAL BUTTON -->
-                <div class="hidden md:block ml-4">
-                    <a href="sponsor-portal.html" class="text-teal-700 border-2 border-teal-600 px-5 py-2 rounded-full font-semibold text-sm hover:bg-teal-50 hover:shadow-sm transition-all flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                        </svg>
-                        Sponsor Portal
-                    </a>
-                </div>
-                <div class="hidden lg:flex gap-x-3 xl:gap-x-4 items-center ml-auto">
-                    <a href="index.html" class="font-medium text-slate-600 hover:text-pillar transition">Home</a>
-                    <a href="about.html" class="font-medium text-slate-600 hover:text-pillar transition">Our Story</a>
-                    <a href="volunteer.html" class="font-medium text-pillar transition" aria-current="page">Volunteer</a>
-                    <a href="book.html" class="font-medium text-slate-600 hover:text-pillar transition">The Book</a>
-                    <a href="media.html" class="font-medium text-slate-600 hover:text-pillar transition">Media</a>
-                    <a href="index.html#signup" class="whitespace-nowrap text-sm font-bold text-pillar border-2 border-pillar px-3 py-1.5 rounded-full hover:bg-pillar-light transition">Parent sign-up</a>
-                    <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="bg-pillar text-white px-5 py-2 rounded-full font-semibold hover:bg-pillar-dark transition shadow-md hover:shadow-lg">Donate</a>
-                </div>
-                <button type="button" class="lg:hidden ml-auto inline-flex items-center justify-center w-11 h-11 rounded-full text-slate-700 hover:bg-pillar-light" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" onclick="toggleMobileMenu(this)">
-                    <svg class="menu-icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                    <svg class="menu-icon-close hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
+    <nav class="site-nav" aria-label="Main">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <img src="The Pillar Project.PNG" alt="The Pillar Project Logo">
+            </a>
+            <a href="sponsor-portal.html" class="nav-sponsor">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                Sponsor Portal
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a><a href="about.html">Our Story</a><a href="volunteer.html" class="is-current" aria-current="page">Volunteer</a><a href="book.html">The Book</a><a href="media.html">Media</a>
+                <a href="index.html#signup" class="btn-outline btn-sm">Parent sign-up</a>
+                <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="btn-marigold btn-sm">Donate</a>
             </div>
-            <div id="mobile-menu" class="lg:hidden hidden border-t border-slate-100 pb-4">
-                <a href="index.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">Home</a>
-                <a href="about.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">Our Story</a>
-                <a href="volunteer.html" class="block px-3 py-3 rounded-lg font-medium text-pillar bg-pillar-light/70" aria-current="page">Volunteer</a>
-                <a href="book.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">The Book</a>
-                <a href="media.html" class="block px-3 py-3 rounded-lg font-medium text-slate-700">Media</a>
-                <a href="index.html#signup" class="block px-3 py-3 rounded-lg font-bold text-pillar bg-pillar-light/70">Parent sign-up</a>
-                <a href="sponsor-portal.html" class="md:hidden block px-3 py-3 rounded-lg font-medium text-teal-700">Sponsor Portal</a>
-                <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="mt-2 block bg-pillar text-white px-5 py-3 rounded-full font-semibold text-center shadow-md">Donate</a>
-            </div>
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" onclick="toggleMobileMenu(this)">
+                <svg class="menu-icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <svg class="menu-icon-close hidden w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a href="index.html">Home</a><a href="about.html">Our Story</a><a href="volunteer.html" class="is-current" aria-current="page">Volunteer</a><a href="book.html">The Book</a><a href="media.html">Media</a>
+            <a href="index.html#signup">Parent sign-up</a>
+            <a href="sponsor-portal.html" class="only-mobile">Sponsor Portal</a>
+            <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="btn-marigold">Donate</a>
         </div>
     </nav>
     </div>
 
-    <main id="main">
+<main id="main">
     <!-- HERO SECTION: Split Layout with Photo -->
-    <section class="pt-40 pb-20 px-4 sm:px-6 lg:px-8 bg-pillar-light/30">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            <div class="text-left">
-                <h1 class="font-heading text-5xl md:text-6xl text-slate-900 tracking-tight mb-6">
-                    Become a <span class="text-pillar">Memory Care Ally</span>
-                </h1>
-                <p class="text-xl text-slate-700 mb-10 leading-relaxed">
-                    Step up, earn service hours, and make a massive difference in your community. We are mobilizing Gen Z to bridge the generational gap in dementia care.
-                </p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSf0h4EkzwNL62GOZZ808rNiTUoXDIPSBiIFfhmxiB3PKo6g4A/viewform" target="_blank" rel="noopener noreferrer" class="inline-block bg-pillar text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-pillar-dark transition shadow-xl hover:-translate-y-1">
-                    Apply to Volunteer
-                </a>
+    <section class="page-hero">
+        <div class="page-hero-grid">
+            <div>
+                <h1>Become a <span class="accent">Memory Care Ally</span></h1>
+                <p class="lede">Step up, earn service hours, and make a massive difference in your community. We are mobilizing Gen Z to bridge the generational gap in dementia care.</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSf0h4EkzwNL62GOZZ808rNiTUoXDIPSBiIFfhmxiB3PKo6g4A/viewform" target="_blank" rel="noopener noreferrer" class="btn-plum">Apply to Volunteer</a>
             </div>
-            
-            <div class="relative mt-10 md:mt-0">
-                <div class="rounded-2xl shadow-xl overflow-hidden border-4 border-white bg-slate-200 aspect-[3/4] w-full flex items-center justify-center relative">
-                    <img src="visit-company-soft.jpg" alt="Youth volunteer with a memory care resident" class="w-full h-full object-cover object-center">
-                </div>
-            </div>
+            <img class="frame-photo" src="visit-company-soft.jpg" alt="Youth volunteer with a memory care resident">
         </div>
     </section>
 
     <!-- WHAT WE DO SECTION (Clean SVGs) -->
     <section class="py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <h2 class="font-heading text-4xl text-center text-slate-900 mb-16">What Does an Ally Do?</h2>
+        <h2>What Does an Ally Do?</h2>
         <div class="grid md:grid-cols-3 gap-8">
             <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 group hover:-translate-y-2 transition duration-300">
-                <svg class="w-12 h-12 text-pillar mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+                <img class="sprig" src="images/leaf-round.png" alt="">
                 <h3 class="font-heading text-xl mb-3">Lead Engagement</h3>
                 <p class="text-slate-600 leading-relaxed">You will run art, music, and tactile sensory sessions for memory care residents at our partner facilities, bringing them joy and cognitive stimulation.</p>
             </div>
             
             <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 group hover:-translate-y-2 transition duration-300">
-                <svg class="w-12 h-12 text-pillar mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                <img class="sprig" src="images/leaf-tip.png" alt="">
                 <h3 class="font-heading text-xl mb-3">Provide Respite</h3>
                 <p class="text-slate-600 leading-relaxed">By engaging the patients, you are directly giving their family caregivers a dedicated 1-2 hour window to step away, breathe, and avoid burnout.</p>
             </div>
             
             <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 group hover:-translate-y-2 transition duration-300">
-                <svg class="w-12 h-12 text-pillar mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
+                <img class="sprig" src="images/leaf-wave.png" alt="">
                 <h3 class="font-heading text-xl mb-3">Learn & Grow</h3>
                 <p class="text-slate-600 leading-relaxed">Through on-site shadowing, we provide you with the empathetic communication skills necessary to interact confidently with seniors.</p>
             </div>
@@ -162,7 +130,7 @@
     <!-- TIMELINE: 4-Step Process -->
     <section class="py-20 bg-slate-100 border-y border-slate-200">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="font-heading text-4xl text-center text-slate-900 mb-16">How It Works</h2>
+            <h2>How It Works</h2>
             
             <div class="grid md:grid-cols-4 gap-6 text-center">
                 <div class="relative">
@@ -196,29 +164,19 @@
     </section>
 
     <section class="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-slate-900 rounded-3xl p-8 md:p-12 shadow-2xl text-center border-b-4 border-pillar">
-            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-pillar/20 text-pillar-light mb-6">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            </div>
-            <h2 class="font-heading text-3xl md:text-4xl text-white mb-4">Optional Alzheimer's Association courses</h2>
-            <p class="text-slate-300 text-lg max-w-2xl mx-auto mb-6">
-                These courses are not required to join. For every course you complete and show us, you get special recognition in our network.
-            </p>
-            <div class="bg-pillar/10 border border-pillar/30 rounded-xl p-4 mb-8 max-w-2xl mx-auto">
-                <p class="text-pillar-light text-base font-medium">
-                    <span class="font-bold text-white">To lead events at another partner facility,</span> you must be fully trained and certified.
-                </p>
-            </div>
-            <a href="https://training.alz.org" target="_blank" rel="noopener noreferrer" class="inline-block bg-white text-slate-900 px-8 py-3 rounded-full font-bold hover:bg-slate-100 transition shadow-lg">
-                Open the training portal
-            </a>
+        <div class="quiet-card" style="background: var(--lilac);">
+            <img class="sprig" src="images/leaf-curl.png" alt="">
+            <h2>Optional Alzheimer's Association courses</h2>
+            <p class="lede">These courses are not required to join. For every course you complete and show us, you get special recognition in our network.</p>
+            <p class="lede"><strong>To lead events at another partner facility,</strong> you must be fully trained and certified.</p>
+            <a href="https://training.alz.org" target="_blank" rel="noopener noreferrer" class="btn-plum">Open the training portal</a>
         </div>
     </section>
 
     <!-- MINIMALIST FAQ -->
     <section class="py-20 bg-slate-50 border-b border-slate-200">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="font-heading text-3xl text-center text-slate-900 mb-10">Frequently Asked Questions</h2>
+            <h2>Frequently Asked Questions</h2>
             <div class="space-y-6">
                 
                 <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
@@ -241,23 +199,23 @@
     </section>
 
     <!-- Footer -->
-    <section class="py-12 bg-slate-900 text-white text-center">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="font-heading text-3xl mb-6">Contact Us</h2>
-            <div class="flex flex-col sm:flex-row justify-center gap-6 mb-8">
-                <a href="mailto:contactpillarproject@gmail.com" class="text-pillar-light hover:text-white transition font-semibold">📧 contactpillarproject@gmail.com</a>
-                <a href="https://instagram.com/thepillarproject1" target="_blank" rel="noopener noreferrer" class="text-pillar-light hover:text-white transition font-semibold">📱 @thepillarproject1</a>
-            </div>
-            <div class="border-t border-slate-700 pt-8 text-sm text-slate-400">
-                &copy; 2026 The Pillar Project. All rights reserved.
-                <p class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2">
-                    <a href="index.html#signup" class="text-pillar-light hover:text-white underline font-semibold">Parent sign-up</a>
-                    <a href="privacy.html" class="hover:text-white underline">Privacy</a>
-                    <a href="sources.html" class="hover:text-white underline">Sources</a>
-                </p>
-            </div>
+    <footer class="site-footer">
+        <p class="sign-off">The Pillar Project</p>
+        <h2>Contact Us</h2>
+        <div class="footer-links">
+            <a href="mailto:contactpillarproject@gmail.com">contactpillarproject@gmail.com</a>
+            <a href="https://instagram.com/thepillarproject1" target="_blank" rel="noopener noreferrer">@thepillarproject1</a>
         </div>
-    </section>
+        <div class="footer-meta">
+            <p>&copy; 2026 The Pillar Project. All rights reserved.</p>
+            <p>
+                <a href="index.html#signup">Parent sign-up</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="sources.html">Sources</a>
+            </p>
+        </div>
+    </footer>
+
 
     </main>
 
