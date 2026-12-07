@@ -232,7 +232,7 @@
                 ) }
             ],
             quiz: [
-                { id: "em-1", q: "What is one important job of the Amygdalae?", options: ["Spotting danger and sounding the body's alarm", "Only your toenails", "Digesting lunch"], answer: 0 },
+                { id: "em-1", q: "What is one important job of the amygdala?", options: ["Spotting danger and sounding the body's alarm", "Only your toenails", "Digesting lunch"], answer: 0 },
                 { id: "em-2", q: "Someone with Alzheimer's feels scared. What helps?", options: ["A loud whistle", "A calm voice and comfort", "Running away"], answer: 1 },
                 { id: "em-3", q: "If memories slip, are feelings still real?", options: ["Yes. Love and fear can still be felt.", "No. Feelings turn off.", "Only on Tuesdays"], answer: 0 }
             ]
