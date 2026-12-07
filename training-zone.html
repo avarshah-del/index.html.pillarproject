@@ -173,6 +173,7 @@
             background: rgba(5, 11, 20, 0.7); border: 1px solid var(--neon-blue); color: #fff;
             padding: 15px 20px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 1.05rem;
             font-family: 'Inter', sans-serif; transition: all 0.2s ease;
+            white-space: normal; line-height: 1.35;
         }
         .option-btn:hover { background: rgba(102, 252, 241, 0.2); border-color: #fff; }
         .option-btn.correct { background: rgba(57, 255, 20, 0.2) !important; border-color: var(--neon-green) !important; color: var(--neon-green) !important; }
@@ -422,8 +423,8 @@
                 <ol class="kid-font">
                     <li><strong>Brain HQ, prefrontal cortex.</strong> Point behind the forehead. This part makes the big decisions and solves puzzles. Alzheimer's is the condition causing the tangles and glitches.</li>
                     <li><strong>Word Warehouse, Broca's and Wernicke's areas.</strong> These areas build words and talk. Aphasia is the glitch that makes the right word hard to find. The class number in the story is drama, not a medical grade. If a word drops, be kind and patient.</li>
-                    <li><strong>Emotion Land, amygdala.</strong> This part is the brain's alarm system. It spots danger and sets off quick body reactions, like a pounding heart. The feeling of being scared is built by many brain parts working together. When someone is scared or confused, gentle words and a comforting hug help. Feelings stay real even when memories slip.</li>
-                    <li><strong>Data Library, hippocampus.</strong> This part files new memories. It is shaped like a tiny seahorse. New things are usually forgotten first. Photos and old songs are comfort, not a cure.</li>
+                    <li><strong>Emotion Land, amygdala.</strong> This part is the brain's alarm system. It spots danger and sets off quick body reactions, like a pounding heart. The feeling of being scared is built by many brain parts working together. When someone is scared or confused, repeat some of their words to show you understand their feelings. A hug can startle someone living with brain change. Feelings stay real even when memories slip.</li>
+                    <li><strong>Data Library, hippocampus.</strong> This part helps make and store new memories. New things are usually forgotten first. Photos and old songs are comfort, not a cure.</li>
                 </ol>
                 <p class="kid-font"><a href="sources.html">Sources for these zones</a> · <a href="educators.html">Classroom lesson</a> · <a href="privacy.html">Privacy</a></p>
             </section>
@@ -1440,8 +1441,8 @@ function submitDoodleSheet() {
                 explanation: "WHAT IS IT? The Amygdala (Ah-MIG-dah-la) is Emotion Land's alarm system. It spots danger and sets off your body's quick reactions, like a pounding heart. Feelings come from lots of brain parts working together, like a whole amusement park!",
                 dialog: "\"Welcome to the Amygdala! Normally, this place is a fun park of feelings, but the rides are totally out of whack. Prove your empathy to reboot the tracks!\"",
                 questions: [
-                    { q: "What is the Amygdala's job?", options: ["Your hearing", "Spotting danger and sounding the body's alarm", "Digesting lunch"], answer: 1 },
-                    { q: "When a person with Alzheimer's feels scared or confused, what is the best gadget to use?", options: ["Gentle words and a comforting hug", "A loud whistle", "Running away"], answer: 0 },
+                    { q: "What is one important job of the Amygdalae?", options: ["Your hearing", "Spotting danger and sounding the body's alarm", "Digesting lunch"], answer: 1 },
+                    { q: "When a person with Alzheimer's feels scared or confused, what is the best gadget to use?", options: ["Repeat some of their words to show you understand their feelings.", "A loud whistle", "Running away"], answer: 0 },
                     { q: "True or False: Even if someone forgets things, their feelings are still real.", options: ["True! Love and kindness are always felt.", "False."], answer: 0 }
                 ]
             },
@@ -1450,7 +1451,7 @@ function submitDoodleSheet() {
                 explanation: "WHAT IS IT? The Hippocampus files new memories. Older favorite memories often last longer than new ones, but they are not guaranteed forever.",
                 dialog: "\"Agent! Some of our memory shelves have glitched. Help me check the archive files so we can preserve our oldest, most treasured memories!\"",
                 questions: [
-                    { q: "What is the Hippocampus shaped like?", options: ["A tiny seahorse", "A basketball", "A slice of pizza"], answer: 0 },
+                    { q: "Why is the Hippocampus important?", options: ["It helps make and store new memories.", "It controls breathing.", "It lets you see colors.", "It moves your muscles."], answer: 0 },
                     { q: "When Alzheimer's affects the Data Library, what usually gets forgotten first?", options: ["New things that happened recently", "Their own name from childhood", "How to breathe"], answer: 0 },
                     { q: "How can you help an older family member remember things happily?", options: ["By looking through photo albums and listening to old songs together", "By testing them with a hard math quiz", "By ignoring them"], answer: 0 }
                 ]
