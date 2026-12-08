@@ -52,7 +52,7 @@
                 { id: "hippocampus", accept: "hippocampus", label: "Data Library", x: 54, y: 70 }
             ],
             pieces: ["amygdala", "hippocampus"],
-            fact: fact("The amygdala is the brain's alarm system: it spots danger and sets off quick body reactions. Feelings are built by many parts working together. The hippocampus files new memories and is shaped a bit like a seahorse. New memories often slip first in Alzheimer's. Feelings can still be real.")
+            fact: fact("The amygdala is the brain's alarm system: it spots danger and sets off quick body reactions. Feelings are built by many parts working together. The hippocampus helps make and store new memories. It's shaped a bit like a seahorse. New memories often slip first in Alzheimer's. Feelings can still be real.")
         },
         {
             id: "4", title: "The whole map", timer: 0,
