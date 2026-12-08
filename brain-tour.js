@@ -22,7 +22,7 @@
             hotspots: [
                 { id: "hq-boss", name: "Big Boss", x: 16, y: 50, card: card(
                     "Big Boss runs Brain HQ. He sends Agent H.M. on Case Alzheimer's before the pancakes disappear too.",
-                    "Brain HQ is the prefrontal cortex, the boss area just behind your forehead. It helps you make plans, choose what to do, and solve puzzles.",
+                    "Brain HQ is the prefrontal cortex, just behind your forehead. It helps you make plans and big decisions, working with many other brain parts.",
                     "Alzheimer's is the condition in this case. Later on it can reach the cortex, so planning and decisions get harder. The person is still the person."
                 ) },
                 { id: "hq-hm", name: "Agent H.M.", x: 36, y: 58, card: card(
@@ -247,7 +247,7 @@
             hotspots: [
                 { id: "lib-librarian", name: "The Librarian", x: 30, y: 58, card: card(
                     "The librarian sighs. The tangles block new memories from getting inside. The supercomputer cannot save anything new. Then the librarian hands over a heavy glowing hard drive of old memories.",
-                    "The hippocampus is the memory saver. It helps grab new experiences and file them. It is shaped a bit like a tiny seahorse.",
+                    "The hippocampus is the memory saver. It helps make and store new memories. It is shaped a bit like a tiny seahorse.",
                     "Alzheimer's often affects this area early. Recent things are usually the first to slip. That is not the person 'not trying.'"
                 ) },
                 { id: "lib-weeds", name: "Tangle weeds", x: 64, y: 28, card: card(
