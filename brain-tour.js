@@ -208,7 +208,7 @@
                 { id: "em-hm", name: "Agent H.M.", x: 36, y: 60, card: card(
                     "H.M. frowns. The rides are out of whack. She wants to know where the tangles come from.",
                     "Noticing that someone feels off is empathy. The amygdala helps brains notice what matters or might be dangerous, then other parts build the feeling.",
-                    "If a person with Alzheimer's seems scared or angry, start with comfort. The Training Zone says gentle words and a hug beat a loud whistle."
+                    "If a person with Alzheimer's seems scared or angry, repeat some of their words to show you understand their feelings. A hug can startle someone living with brain change. A loud whistle does not help."
                 ) },
                 { id: "em-manager", name: "The Manager", x: 18, y: 52, card: card(
                     "The manager hopes they can charge the scooter inside the park. She is stuck without ATP.",
@@ -232,7 +232,7 @@
                 ) }
             ],
             quiz: [
-                { id: "em-1", q: "What is the amygdala's job?", options: ["Spotting danger and sounding the body's alarm", "Only your toenails", "Digesting lunch"], answer: 0 },
+                { id: "em-1", q: "What is one important job of the amygdala?", options: ["Spotting danger and sounding the body's alarm", "Only your toenails", "Digesting lunch"], answer: 0 },
                 { id: "em-2", q: "Someone with Alzheimer's feels scared. What helps?", options: ["A loud whistle", "A calm voice and comfort", "Running away"], answer: 1 },
                 { id: "em-3", q: "If memories slip, are feelings still real?", options: ["Yes. Love and fear can still be felt.", "No. Feelings turn off.", "Only on Tuesdays"], answer: 0 }
             ]
@@ -277,7 +277,7 @@
                 ) }
             ],
             quiz: [
-                { id: "lib-1", q: "What is the hippocampus shaped like?", options: ["A basketball", "A tiny seahorse", "A slice of pizza"], answer: 1 },
+                { id: "lib-1", q: "Why is the Hippocampus important?", options: ["It helps make and store new memories.", "It controls breathing.", "It lets you see colors.", "It moves your muscles."], answer: 0 },
                 { id: "lib-2", q: "What usually gets hard to save first?", options: ["New things that just happened", "How to breathe", "A childhood name, always, before anything else"], answer: 0 },
                 { id: "lib-3", q: "Where does the book keep old favorite memories?", options: ["In the scooter's tank", "They are erased on purpose", "In the deep archives"], answer: 2 }
             ]
