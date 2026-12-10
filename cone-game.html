@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="icon" href="favicon-hq.png">
+    <meta name="description" content="Call a color and roll a soft ball. The other person covers it with a cone. You can sit the whole time, and practice on this page.">
+    <title>Cone game | HQ Rec Room</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="lounge.css">
+    <link rel="stylesheet" href="chat-button.css">
+</head>
+<body>
+    <div class="top-bar spy-font">
+        <span>ENCRYPTED CONNECTION // HUB: CASE ALZHEIMER'S</span>
+        <a class="switch-btn" href="index.html">⟲ SWITCH TO PILLAR PROJECT</a>
+    </div>
+    <nav>
+        <div class="logo spy-font">BRAIN HQ // CA</div>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="spy-nav" aria-label="Open menu" onclick="toggleSpyMenu(this)">MENU</button>
+        <div id="spy-nav" class="nav-links spy-font">
+            <a href="case-alzheimers.html">HOME</a>
+            <a href="the-book.html">THE BOOK</a>
+            <a href="training-zone.html">AGENT TRAINING ZONE</a>
+            <a href="rec-room.html" aria-current="page">HQ REC ROOM</a>
+            <a href="parent-guide.html">PARENT GUIDE</a>
+            <a href="educators.html">EDUCATORS</a>
+            <a href="media.html">MEDIA HUB</a>
+            <a class="sponsor-btn" href="sponsor-portal.html">SPONSOR PORTAL [RESTRICTED]</a>
+        </div>
+    </nav>
+    <main class="room">
+        <div class="activity">
+            <div class="back-row">
+                <a class="back" href="rec-room.html">← MICROGLIA'S LOUNGE</a>
+                <a class="back" href="case-alzheimers.html">CASE ALZHEIMER'S HUB</a>
+            </div>
+            <h1>Cone game</h1>
+            <p class="intro">Sit at the table. Call a color. Roll a ball. They cover it with that cone.</p>
+            <section class="practice no-print" id="practice" aria-label="Practice on this screen">
+                <h2>Try it on this screen</h2>
+                <p>Same idea, on a phone or a laptop. Red sits on the left. Blue sits on the right. Tap the cone that matches the call. There's no timer and no wrong score.</p>
+                <p class="catch-line" id="catch-count">Catches: 0</p>
+                <div class="practice-controls">
+                    <button type="button" class="soft-btn solid" id="start-round">Start</button>
+                    <button type="button" class="soft-btn" id="mute-btn" aria-pressed="false">Sound on</button>
+                    <button type="button" class="soft-btn" id="speed-btn" aria-pressed="false">Speed: normal</button>
+                    <button type="button" class="soft-btn" id="size-btn" aria-pressed="false">Bigger taps</button>
+                    <button type="button" class="soft-btn" id="contrast-btn" aria-pressed="false">High contrast</button>
+                </div>
+                <p class="call" id="call">Ready?</p>
+                <div class="tabletop" id="tabletop">
+                    <div class="lane" id="lane">
+                        <div class="ball" id="ball" hidden></div>
+                    </div>
+                    <div class="cone-row">
+                        <button type="button" class="cone-btn" id="cone-red" data-color="red" aria-label="Red cone">
+                            <svg viewBox="0 0 80 110" aria-hidden="true">
+                                <polygon points="40,8 70,90 10,90" fill="#e23b3b"/>
+                                <polygon points="40,8 50,90 40,90" fill="#ffb0aa" opacity="0.85"/>
+                                <ellipse cx="40" cy="92" rx="32" ry="10" fill="#8e1520"/>
+                            </svg>
+                            <span class="cone-name">Red</span>
+                        </button>
+                        <button type="button" class="cone-btn" id="cone-blue" data-color="blue" aria-label="Blue cone">
+                            <svg viewBox="0 0 80 110" aria-hidden="true">
+                                <polygon points="40,8 70,90 10,90" fill="#2f6fe0"/>
+                                <polygon points="40,8 50,90 40,90" fill="#c5d8ff" opacity="0.85"/>
+                                <ellipse cx="40" cy="92" rx="32" ry="10" fill="#143a86"/>
+                            </svg>
+                            <span class="cone-name">Blue</span>
+                        </button>
+                    </div>
+                </div>
+                <p class="try-feedback" id="feedback" aria-live="polite"></p>
+                <p class="keys-line">Keys: R or the left arrow for red. B or the right arrow for blue.</p>
+            </section>
+            <section class="guide" id="guide">
+                <h2>What you need</h2>
+                <ul>
+                    <li>A table you can both reach.</li>
+                    <li>One red cone and one blue cone. Two cups, or cones folded from paper, work too.</li>
+                    <li>A few tennis balls, or any soft ball that rolls.</li>
+                    <li>A chair or a wheelchair, so the player can stay seated.</li>
+                </ul>
+                <h2>Why it helps</h2>
+                <p>You can play the whole game sitting down. The cones rest on the table, and you only hold the tips, so it doesn't take a strong grip. The player listens for a color, then chooses. When the ball rolls to the other side, they reach across and switch. It's a gentle way to practice attention and flexible thinking.</p>
+                <h2>Steps</h2>
+                <ol>
+                    <li>Clear the table. The player sits, and holds the red cone in the right hand and the blue cone in the left, by the tips. The wide bases sit on the table.</li>
+                    <li>Call out "Red" or "Blue."</li>
+                    <li>Roll one ball slowly across the table.</li>
+                    <li>The player traps the ball under the cone you called.</li>
+                    <li>Give a little praise. Set the ball back, and roll again when they're ready.</li>
+                    <li>A handshake is a nice way to end.</li>
+                </ol>
+                <h2>Easier or harder</h2>
+                <ul>
+                    <li>Easier: roll more slowly. Always roll the ball toward the cone you named.</li>
+                    <li>A step up: keep two colors, and sometimes roll the ball to the other side.</li>
+                    <li>Harder: add a third color, if you have another cone. Or mix the calls and the sides, so the word and the ball don't match.</li>
+                </ul>
+                <h2>Tips for volunteers</h2>
+                <ul>
+                    <li>Go at their pace. There's no score and no clock. A slow game is a good game.</li>
+                    <li>Praise every try, even a miss. "Nice" is enough.</li>
+                    <li>Never correct harshly. Skip the lecture. Roll the next ball.</li>
+                </ul>
+                <h2>Safety</h2>
+                <ul>
+                    <li>Stay seated. Nobody has to chase a ball.</li>
+                    <li>Keep the table clear, so the ball has a straight path.</li>
+                    <li>Use soft balls, like tennis balls.</li>
+                </ul>
+                <h2>A kindness tip</h2>
+                <p class="tip">If they say "Sorry," you can say, "Don't be sorry. You're doing fantastic."</p>
+                <button type="button" class="print-btn no-print" onclick="window.print()">Print this guide</button>
+                <p class="credit">Idea inspired by a care home activity.</p>
+            </section>
+        </div>
+    </main>
+    <footer class="spy-footer spy-font">
+        <div>TRANSMISSION SECURED. © 2026 THE PILLAR PROJECT. ALL RIGHTS RESERVED.</div>
+        <div class="footer-links"><a href="privacy.html">PRIVACY</a><a href="sources.html">SOURCES</a></div>
+    </footer>
+    <button type="button" id="pillar-chat-btn" onclick="toggleChat()" aria-label="Ask Microglia" data-page="Cone game">
+        <img src="microglia_sprite.png" alt="" width="60" height="60">
+    </button>
+    <div id="pillar-chat-window">
+        <div class="chat-head">
+            <span>Ask Microglia</span>
+            <button type="button" onclick="toggleChat()" aria-label="Close chat">Close</button>
+        </div>
+        <div id="pillar-chat-body">
+            <div class="bg-white">Hi. I'm Microglia. Ask me about a visit, a feeling, or a word from the book.</div>
+        </div>
+        <form class="chat-form" onsubmit="sendGuideQuestion(); return false;">
+            <input id="pillar-chat-input" type="text" placeholder="Type a question" autocomplete="off">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+    <script>
+        function toggleSpyMenu(btn) {
+            var menu = document.getElementById("spy-nav");
+            var open = menu.classList.toggle("is-open");
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+            btn.textContent = open ? "CLOSE" : "MENU";
+        }
+    </script>
+    <script src="cone-game.js"></script>
+    <script src="pillar-chat.js"></script>
+    <script src="chat-button.js"></script>
+</body>
+</html>

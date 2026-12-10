@@ -115,12 +115,35 @@
         return rec.user.brainPuzzle;
     }
 
+    /* Keep the best number for itemId. Does not add XP. Preview never writes. */
+    function saveBest(field, itemId, stars) {
+        const nextStars = Math.max(0, Math.min(3, Number(stars) || 0));
+        const base = { ok: false, preview: isPreview(), stars: nextStars, signedOut: false };
+        if (isPreview()) return base;
+        const rec = current();
+        if (!rec) {
+            base.signedOut = true;
+            return base;
+        }
+        const bag = rec.user[field] && typeof rec.user[field] === "object" && !Array.isArray(rec.user[field]) ? rec.user[field] : {};
+        const best = Math.max(Number(bag[itemId]) || 0, nextStars);
+        bag[itemId] = best;
+        rec.user[field] = bag;
+        try {
+            persist(rec);
+        } catch (e) {
+            return base;
+        }
+        return { ok: true, preview: false, stars: best, signedOut: false };
+    }
+
     window.HQProgress = {
         isPreview: isPreview,
         agentName: agentName,
         readBag: readBag,
         readXp: readXp,
         award: award,
+        saveBest: saveBest,
         savePuzzleLevel: savePuzzleLevel,
         readPuzzle: readPuzzle
     };

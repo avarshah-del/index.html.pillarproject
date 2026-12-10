@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cone Code | Agent Training Zone</title>
+    <meta name="description" content="Remember a row of colored cones, then put them back. A memory game for the Agent Training Zone, ages 8 to 12.">
+    <link rel="icon" href="favicon-hq.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg: #050b14;
+            --neon: #66FCF1;
+            --green: #39FF14;
+            --gold: #FFD700;
+            --ink: #1c140f;
+            --paper: #f4efe4;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; max-width: 100%; }
+        body {
+            min-height: 100vh;
+            background: #050b14;
+            background-image: radial-gradient(circle at 50% 0%, rgba(20, 40, 80, 0.55), transparent 55%);
+            color: #fff;
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        }
+        .spy { font-family: "Share Tech Mono", ui-monospace, monospace; letter-spacing: 1px; text-transform: uppercase; }
+        .kid { font-family: Fredoka, ui-rounded, sans-serif; }
+        header {
+            padding: 12px 14px;
+            border-bottom: 2px solid var(--neon);
+            background: rgba(5, 11, 20, 0.95);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        header a { color: #fff; text-decoration: none; }
+        header a:hover { color: var(--gold); }
+        .brand { color: var(--neon); font-size: 1rem; }
+        nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+        nav a { font-size: 0.82rem; padding: 8px 0; }
+        main { width: min(980px, 100%); margin: 0 auto; padding: 16px 12px 48px; }
+        h1 { font-size: clamp(1.5rem, 5vw, 2.2rem); color: var(--neon); margin: 10px 0 8px; }
+        .lede { color: #d5dde8; font-size: 1.05rem; line-height: 1.45; margin: 0 0 12px; }
+        .note { color: var(--gold); margin: 0 0 10px; }
+        .status-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+        .pill {
+            background: rgba(5, 11, 20, 0.75);
+            border: 1px solid rgba(102, 252, 241, 0.45);
+            border-radius: 999px;
+            padding: 8px 12px;
+            color: var(--gold);
+            font-size: 0.95rem;
+        }
+        .banner {
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px solid var(--gold);
+            color: #fff;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin: 0 0 12px;
+            line-height: 1.4;
+        }
+        .back-link { margin-bottom: 4px; text-transform: none; letter-spacing: 0.4px; }
+        .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+        .level {
+            min-height: 88px;
+            text-align: left;
+            background: rgba(10, 25, 47, 0.9);
+            color: #fff;
+            border: 2px solid rgba(102, 252, 241, 0.4);
+            border-radius: 14px;
+            padding: 12px;
+            cursor: pointer;
+            font: inherit;
+        }
+        .level strong { display: block; font-size: 1.05rem; margin-top: 2px; }
+        .level span { display: block; }
+        .level:disabled { opacity: 0.5; cursor: not-allowed; }
+        .level.is-cleared { border-color: var(--green); }
+        .prompt { font-size: 1.25rem; line-height: 1.35; margin: 0 0 8px; }
+        .help { color: #d5dde8; font-size: 1rem; line-height: 1.4; margin: 8px 0 0; }
+        .drag-hint { display: none; }
+        .timer {
+            height: 16px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 2px solid var(--neon);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 0 0 6px;
+        }
+        .timer-bar {
+            height: 100%;
+            width: 100%;
+            background: var(--gold);
+            transform-origin: left center;
+            transform: scaleX(1);
+        }
+        .timer-read { margin: 0 0 10px; color: var(--gold); }
+        .stage {
+            position: relative;
+            border: 2px solid rgba(102, 252, 241, 0.45);
+            border-radius: 16px;
+            padding: 8px 6px;
+            background: rgba(5, 11, 20, 0.45);
+        }
+        .board-row {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 4px;
+            width: 100%;
+        }
+        .tray { min-height: 76px; margin-top: 10px; }
+        .slot, .cone, .cone-static {
+            flex: 1 1 0;
+            width: 0;
+            min-width: 48px;
+            min-height: 72px;
+            max-width: 92px;
+            border-radius: 12px;
+            border: 2px solid rgba(102, 252, 241, 0.55);
+            background: rgba(10, 25, 47, 0.9);
+            color: #fff;
+            padding: 4px 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            font: inherit;
+            touch-action: manipulation;
+        }
+        .slot { cursor: pointer; }
+        .cone { cursor: pointer; }
+        .cone-static { border-style: solid; }
+        .slot .num, .letter {
+            font-family: Fredoka, ui-rounded, sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            line-height: 1;
+        }
+        .slot .num { color: var(--gold); }
+        .letter {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #f7f3ea;
+            color: #1c140f;
+            display: grid;
+            place-items: center;
+        }
+        .slot svg, .cone svg, .cone-static svg { width: 26px; height: 32px; display: block; }
+        .slot.is-filled { border-style: solid; }
+        .slot.is-locked { border-color: var(--green); background: rgba(57, 255, 20, 0.16); }
+        .slot .check { color: var(--green); font-weight: 700; font-size: 0.95rem; line-height: 1; }
+        .cone.is-picked, .slot.is-picked { outline: 3px solid var(--gold); outline-offset: 2px; }
+        .slot.bad { animation: cone-shake 0.35s linear; }
+        .cover {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: rgba(5, 11, 20, 0.96);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+        }
+        .cover p {
+            margin: 0;
+            color: var(--neon);
+            font-family: "Share Tech Mono", ui-monospace, monospace;
+            letter-spacing: 1px;
+            font-size: clamp(1.15rem, 4.5vw, 1.8rem);
+        }
+        .peek-label { margin: 0 0 4px; color: var(--gold); font-size: 0.95rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .spy-btn {
+            min-height: 48px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 2px solid var(--neon);
+            background: transparent;
+            color: var(--neon);
+            font-family: "Share Tech Mono", ui-monospace, monospace;
+            letter-spacing: 0.5px;
+            text-transform: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .spy-btn:hover { background: var(--neon); color: #050b14; }
+        .spy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .spy-btn.solid { background: var(--neon); color: #050b14; font-weight: 700; }
+        .spy-btn.solid:disabled { background: transparent; color: var(--neon); }
+        .feedback { min-height: 1.4em; font-size: 1.15rem; margin: 10px 0 0; }
+        #win-card {
+            width: min(560px, calc(100vw - 24px));
+            max-height: min(82vh, 680px);
+            overflow: auto;
+            border: 4px solid #1c140f;
+            border-radius: 18px;
+            background: var(--paper);
+            color: var(--ink);
+            padding: 16px;
+        }
+        #win-card::backdrop { background: rgba(12, 10, 8, 0.72); }
+        #win-card h2, #win-card p { font-family: Fredoka, ui-rounded, sans-serif; }
+        #win-card h2 { margin: 0 0 8px; font-size: 1.45rem; }
+        #win-card p { font-size: 1.05rem; line-height: 1.45; margin: 0 0 10px; }
+        .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .card-actions button {
+            min-height: 48px;
+            border-radius: 10px;
+            border: 3px solid #1c140f;
+            background: #1c140f;
+            color: #f7f3ea;
+            font-family: Fredoka, sans-serif;
+            font-size: 1rem;
+            padding: 10px 12px;
+            cursor: pointer;
+        }
+        .drag-ghost {
+            position: fixed;
+            z-index: 50;
+            width: 72px;
+            margin: 0;
+            pointer-events: none;
+            transform: translate(-50%, -60%);
+        }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        [hidden] { display: none !important; }
+        footer { text-align: center; color: var(--neon); padding: 18px 12px 28px; font-size: 0.78rem; }
+        footer a { color: var(--gold); margin: 0 8px; }
+        @keyframes cone-shake {
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        @media (min-width: 700px) {
+            .slot, .cone, .cone-static { max-width: 140px; min-height: 120px; }
+            .slot svg, .cone svg, .cone-static svg { width: 56px; height: 68px; }
+            .letter { width: 28px; height: 28px; font-size: 1.15rem; }
+            .board-row { gap: 10px; }
+        }
+        @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+            .drag-hint { display: block; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .slot.bad { animation: none; }
+            .timer-bar { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand spy">BRAIN HQ // CONE CODE</div>
+        <nav class="spy" aria-label="Brain HQ">
+            <a href="training-zone.html" id="back-zone">TRAINING ZONE</a>
+            <a href="case-alzheimers.html">CASE ALZHEIMER'S</a>
+            <a href="parent-guide.html">PARENT GUIDE</a>
+        </nav>
+    </header>
+    <main>
+        <a class="spy-btn back-link" id="back-top" href="training-zone.html">← BACK TO TRAINING CENTER</a>
+        <p id="preview-banner" class="banner kid" hidden><strong>PREVIEW.</strong> You can play every level. Nothing is saved.</p>
+        <h1 class="spy">Cone Code</h1>
+        <div class="status-row">
+            <div class="pill kid" id="clear-line">Cleared 0/8</div>
+            <div class="pill kid" id="xp-line">XP</div>
+        </div>
+        <p id="live" class="sr-only" aria-live="polite"></p>
+        <section id="select-view" aria-label="Level select">
+            <p class="lede kid" id="intro">HQ hid a secret code in these cones. Study the order. Then close your eyes. An enemy agent will mix them up. Can you put them back?</p>
+            <p class="kid note" id="star-note">Stars show your best try. No rush.</p>
+            <div id="levels" class="levels"></div>
+        </section>
+        <section id="play-view" hidden>
+            <p class="spy" id="kicker" style="color: var(--gold); margin: 0 0 4px;"></p>
+            <p class="kid prompt" id="prompt"></p>
+            <div class="timer" id="timer" hidden>
+                <div class="timer-bar" id="timer-bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="6" aria-label="Study time left"></div>
+            </div>
+            <p class="kid timer-read" id="timer-read" hidden></p>
+            <div class="stage" id="stage">
+                <p class="kid peek-label" id="peek-label" hidden>The code</p>
+                <div id="peek-row" class="board-row" role="group" hidden></div>
+                <div id="code-row" class="board-row" role="group" aria-label="Cones"></div>
+                <div id="tray" class="board-row tray" aria-label="Cone tray"></div>
+                <div class="cover" id="cover" hidden>
+                    <p>EYES CLOSED, AGENT…</p>
+                </div>
+            </div>
+            <p class="kid feedback" id="feedback"></p>
+            <div id="rebuild-help" hidden>
+                <p class="kid help">Tap a cone, then tap a numbered spot. Tap a placed cone to send it back. Tab and Enter work too.</p>
+                <p class="kid help drag-hint">On a computer, you can drag a cone into a spot.</p>
+            </div>
+            <div class="actions">
+                <button type="button" class="spy-btn solid" id="ready" hidden>READY</button>
+                <button type="button" class="spy-btn" id="peek" hidden>PEEK (1 left)</button>
+                <button type="button" class="spy-btn solid" id="check" hidden disabled>CHECK CODE</button>
+                <button type="button" class="spy-btn" id="quit">Level select</button>
+            </div>
+        </section>
+    </main>
+    <footer class="spy">
+        <a href="privacy.html">PRIVACY</a>
+        <a href="sources.html">SOURCES</a>
+        <a id="footer-zone" href="training-zone.html">TRAINING ZONE</a>
+    </footer>
+    <dialog id="win-card" aria-labelledby="win-heading">
+        <h2 id="win-heading"></h2>
+        <p id="win-stars"></p>
+        <p id="win-xp"></p>
+        <p id="win-fact"></p>
+        <div class="card-actions">
+            <button type="button" id="win-next">Next level</button>
+            <button type="button" id="win-select">Level select</button>
+        </div>
+    </dialog>
+    <div class="drag-ghost" id="drag-ghost" hidden></div>
+    <script src="hq-progress.js"></script>
+    <script src="cone-code.js"></script>
+</body>
+</html>

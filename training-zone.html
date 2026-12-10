@@ -511,6 +511,17 @@
                         <div class="spy-font" style="color: var(--neon-blue); font-weight: bold; font-size: 1.2rem;">BRAIN TOUR</div>
                         <div class="kid-font" style="font-size: 0.95rem; color: #a0aec0; margin-top: 8px;">Ride the Synaptic Express</div>
                     </a>
+                    <a id="link-cone-code" href="cone-code.html" class="zone-card" style="border-color: var(--neon-blue); background: rgba(5, 11, 20, 0.6); text-decoration: none; display: block;">
+                        <div class="zone-icon" aria-hidden="true">
+                            <svg viewBox="0 0 64 72" width="52" height="58" focusable="false">
+                                <polygon points="32,2 60,62 4,62" fill="#66FCF1"/>
+                                <ellipse cx="32" cy="62" rx="28" ry="8" fill="#45A29E"/>
+                                <circle cx="32" cy="34" r="11" fill="#050b14"/>
+                            </svg>
+                        </div>
+                        <div class="spy-font" style="color: var(--neon-blue); font-weight: bold; font-size: 1.2rem;">CONE CODE</div>
+                        <div class="kid-font" style="font-size: 0.95rem; color: #a0aec0; margin-top: 8px;">Remember the order. Put it back.</div>
+                    </a>
                     <div class="zone-card" onclick="showScreen('screen-clearance')" style="border-color: var(--gold); background: rgba(5, 11, 20, 0.6);">
                         <div class="zone-icon">🏅</div>
                         <div class="spy-font" style="color: var(--gold); font-weight: bold; font-size: 1.2rem;">CLEARANCE REWARDS</div>
@@ -985,8 +996,10 @@
             const q = previewMode ? '?preview=1' : '';
             const tour = document.getElementById('link-brain-tour');
             const puzzle = document.getElementById('link-brain-puzzle');
+            const code = document.getElementById('link-cone-code');
             if (tour) tour.href = 'brain-tour.html' + q;
             if (puzzle) puzzle.href = 'brain-puzzle.html' + q;
+            if (code) code.href = 'cone-code.html' + q;
         }
 
         window.onload = function() {
