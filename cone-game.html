@@ -37,6 +37,7 @@
             </div>
             <h1>Cone game</h1>
             <p class="intro">Sit at the table. Call a color. Roll a ball. They cover it with that cone.</p>
+            <img class="cone-hero" src="images/games/cone-game-tile.webp" alt="A red cone and a blue cone with a tennis ball rolling toward them" width="640" height="480">
             <section class="practice no-print" id="practice" aria-label="Practice on this screen">
                 <h2>Try it on this screen</h2>
                 <p>Same idea, on a phone or a laptop. Red sits on the left. Blue sits on the right. Tap the cone that matches the call. There's no timer and no wrong score.</p>
@@ -51,23 +52,15 @@
                 <p class="call" id="call">Ready?</p>
                 <div class="tabletop" id="tabletop">
                     <div class="lane" id="lane">
-                        <div class="ball" id="ball" hidden></div>
+                        <img class="ball" id="ball" src="images/games/cone-game-ball.webp" alt="Tennis ball" width="240" height="238" hidden>
                     </div>
                     <div class="cone-row">
                         <button type="button" class="cone-btn" id="cone-red" data-color="red" aria-label="Red cone">
-                            <svg viewBox="0 0 80 110" aria-hidden="true">
-                                <polygon points="40,8 70,90 10,90" fill="#e23b3b"/>
-                                <polygon points="40,8 50,90 40,90" fill="#ffb0aa" opacity="0.85"/>
-                                <ellipse cx="40" cy="92" rx="32" ry="10" fill="#8e1520"/>
-                            </svg>
+                            <img src="images/games/cone-game-cone-red.webp" alt="Red cone" width="296" height="420" loading="lazy">
                             <span class="cone-name">Red</span>
                         </button>
                         <button type="button" class="cone-btn" id="cone-blue" data-color="blue" aria-label="Blue cone">
-                            <svg viewBox="0 0 80 110" aria-hidden="true">
-                                <polygon points="40,8 70,90 10,90" fill="#2f6fe0"/>
-                                <polygon points="40,8 50,90 40,90" fill="#c5d8ff" opacity="0.85"/>
-                                <ellipse cx="40" cy="92" rx="32" ry="10" fill="#143a86"/>
-                            </svg>
+                            <img src="images/games/cone-game-cone-blue.webp" alt="Blue cone" width="296" height="420" loading="lazy">
                             <span class="cone-name">Blue</span>
                         </button>
                     </div>

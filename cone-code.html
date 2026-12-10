@@ -156,7 +156,7 @@
             display: grid;
             place-items: center;
         }
-        .slot svg, .cone svg, .cone-static svg { width: 26px; height: 32px; display: block; }
+        .slot img, .cone img, .cone-static img { width: 26px; height: 36px; object-fit: contain; display: block; }
         .slot.is-filled { border-style: solid; }
         .slot.is-locked { border-color: var(--green); background: rgba(57, 255, 20, 0.16); }
         .slot .check { color: var(--green); font-weight: 700; font-size: 0.95rem; line-height: 1; }
@@ -260,7 +260,7 @@
         }
         @media (min-width: 700px) {
             .slot, .cone, .cone-static { max-width: 140px; min-height: 120px; }
-            .slot svg, .cone svg, .cone-static svg { width: 56px; height: 68px; }
+            .slot img, .cone img, .cone-static img { width: 56px; height: 78px; }
             .letter { width: 28px; height: 28px; font-size: 1.15rem; }
             .board-row { gap: 10px; }
         }

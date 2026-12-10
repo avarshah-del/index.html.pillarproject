@@ -7,6 +7,11 @@
         return `<g transform="translate(${x} ${y}) scale(${scale || 1})">${inner}</g>`;
     }
 
+    function sprite(file, w, h, label, shadow) {
+        const style = shadow ? ' style="filter:drop-shadow(0 5px 3px rgba(28,20,15,0.4))"' : "";
+        return `<image href="images/games/${file}" width="${w}" height="${h}" aria-label="${label}"${style}/>`;
+    }
+
     const HM = `
         <g>
             <circle cx="28" cy="30" r="14" fill="#f7f4ee" stroke="${INK}" stroke-width="3"/>
@@ -174,16 +179,16 @@
 
     window.BrainArt = {
         place: place,
-        HM: HM,
-        MANAGER: MANAGER,
-        BOSS: BOSS,
-        LIBRARIAN: LIBRARIAN,
+        HM: sprite("synaptic-express-hm.webp", 56, 214, "Agent H.M.", true),
+        MANAGER: sprite("synaptic-express-manager.webp", 97, 214, "The Word Warehouse manager", true),
+        BOSS: sprite("synaptic-express-boss.webp", 70, 214, "Big Boss", true),
+        LIBRARIAN: sprite("synaptic-express-librarian.webp", 55, 214, "The Data Library librarian", true),
         worker: worker,
         creature: creature,
-        TRAIN: TRAIN,
-        SCOOTER: SCOOTER,
+        TRAIN: sprite("synaptic-express-train.webp", 220, 39, "The Synaptic Express train", false),
+        SCOOTER: sprite("synaptic-express-scooter.webp", 140, 107, "The Signal Scooter", false),
         JUG: JUG,
-        DRIVE: DRIVE,
+        DRIVE: sprite("synaptic-express-drive.webp", 96, 89, "The golden drive", false),
         DART: DART,
         CLIPBOARD: CLIPBOARD,
         icon: icon,

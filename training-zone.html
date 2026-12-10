@@ -153,6 +153,7 @@
             font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; font-weight: bold;
         }
         .zone-icon { font-size: 3rem; margin-bottom: 15px; display: inline-block; }
+        .zone-card-art { width: 100%; height: auto; display: block; border-radius: 12px; margin: 0 auto 12px; }
         .dialog-container {
             display: flex; align-items: center; gap: 25px; background: rgba(5, 11, 20, 0.8);
             border: 1px solid rgba(102, 252, 241, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 30px;
@@ -500,25 +501,19 @@
                         <div class="spy-font" style="color: var(--gold); font-weight: bold; font-size: 1.2rem;">HQ REC ROOM</div>
                         <div class="kid-font" style="font-size: 0.95rem; color: #a0aec0; margin-top: 8px;">Offline Activities</div>
                     </a>
-                    <div class="zone-card" onclick="showScreen('screen-defense')" style="border-color: var(--neon-green); background: rgba(5, 11, 20, 0.6);">
-                        <div class="zone-icon">🛡️</div>
+                    <a id="link-defense" href="defense-simulator.html" class="zone-card" style="border-color: var(--neon-green); background: rgba(5, 11, 20, 0.6); text-decoration: none; display: block;">
+                        <img class="zone-card-art" src="images/games/defense-sim-card.webp" alt="A brain behind a gold shield, with a guard holding back tangle vines" width="800" height="600" loading="lazy">
                         <div class="spy-font" style="color: var(--neon-green); font-weight: bold; font-size: 1.2rem;">DEFENSE SIMULATOR</div>
-                        <div class="kid-font" style="font-size: 0.95rem; color: #a0aec0; margin-top: 8px;">Daily Habits Mini-Game</div>
+                        <div class="kid-font" style="font-size: 0.95rem; color: #a0aec0; margin-top: 8px;">Word games for Brain HQ</div>
                         <div class="kid-font" style="font-size: 0.85rem; color: var(--gold); margin-top: 6px;">Brain Puzzle inside</div>
-                    </div>
+                    </a>
                     <a id="link-brain-tour" href="brain-tour.html" class="zone-card" style="border-color: var(--neon-blue); background: rgba(5, 11, 20, 0.6); text-decoration: none; display: block;">
-                        <div class="zone-icon">🚂</div>
+                        <img class="zone-card-art" src="images/games/synaptic-express-card.webp" alt="The white Synaptic Express train on a gold track at night, with Agent H.M. waving" width="800" height="600" loading="lazy">
                         <div class="spy-font" style="color: var(--neon-blue); font-weight: bold; font-size: 1.2rem;">BRAIN TOUR</div>
                         <div class="kid-font" style="font-size: 0.95rem; color: #a0aec0; margin-top: 8px;">Ride the Synaptic Express</div>
                     </a>
                     <a id="link-cone-code" href="cone-code.html" class="zone-card" style="border-color: var(--neon-blue); background: rgba(5, 11, 20, 0.6); text-decoration: none; display: block;">
-                        <div class="zone-icon" aria-hidden="true">
-                            <svg viewBox="0 0 64 72" width="52" height="58" focusable="false">
-                                <polygon points="32,2 60,62 4,62" fill="#66FCF1"/>
-                                <ellipse cx="32" cy="62" rx="28" ry="8" fill="#45A29E"/>
-                                <circle cx="32" cy="34" r="11" fill="#050b14"/>
-                            </svg>
-                        </div>
+                        <img class="zone-card-art" src="images/games/cone-code-card.webp" alt="Six colored cones under a question mark and spy sunglasses" width="800" height="600" loading="lazy">
                         <div class="spy-font" style="color: var(--neon-blue); font-weight: bold; font-size: 1.2rem;">CONE CODE</div>
                         <div class="kid-font" style="font-size: 0.95rem; color: #a0aec0; margin-top: 8px;">Remember the order. Put it back.</div>
                     </a>
@@ -811,34 +806,6 @@
             </div>
         </div>
 
-        <!-- 8. DEFENSE SIMULATOR MINI-GAME -->
-        <div id="screen-defense" class="game-panel">
-            <button class="spy-btn spy-font" style="padding: 5px 15px; font-size: 0.85rem; align-self: flex-start; margin-bottom: 20px;" onclick="showScreen('screen-hub')">← BACK TO TRAINING CENTER</button>
-            <div style="text-align: center;">
-                <h2 class="spy-font" style="color: var(--neon-green); font-size: 2.5rem;">DEFENSE SIMULATOR</h2>
-                <p class="kid-font" style="color: #cbd5e1; font-size: 1.1rem; max-width: 600px; margin: 10px auto 18px;">
-                    Every day, healthy choices help keep your brain strong! Help Agent <span class="player-name-display" style="color: var(--neon-blue);"></span> make good choices.
-                </p>
-                <a id="link-brain-puzzle" href="brain-puzzle.html" class="zone-card" style="border-color: var(--gold); background: rgba(5, 11, 20, 0.6); text-decoration: none; display: block; max-width: 440px; margin: 0 auto 22px;">
-                    <div class="zone-icon">🧩</div>
-                    <div class="spy-font" style="color: var(--gold); font-weight: bold; font-size: 1.15rem;">BRAIN PUZZLE</div>
-                    <div class="kid-font" style="font-size: 0.95rem; color: #a0aec0; margin-top: 8px;">Put the brain back together · 10 levels</div>
-                </a>
-                <!-- Shield Health Bar -->
-                <div style="background: rgba(5, 11, 20, 0.8); border: 2px solid var(--neon-green); padding: 15px; border-radius: 12px; max-width: 500px; margin: 0 auto 30px;">
-                    <div class="spy-font" style="color: var(--neon-green); font-size: 1.2rem; margin-bottom: 10px;">BRAIN SHIELD POWER: <span id="shield-text">100%</span></div>
-                    <div style="width: 100%; background: #050b14; height: 20px; border-radius: 10px; overflow: hidden;">
-                        <div id="shield-bar" style="width: 100%; height: 100%; background: var(--neon-green); transition: width 0.3s ease, background 0.3s ease;"></div>
-                    </div>
-                </div>
-                <div id="defense-scenario-box" style="background: rgba(10, 25, 47, 0.9); border: 1px solid var(--neon-blue); padding: 30px; border-radius: 15px; transition: all 0.3s ease;">
-                    <h3 id="defense-scenario-text" class="kid-font" style="font-size: 1.4rem; color: #fff; margin-bottom: 25px;">[Scenario loads here]</h3>
-                    <div id="defense-options" style="display: flex; flex-direction: column; gap: 15px;">
-                        <!-- Options injected by JS -->
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 
     <footer class="hq-footer spy-font">
@@ -881,6 +848,7 @@
 
     <!-- GAME LOGIC SCRIPT -->
     <script src="hall-of-fame.js"></script>
+    <script src="hq-progress.js"></script>
     <script>
         let agentName = "";
         let authMode = 'login';
@@ -997,9 +965,11 @@
             const tour = document.getElementById('link-brain-tour');
             const puzzle = document.getElementById('link-brain-puzzle');
             const code = document.getElementById('link-cone-code');
+            const defense = document.getElementById('link-defense');
             if (tour) tour.href = 'brain-tour.html' + q;
             if (puzzle) puzzle.href = 'brain-puzzle.html' + q;
             if (code) code.href = 'cone-code.html' + q;
+            if (defense) defense.href = 'defense-simulator.html' + q;
         }
 
         window.onload = function() {
@@ -1025,6 +995,7 @@
                 enterPreview();
                 return;
             }
+            if (window.HQProgress) HQProgress.count("zone_visit");
             const activeUser = sessionStorage.getItem('active_hq_agent');
             if (activeUser) {
                 const db = JSON.parse(localStorage.getItem('hq_users') || '{}');
@@ -1067,6 +1038,7 @@
                     err.textContent = "THAT NAME IS ALREADY ON THIS BROWSER. CHOOSE CONTINUE TO PICK UP YOUR PROGRESS.";
                     err.style.display = 'block';
                 } else {
+                    if (window.HQProgress) HQProgress.count("signup");
                     db[user] = {
                         avatarLayers: avatarLayers,
                         xp: 0,
@@ -1245,9 +1217,6 @@
         function showScreen(screenId) {
             document.querySelectorAll('.game-panel').forEach(panel => panel.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
-            if (screenId === 'screen-defense' && currentDefenseScenario === 0) {
-                loadDefenseScenario();
-            }
             if (screenId === 'screen-clearance') {
                 renderRewards();
                 if (typeof loadHallOfFame === 'function') loadHallOfFame('hof-training', { highlight: agentName });
@@ -1542,6 +1511,7 @@ function submitDoodleSheet() {
                 if (!completedZones[currentZoneKey]) {
                     completedZones[currentZoneKey] = true;
                     xpPoints += 100;
+                    if (window.HQProgress && !previewMode) HQProgress.count("mission_complete", currentZoneKey);
                     saveProgress();
                     confetti({ particleCount: 75, spread: 60, origin: { y: 0.6 } });
                 }
@@ -1584,6 +1554,7 @@ function submitDoodleSheet() {
 
         // --- CUSTOM CERTIFICATE GENERATOR ---
         function downloadCertificate() {
+            if (!previewMode && window.HQProgress) HQProgress.count("certificate");
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
             const img = new Image();
@@ -1609,95 +1580,6 @@ function submitDoodleSheet() {
                 link.href = canvas.toDataURL('image/png');
                 link.click();
             };
-        }
-
-        // --- UPGRADED DEFENSE SIMULATOR GAME ---
-        const defenseScenarios = [
-            {
-                text: "The brain is feeling sluggish today! What's the best fuel to repair the shield?",
-                options: [
-                    { text: "Drink a big glass of water and eat some blueberries.", impact: 20 },
-                    { text: "Eat three candy bars.", impact: -20 }
-                ]
-            },
-            {
-                text: "Agent, it's time to build new memory connections!",
-                options: [
-                    { text: "Play a fun puzzle game or learn a new dance.", impact: 20 },
-                    { text: "Sit on the couch and stare at the wall all day.", impact: -20 }
-                ]
-            },
-            {
-                text: "The system is overheating from a long day. How do we cool it down?",
-                options: [
-                    { text: "Get a good night's sleep to reboot the system.", impact: 20 },
-                    { text: "Stay up until 3 AM playing video games.", impact: -20 }
-                ]
-            }
-        ];
-
-        let currentDefenseScenario = 0;
-        let shieldHealth = 100;
-
-        function loadDefenseScenario() {
-            if (currentDefenseScenario >= defenseScenarios.length) {
-                const returnBtn = `<button class="spy-btn spy-font" onclick="showScreen('screen-hub')" style="background: var(--neon-green); color: #050b14; font-weight:bold; font-size:1.05rem;">`;
-                if (!defenseClaimed) {
-                    defenseClaimed = true;
-                    xpPoints += 50;
-                    saveProgress();
-                    updateBadgeDisplay();
-                    document.getElementById('defense-scenario-text').textContent = "SIMULATION COMPLETE. SHIELDS OPTIMIZED!";
-                    document.getElementById('defense-options').innerHTML = `${returnBtn}RETURN TO HUB (+50 XP)</button>`;
-                } else {
-                    document.getElementById('defense-scenario-text').textContent = "PRACTICE ROUND COMPLETE. YOU ALREADY EARNED THE +50 XP FOR THIS SIMULATOR.";
-                    document.getElementById('defense-options').innerHTML = `${returnBtn}RETURN TO HUB (XP ALREADY EARNED)</button>`;
-                }
-                currentDefenseScenario = 0;
-                shieldHealth = 100;
-                const bar = document.getElementById('shield-bar');
-                bar.style.width = '100%';
-                bar.style.background = 'var(--neon-green)';
-                document.getElementById('shield-text').textContent = '100%';
-                return;
-            }
-            const s = defenseScenarios[currentDefenseScenario];
-            document.getElementById('defense-scenario-text').textContent = s.text;
-            const optsContainer = document.getElementById('defense-options');
-            optsContainer.innerHTML = '';
-            s.options.forEach(opt => {
-                const btn = document.createElement('button');
-                btn.className = 'option-btn';
-                btn.textContent = opt.text;
-                btn.onclick = () => applyDefenseImpact(opt.impact);
-                optsContainer.appendChild(btn);
-            });
-        }
-
-        function applyDefenseImpact(impact) {
-            shieldHealth = Math.min(100, Math.max(0, shieldHealth + impact));
-            const bar = document.getElementById('shield-bar');
-            const box = document.getElementById('defense-scenario-box');
-            bar.style.width = shieldHealth + '%';
-            document.getElementById('shield-text').textContent = shieldHealth + '%';
-            if (impact > 0) {
-                box.style.boxShadow = "0 0 30px var(--neon-green)";
-            } else {
-                box.style.boxShadow = "0 0 30px var(--alert-pink)";
-                box.style.transform = "translateX(-10px)";
-                setTimeout(() => box.style.transform = "translateX(10px)", 100);
-                setTimeout(() => box.style.transform = "translateX(0)", 200);
-            }
-            setTimeout(() => box.style.boxShadow = "none", 500);
-            if (shieldHealth < 40) {
-                bar.style.background = 'var(--alert-pink)';
-            } else if (shieldHealth < 70) {
-                bar.style.background = 'var(--gold)';
-            } else {
-                bar.style.background = 'var(--neon-green)';
-            }
-            currentDefenseScenario++;
-            setTimeout(loadDefenseScenario, 1000);
         }
 
         function escapeHtml(value) {
@@ -2038,6 +1920,7 @@ function submitDoodleSheet() {
                 masterUnlockedAt = new Date().toISOString();
                 saveProgress();
             }
+            if (window.HQProgress) HQProgress.count("certificate");
             const html = buildCertificateHtml(agentName, masterUnlockedAt);
             const win = window.open("", "_blank");
             if (!win) {

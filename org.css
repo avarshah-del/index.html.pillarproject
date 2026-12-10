@@ -626,6 +626,20 @@ body.org .signup-band h2 { color: #fff; }
 .footer-meta p { margin: 0.35rem 0 0; }
 .footer-meta a { margin: 0 0.45rem; }
 
+/* Home body copy: one font, a comfortable size next to the serif headings.
+   Handwriting captions, kickers, and photo credits stay as they are.
+   This rule is scoped to the home page, so other org pages are unchanged. */
+body.home main p:not(.hand-caption):not(.visit-caption):not(.kicker):not(.photo-credit):not(.signup-kicker) {
+    font-family: Inter, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+@media (max-width: 640px) {
+    body.home main p:not(.hand-caption):not(.visit-caption):not(.kicker):not(.photo-credit):not(.signup-kicker) {
+        font-size: 1rem;
+    }
+}
+
 .heard-row {
     display: flex;
     flex-wrap: wrap;

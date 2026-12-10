@@ -186,6 +186,12 @@ nav {
     place-items: center;
     flex: 0 0 112px;
 }
+.tile .art img {
+    width: 100%;
+    max-width: 168px;
+    height: 100px;
+    object-fit: contain;
+}
 .tile strong {
     font-family: Fredoka, Poppins, sans-serif;
     font-weight: 600;
@@ -409,18 +415,29 @@ nav {
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.45);
 }
+.cone-hero {
+    display: block;
+    width: min(100%, 420px);
+    height: auto;
+    margin: 0 auto 14px;
+    border-radius: 18px;
+}
 .lane .ball {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 34px;
-    height: 34px;
+    width: 42px;
+    height: 42px;
     margin: 0;
-    border-radius: 50%;
-    border: 2px solid #5d6b0e;
-    background: radial-gradient(circle at 32% 30%, #fff 0 3px, #f4f6b0 4px, #d6e04a 46%, #8ea312);
+    border: 0;
+    background: none;
+    object-fit: contain;
     transform: translate(-50%, -50%);
     transition: left var(--roll, 1.5s) linear;
+}
+.cone-btn img {
+    width: min(34vw, 140px);
+    height: auto;
 }
 .practice.is-slow { --roll: 2.8s; }
 .lane .ball.no-move { transition: none; }
@@ -446,7 +463,7 @@ nav {
 .cone-btn svg { width: min(34vw, 140px); height: auto; }
 .cone-btn.is-chosen { border-color: var(--sea); background: rgba(255, 255, 255, 0.55); }
 .practice.is-large .cone-btn { min-height: 200px; }
-.practice.is-large .cone-btn svg { width: min(42vw, 180px); }
+.practice.is-large .cone-btn img { width: min(42vw, 180px); }
 .try-feedback {
     font-family: Fredoka, Poppins, sans-serif;
     font-size: 1.35rem;

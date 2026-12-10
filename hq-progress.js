@@ -54,10 +54,28 @@
         return rec ? (Number(rec.user.xp) || 0) : 0;
     }
 
+    /* Anonymous totals only. No name, no id, no cookie. Preview never calls. */
+    function countEvent(eventName, id) {
+        if (isPreview()) return;
+        try {
+            var payload = { event: eventName };
+            if (id) payload.id = String(id);
+            fetch("https://hall-of-fame.avarshah.workers.dev/event", {
+                method: "POST",
+                mode: "cors",
+                keepalive: true,
+                credentials: "omit",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            }).catch(function () {});
+        } catch (err) {}
+    }
+
     /* Mark itemId inside user[field]. Adds amount XP the first time only. */
     function award(field, itemId, amount) {
         const base = { ok: false, preview: isPreview(), fresh: false, gained: 0, xp: 0, signedOut: false };
         if (isPreview()) return base;
+        countEvent("game_level_complete", field);
         const rec = current();
         if (!rec) {
             base.signedOut = true;
@@ -83,6 +101,7 @@
     function savePuzzleLevel(levelId, stars, amount) {
         const base = { ok: false, preview: isPreview(), fresh: false, gained: 0, stars: stars, xp: 0, signedOut: false };
         if (isPreview()) return base;
+        countEvent("game_level_complete", "brainPuzzle");
         const rec = current();
         if (!rec) {
             base.signedOut = true;
@@ -115,6 +134,32 @@
         return rec.user.brainPuzzle;
     }
 
+    /* One-time boolean flag, same shape as defenseClaimed. Adds XP the first time only. */
+    function claimFlag(field, amount) {
+        const base = { ok: false, preview: isPreview(), fresh: false, gained: 0, xp: 0, signedOut: false };
+        if (isPreview()) return base;
+        const missionId = field === "defenseClaimed" ? "defense" : field;
+        const rec = current();
+        if (!rec) {
+            base.signedOut = true;
+            countEvent("mission_complete", missionId);
+            return base;
+        }
+        if (rec.user[field] === true) {
+            return { ok: true, preview: false, fresh: false, gained: 0, xp: Number(rec.user.xp) || 0, signedOut: false };
+        }
+        rec.user[field] = true;
+        const gain = Number(amount) || 0;
+        rec.user.xp = (Number(rec.user.xp) || 0) + gain;
+        try {
+            persist(rec);
+        } catch (e) {
+            return base;
+        }
+        countEvent("mission_complete", missionId);
+        return { ok: true, preview: false, fresh: true, gained: gain, xp: rec.user.xp, signedOut: false };
+    }
+
     /* Keep the best number for itemId. Does not add XP. Preview never writes. */
     function saveBest(field, itemId, stars) {
         const nextStars = Math.max(0, Math.min(3, Number(stars) || 0));
@@ -143,6 +188,8 @@
         readBag: readBag,
         readXp: readXp,
         award: award,
+        claimFlag: claimFlag,
+        count: countEvent,
         saveBest: saveBest,
         savePuzzleLevel: savePuzzleLevel,
         readPuzzle: readPuzzle

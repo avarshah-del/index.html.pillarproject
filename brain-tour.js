@@ -401,7 +401,7 @@
                     <rect x="710" y="336" width="46" height="48" rx="10"/>
                     <rect x="800" y="336" width="46" height="48" rx="10"/>
                 </g>
-                ${A.place(A.TRAIN, 300, 250, 1.35)}
+                ${A.place(A.TRAIN, 250, 300, 1.2)}
                 ${A.place(A.HM, 360, 150, 0.7)}
                 <path d="M620 120 L700 80 L680 140 L760 90" fill="none" stroke="#f4e7a8" stroke-width="6" stroke-linecap="round"/>
                 <path d="M640 160 L730 150" stroke="#f4e7a8" stroke-width="4"/>
@@ -443,10 +443,10 @@
                 <path d="M0 300 L260 300 L300 250 L300 540 L0 540Z" fill="#8d6b3e" stroke="${INK}" stroke-width="4"/>
                 <path d="M620 280 L900 240 L900 540 L620 540Z" fill="#6e8f62" stroke="${INK}" stroke-width="4"/>
                 <path d="M300 360 C420 420 520 300 620 360" fill="none" stroke="#f4e7a8" stroke-width="6" stroke-dasharray="8 10"/>
-                <circle cx="430" cy="200" r="22" fill="#9fd7e6" stroke="${INK}" stroke-width="3"/>
-                <circle cx="500" cy="160" r="18" fill="#e07ab0" stroke="${INK}" stroke-width="3"/>
-                <circle cx="560" cy="210" r="16" fill="#f0d15a" stroke="${INK}" stroke-width="3"/>
-                <circle cx="480" cy="240" r="14" fill="#b7e38b" stroke="${INK}" stroke-width="3"/>
+                <image href="images/games/synaptic-express-bubble-large.webp" x="400" y="168" width="56" height="56" aria-label="Large neurotransmitter bubble"/>
+                <image href="images/games/synaptic-express-bubble-medium.webp" x="470" y="140" width="40" height="40" aria-label="Medium neurotransmitter bubble"/>
+                <image href="images/games/synaptic-express-bubble-small.webp" x="540" y="190" width="28" height="28" aria-label="Small neurotransmitter bubble"/>
+                <image href="images/games/synaptic-express-bubble-medium.webp" x="458" y="220" width="36" height="36" aria-label="Medium neurotransmitter bubble"/>
                 <text x="640" y="80" font-family="Fredoka, sans-serif" font-size="48" font-weight="700" fill="${INK}">ZOOM!</text>
                 ${A.place(A.SCOOTER, 220, 300, 1.1)}
                 ${A.place(A.MANAGER, 200, 160, 0.75)}
@@ -664,9 +664,7 @@
                     <rect x="720" y="112" width="34" height="36" rx="8"/>
                     <rect x="810" y="112" width="34" height="36" rx="8"/>
                 </g>
-                <rect x="340" y="78" width="180" height="48" rx="22" fill="#f7f4ee" stroke="#1c140f" stroke-width="4"/>
-                <circle cx="380" cy="130" r="10" fill="#243044"/>
-                <circle cx="470" cy="130" r="10" fill="#243044"/>
+                <image href="images/games/synaptic-express-train.webp" x="300" y="78" width="260" height="46" aria-label="The Synaptic Express train"/>
                 <text x="450" y="48" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="28" font-weight="700" fill="#1c140f">SYNAPTIC EXPRESS</text>
             </svg>`;
     }

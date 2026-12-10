@@ -138,11 +138,7 @@
     }
 
     function coneSvg(id) {
-        var color = colorOf(id);
-        return '<svg viewBox="0 0 64 80" aria-hidden="true" focusable="false">' +
-            '<polygon points="32,4 58,68 6,68" fill="' + color.fill + '" stroke="#1c140f" stroke-width="3"/>' +
-            '<ellipse cx="32" cy="68" rx="28" ry="8" fill="' + color.shade + '" stroke="#1c140f" stroke-width="3"/>' +
-            "</svg>";
+        return '<img src="images/games/cone-code-cone-' + id + '.webp" alt="' + id + ' cone" width="299" height="420">';
     }
 
     function coneFace(id) {
