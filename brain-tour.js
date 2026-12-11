@@ -2,10 +2,8 @@
    Brain HQ, Synaptic Express, Word Warehouse, Signal Scooter (the big jump),
    Emotion-Land, Data Library, then the return to Brain HQ. */
 (function () {
-    const A = window.BrainArt;
     const P = window.HQProgress;
     const XP = 10;
-    const INK = "#1c140f";
 
     function card(story, brain, alz) {
         return { story: story, brain: brain, alz: alz };
@@ -30,7 +28,7 @@
                     "Following a plan uses the prefrontal cortex: remember the goal, pick the next step, and keep going.",
                     "When this part is affected, a person may need more time for plans. Kindness and a simple next step help more than rushing them."
                 ) },
-                { id: "hq-cookie", name: "Cookie recipe", x: 30, y: 34, card: card(
+                { id: "hq-cookie", name: "Cookie recipe", x: 14, y: 20, card: card(
                     "The double-chocolate-chunk cookie recipe is the missing file. H.M. cannot believe the cookies are gone.",
                     "A recipe is a plan with steps. The prefrontal cortex helps you hold those steps in mind and do them in order.",
                     "Alzheimer's can make multi-step tasks slippery. The missing recipe is the story's picture of a plan that will not stay put. Cookies do not cause or cure the disease."
@@ -85,7 +83,7 @@
                     "An action potential is the electrical spike that runs from a neuron's cell body, down the axon, toward the next cell.",
                     "If the cell is damaged, the spike can fail. The story shows that failure as glitches, stalls, and weeds."
                 ) },
-                { id: "ex-brake", name: "The brakes", x: 64, y: 62, card: card(
+                { id: "ex-brake", name: "The brakes", x: 85, y: 52, card: card(
                     "SCREEEECH. The train stops dead at the next station. Something in the brain has interrupted the ride.",
                     "Real neurons can stop firing when they are damaged or when the signal is blocked.",
                     "A stop in the story is not a punishment. It is the case: Alzheimer's is interfering with the usual route."
@@ -130,12 +128,12 @@
                     "Those vines are the book's tangles: twisted proteins that block the cell's work, here the work of language.",
                     "Word-finding trouble is common as Alzheimer's affects language areas. Meet a missed word with kindness. Do not shame the person."
                 ) },
-                { id: "wh-clip", name: "Clipboard", x: 28, y: 80, card: card(
+                { id: "wh-clip", name: "Clipboard", x: 22, y: 90, card: card(
                     "The manager drops her clipboard when she hears it is a top-secret mission, then offers the Signal Scooter.",
                     "A clipboard is the story's list of jobs. Lists live easily in a healthy language-and-planning team.",
                     "Written notes can help a person who is losing words. A note is a tool, not a test."
                 ) },
-                { id: "wh-aphasia", name: "Class 8 aphasia", x: 52, y: 18, card: card(
+                { id: "wh-aphasia", name: "Class 8 aphasia", x: 38, y: 14, card: card(
                     "The manager calls the emergency a class 8 aphasia and tells everyone to get to work.",
                     "Aphasia means trouble using or understanding words. The book's 'class 8' is story drama, not a real medical grade.",
                     "Alzheimer's can cause aphasia-like trouble. It is a brain change, not a trick. Give time. Offer the word only if they want it."
@@ -220,12 +218,12 @@
                     "The coaster is the book's picture of emotions that usually move and then settle. Weeds are tangles getting in the way.",
                     "Mood and fear can shift when the brain is changing. You did not cause it. Calm company helps the ride slow down."
                 ) },
-                { id: "em-workers", name: "Workers with saws", x: 54, y: 46, card: card(
+                { id: "em-workers", name: "Workers with saws", x: 62, y: 70, card: card(
                     "Workers go scritch-scratch, sawing weeds off the coasters. The park is not fixed yet.",
                     "The workers are the story's clean-up crew. Real brains have helper cells that try to clear junk.",
                     "In Alzheimer's the junk can pile up faster than cleanup can finish. Sawing every weed is not how the disease leaves. The book never gives them a total win."
                 ) },
-                { id: "em-atp", name: "ATP jug", x: 26, y: 80, card: card(
+                { id: "em-atp", name: "ATP jug", x: 15, y: 82, card: card(
                     "H.M. grabs a glowing jug of ATP and they pour it into the scooter. POP! PSSH! Then they power up.",
                     "Cells need energy to work. The jug is a story prop for that fact.",
                     "A glowing jug is not a treatment. Do not invent home remedies from it. The agents still have to face the tangles at the library."
@@ -247,7 +245,7 @@
             hotspots: [
                 { id: "lib-librarian", name: "The Librarian", x: 30, y: 58, card: card(
                     "The librarian sighs. The tangles block new memories from getting inside. The supercomputer cannot save anything new. Then the librarian hands over a heavy glowing hard drive of old memories.",
-                    "The hippocampus is the memory saver. It helps make and store new memories. It is shaped a bit like a tiny seahorse.",
+                    "The hippocampus is the memory saver. It helps make and store new memories.",
                     "Alzheimer's often affects this area early. Recent things are usually the first to slip. That is not the person 'not trying.'"
                 ) },
                 { id: "lib-weeds", name: "Tangle weeds", x: 64, y: 28, card: card(
@@ -255,7 +253,7 @@
                     "Those weeds are tangles, twisted proteins that block the cell's tracks, here the tracks that should file new memories.",
                     "Clearing a few vines in a picture is not a cure. The workers never finish the job in the book."
                 ) },
-                { id: "lib-new", name: "New Data Section", x: 48, y: 42, card: card(
+                { id: "lib-new", name: "New Data Section", x: 58, y: 42, card: card(
                     "H.M. calls it: the tangles are blocking the new data section. That is the glitch.",
                     "Forming a new memory usually needs the hippocampus. If that save fails, today's visit may not stick, even if the moment felt clear.",
                     "A new memory that might not stick is something that just happened. Quizzing the person harder does not fix the file system."
@@ -305,12 +303,12 @@
                     "Long-term memories can be stored across the brain after the hippocampus files them. That is why older memories sometimes outlast brand-new ones.",
                     "Some old memories fade too. The drive is hope in the story, not a guarantee about one real person."
                 ) },
-                { id: "end-button", name: "The big button", x: 56, y: 64, card: card(
+                { id: "end-button", name: "The big button", x: 64, y: 38, card: card(
                     "A giant button pops out of the dashboard. The gold signal fires from the HQ radio tower.",
                     "The button is story magic. Real brains do not have a single switch that replays every happy day.",
                     "What you can do is offer a real cue: a photo, a song, a familiar joke. Sometimes a memory visits. Sometimes it does not. Stay kind either way."
                 ) },
-                { id: "end-screens", name: "Memory screens", x: 74, y: 30, card: card(
+                { id: "end-screens", name: "Memory screens", x: 60, y: 18, card: card(
                     "Giant screens play happy videos of old favorite memories. The brain fills with joy.",
                     "Sights and songs can cue memories because those memories were linked to senses when they were saved.",
                     "Joy on the screen does not mean the disease left. It means comfort is still possible. Looking back can feel good even while the weeds remain."
@@ -329,240 +327,124 @@
         }
     ];
 
-    function svgWrap(inner, label) {
-        return `<svg viewBox="0 0 900 540" role="img" aria-label="${label}">${inner}<rect width="900" height="540" filter="url(#page-grain)" opacity="0.18" style="mix-blend-mode:multiply" pointer-events="none"/></svg>`;
-    }
+    const ART = "images/games/synaptic/";
+    const SPRITE = "images/games/";
+    const phoneMq = window.matchMedia("(max-width: 640px)");
+    const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    function sky() {
-        return `<rect width="900" height="540" fill="#efe6d4"/>
-            <rect width="900" height="280" fill="#8ea4b5"/>
-            <ellipse cx="160" cy="70" rx="130" ry="34" fill="#d7cbb8"/>
-            <ellipse cx="720" cy="54" rx="170" ry="40" fill="#6d7f90"/>
-            <ellipse cx="460" cy="90" rx="90" ry="26" fill="#c9bba8" opacity="0.8"/>
-            <path d="M0 280 C180 250 380 330 900 270 L900 540 L0 540Z" fill="#c4a06a"/>
-            <path d="M0 360 C220 330 480 400 900 340 L900 540 L0 540Z" fill="#a67c45" opacity="0.55"/>`;
-    }
-
-    function vines(d, w) {
-        return `<path d="${d}" fill="none" stroke="#3e4c1e" stroke-width="${w || 10}" stroke-linecap="round"/>
-            <path d="${d}" fill="none" stroke="#7d8f3a" stroke-width="${(w || 10) - 4}" stroke-linecap="round"/>`;
-    }
-
-    function sign(x, y, w, h, line1, line2) {
-        return `<g>
-            <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#6e7c88" stroke="${INK}" stroke-width="4"/>
-            <text x="${x + w / 2}" y="${y + (line2 ? 32 : 42)}" text-anchor="middle" fill="#f7f4ee" font-family="Fredoka, sans-serif" font-size="26" font-weight="700">${line1}</text>
-            ${line2 ? `<text x="${x + w / 2}" y="${y + 64}" text-anchor="middle" fill="#f7f4ee" font-family="Fredoka, sans-serif" font-size="26" font-weight="700">${line2}</text>` : ""}
-        </g>`;
-    }
-
-    const scenes = {
-        hq: function () {
-            return svgWrap(sky() + `
-                <rect x="70" y="120" width="760" height="250" rx="12" fill="#243044" stroke="${INK}" stroke-width="4"/>
-                <path d="M110 250 C200 180 280 190 340 250 C400 180 500 170 620 240" fill="none" stroke="#9fd7e6" stroke-width="8"/>
-                <rect x="40" y="300" width="820" height="30" fill="#5c4630" stroke="${INK}" stroke-width="3"/>
-                <rect x="120" y="330" width="280" height="18" fill="#6b5134" stroke="${INK}" stroke-width="3"/>
-                <rect x="150" y="250" width="70" height="80" rx="4" fill="#f4e7c2" stroke="${INK}" stroke-width="3"/>
-                <circle cx="185" cy="285" r="16" fill="#c23b3b" stroke="${INK}" stroke-width="3"/>
-                <circle cx="178" cy="280" r="4" fill="#f7f4ee"/>
-                <circle cx="194" cy="292" r="4" fill="#f7f4ee"/>
-                <text x="185" y="246" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" fill="${INK}">RECIPE?</text>
-                <rect x="560" y="150" width="200" height="120" rx="8" fill="#101820" stroke="${INK}" stroke-width="4"/>
-                <path d="M580 190 H740 M580 214 H700" stroke="#66FCF1" stroke-width="3"/>
-                <circle cx="700" cy="230" r="8" fill="#FF007F"/>
-                ${vines("M600 150 C640 210 700 160 760 240", 12)}
-                ${vines("M540 300 C620 260 700 340 820 280", 8)}
-                ${A.place(A.BOSS, 80, 150, 1)}
-                ${A.place(A.HM, 300, 210, 0.85)}
-                <g>
-                    <ellipse cx="150" cy="430" rx="22" ry="18" fill="#9fd7e6" stroke="${INK}" stroke-width="3"/>
-                    <path d="M140 428 Q146 432 152 428" stroke="${INK}" stroke-width="2" fill="none"/>
-                    <text x="150" y="418" text-anchor="middle" font-size="12" font-family="Fredoka, sans-serif">z</text>
-                    <ellipse cx="200" cy="448" rx="20" ry="16" fill="#f3c7a4" stroke="${INK}" stroke-width="3"/>
-                    <path d="M190 446 Q196 450 202 446" stroke="${INK}" stroke-width="2" fill="none"/>
-                    <ellipse cx="120" cy="460" rx="18" ry="14" fill="#e7b48f" stroke="${INK}" stroke-width="3"/>
-                </g>
-                ${sign(360, 24, 200, 70, "BRAIN HQ", "")}
-            `, "Brain HQ office with Big Boss, Agent H.M., a missing cookie recipe, glitching screens, tangles, and sleepy cells");
-        },
-        express: function () {
-            return svgWrap(`
-                <rect width="900" height="540" fill="#8ea4b5"/>
-                <ellipse cx="200" cy="80" rx="140" ry="36" fill="#d7cbb8"/>
-                <ellipse cx="680" cy="70" rx="160" ry="40" fill="#6d7f90"/>
-                <path d="M0 360 H900" stroke="#5c4630" stroke-width="28" stroke-linecap="round"/>
-                <path d="M0 360 H900" stroke="${INK}" stroke-width="6"/>
-                <g fill="#e2b33a" stroke="${INK}" stroke-width="3">
-                    <rect x="40" y="336" width="46" height="48" rx="10"/>
-                    <rect x="120" y="336" width="46" height="48" rx="10"/>
-                    <rect x="200" y="336" width="46" height="48" rx="10"/>
-                    <rect x="620" y="336" width="46" height="48" rx="10"/>
-                    <rect x="710" y="336" width="46" height="48" rx="10"/>
-                    <rect x="800" y="336" width="46" height="48" rx="10"/>
-                </g>
-                ${A.place(A.TRAIN, 250, 300, 1.2)}
-                ${A.place(A.HM, 360, 150, 0.7)}
-                <path d="M620 120 L700 80 L680 140 L760 90" fill="none" stroke="#f4e7a8" stroke-width="6" stroke-linecap="round"/>
-                <path d="M640 160 L730 150" stroke="#f4e7a8" stroke-width="4"/>
-                <text x="700" y="70" font-family="Fredoka, sans-serif" font-size="28" fill="${INK}" font-weight="700">ZAP</text>
-                <text x="560" y="250" font-family="Fredoka, sans-serif" font-size="22" fill="${INK}">SCREECH</text>
-                <path d="M520 300 Q560 270 590 310" fill="none" stroke="#c23b3b" stroke-width="6"/>
-                ${sign(300, 24, 300, 64, "SYNAPTIC EXPRESS", "")}
-            `, "White train on a myelin-wrapped rail with Agent H.M., sparks, and brakes");
-        },
-        warehouse: function () {
-            return svgWrap(sky() + `
-                <rect x="80" y="70" width="740" height="300" fill="#6b5134" stroke="${INK}" stroke-width="4"/>
-                <rect x="110" y="100" width="180" height="220" fill="#8d6b3e" stroke="${INK}" stroke-width="3"/>
-                <rect x="320" y="100" width="180" height="220" fill="#8d6b3e" stroke="${INK}" stroke-width="3"/>
-                <rect x="530" y="100" width="250" height="220" fill="#8d6b3e" stroke="${INK}" stroke-width="3"/>
-                <g>
-                    <circle cx="600" cy="160" r="28" fill="#f4e7a8" stroke="${INK}" stroke-width="3"/>
-                    <text x="600" y="168" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20">Hi</text>
-                    <circle cx="680" cy="200" r="26" fill="#9fd7e6" stroke="${INK}" stroke-width="3"/>
-                    <text x="680" y="208" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20">C</text>
-                    <circle cx="640" cy="270" r="24" fill="#e7b48f" stroke="${INK}" stroke-width="3"/>
-                    <text x="640" y="278" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20">A</text>
-                </g>
-                ${vines("M560 140 C620 180 650 150 720 210 C740 250 700 280 640 290", 12)}
-                ${A.place(A.MANAGER, 120, 250, 0.85)}
-                ${A.place(A.HM, 250, 270, 0.8)}
-                ${A.place(A.CLIPBOARD, 180, 430, 1)}
-                ${A.place(A.worker("#e0b090"), 430, 300, 0.7)}
-                ${A.place(A.worker("#8a5a3a"), 480, 320, 0.65)}
-                ${sign(250, 16, 280, 78, "WORD", "WAREHOUSE")}
-                <rect x="400" y="78" width="150" height="36" rx="6" fill="#c23b3b" stroke="${INK}" stroke-width="3"/>
-                <text x="475" y="102" text-anchor="middle" fill="#f7f4ee" font-family="Fredoka, sans-serif" font-size="16">CLASS 8</text>
-            `, "Messy word warehouse with glowing word orbs, tangles, the manager, and Agent H.M.");
-        },
-        scooter: function () {
-            return svgWrap(`
-                <rect width="900" height="540" fill="#9eb4c4"/>
-                <ellipse cx="140" cy="70" rx="100" ry="28" fill="#efe6d4"/>
-                <path d="M0 300 L260 300 L300 250 L300 540 L0 540Z" fill="#8d6b3e" stroke="${INK}" stroke-width="4"/>
-                <path d="M620 280 L900 240 L900 540 L620 540Z" fill="#6e8f62" stroke="${INK}" stroke-width="4"/>
-                <path d="M300 360 C420 420 520 300 620 360" fill="none" stroke="#f4e7a8" stroke-width="6" stroke-dasharray="8 10"/>
-                <image href="images/games/synaptic-express-bubble-large.webp" x="400" y="168" width="56" height="56" aria-label="Large neurotransmitter bubble"/>
-                <image href="images/games/synaptic-express-bubble-medium.webp" x="470" y="140" width="40" height="40" aria-label="Medium neurotransmitter bubble"/>
-                <image href="images/games/synaptic-express-bubble-small.webp" x="540" y="190" width="28" height="28" aria-label="Small neurotransmitter bubble"/>
-                <image href="images/games/synaptic-express-bubble-medium.webp" x="458" y="220" width="36" height="36" aria-label="Medium neurotransmitter bubble"/>
-                <text x="640" y="80" font-family="Fredoka, sans-serif" font-size="48" font-weight="700" fill="${INK}">ZOOM!</text>
-                ${A.place(A.SCOOTER, 220, 300, 1.1)}
-                ${A.place(A.MANAGER, 200, 160, 0.75)}
-                ${A.place(A.HM, 300, 180, 0.7)}
-                <g transform="translate(520 390)">
-                    <rect x="0" y="10" width="36" height="48" rx="6" fill="#d9dde2" stroke="${INK}" stroke-width="3"/>
-                    <rect x="6" y="0" width="24" height="14" fill="#c23b3b" stroke="${INK}" stroke-width="2"/>
-                    <text x="18" y="40" text-anchor="middle" font-size="12" font-family="Fredoka, sans-serif" fill="${INK}">0</text>
-                </g>
-                <text x="120" y="340" font-family="Fredoka, sans-serif" font-size="18" fill="${INK}">AXON</text>
-            `, "Signal scooter jumping a synaptic gap beside neurotransmitter bubbles");
-        },
-        emotion: function () {
-            return svgWrap(`
-                <rect width="900" height="540" fill="#c4a06a"/>
-                <rect width="900" height="250" fill="#7f8fa0"/>
-                <ellipse cx="200" cy="80" rx="160" ry="40" fill="#d5c4ae"/>
-                <ellipse cx="620" cy="60" rx="180" ry="46" fill="#5e6e7e"/>
-                <path d="M0 250 C200 230 400 290 900 230 L900 540 L0 540Z" fill="#b08958"/>
-                ${vines("M0 400 C120 360 180 460 300 420 C420 380 480 480 620 430 C740 390 800 470 900 430", 14)}
-                ${vines("M40 180 C160 220 200 140 300 190", 8)}
-                <path d="M430 210 C520 120 640 140 760 200" fill="none" stroke="#4a4038" stroke-width="6"/>
-                <path d="M480 210 L500 150 M620 160 L630 120 M730 190 L750 140" stroke="#4a4038" stroke-width="4"/>
-                <rect x="700" y="230" width="70" height="50" fill="#f7f4ee" stroke="${INK}" stroke-width="3"/>
-                <path d="M700 230 L735 200 L770 230" fill="#c23b3b" stroke="${INK}" stroke-width="3"/>
-                <path d="M708 240 H762 M708 252 H762 M708 264 H762" stroke="#c23b3b" stroke-width="4"/>
-                <rect x="500" y="250" width="80" height="70" fill="#f7f4ee" stroke="${INK}" stroke-width="3"/>
-                <path d="M500 250 L540 214 L580 250" fill="#c23b3b" stroke="${INK}" stroke-width="3"/>
-                <g>
-                    <rect x="470" y="70" width="250" height="110" rx="6" fill="#6e7c88" stroke="${INK}" stroke-width="4"/>
-                    ${[0,1,2,3,4,5,6,7].map(function (i) {
-                        return `<circle cx="${488 + i * 30}" cy="86" r="7" fill="#f4e7a8" stroke="${INK}" stroke-width="2"/>`;
-                    }).join("")}
-                    <text x="595" y="124" text-anchor="middle" fill="#f7f4ee" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">EMOTION</text>
-                    <text x="595" y="156" text-anchor="middle" fill="#f7f4ee" font-family="Fredoka, sans-serif" font-size="28" font-weight="700">LAND</text>
-                </g>
-                ${A.place(A.SCOOTER, 180, 300, 1)}
-                ${A.place(A.HM, 230, 230, 0.72)}
-                ${A.place(A.MANAGER, 70, 200, 0.9)}
-                ${A.place(A.worker("#c48a62"), 430, 200, 0.7)}
-                ${A.place(A.worker("#5c3317"), 490, 210, 0.62)}
-                ${A.place(A.JUG, 150, 400, 1.1)}
-                ${A.place(A.creature("#c23b3b"), 760, 430, 1)}
-                ${A.place(A.creature("#3d7ea6"), 810, 440, 1)}
-            `, "Emotion-Land park with the marquee, a stalled scooter, weeds, workers, and an ATP jug");
-        },
-        library: function () {
-            return svgWrap(sky() + `
-                <rect x="360" y="80" width="260" height="300" fill="#d7cbb8" stroke="${INK}" stroke-width="4"/>
-                <rect x="390" y="110" width="50" height="40" fill="#9fd7e6" stroke="${INK}" stroke-width="3"/>
-                <rect x="470" y="110" width="50" height="40" fill="#9fd7e6" stroke="${INK}" stroke-width="3"/>
-                <rect x="550" y="110" width="40" height="40" fill="#9fd7e6" stroke="${INK}" stroke-width="3"/>
-                <rect x="390" y="180" width="200" height="70" fill="#101820" stroke="${INK}" stroke-width="3"/>
-                <text x="490" y="220" text-anchor="middle" fill="#FF007F" font-family="Fredoka, sans-serif" font-size="20">NEW DATA</text>
-                <path d="M430 300 H560 V390 H430 Z" fill="#243044" stroke="${INK}" stroke-width="4"/>
-                <circle cx="540" cy="345" r="6" fill="#e2b33a"/>
-                <text x="490" y="420" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" fill="${INK}">DEEP ARCHIVES</text>
-                ${vines("M360 100 C420 160 480 80 560 150 C600 190 620 120 680 160", 12)}
-                ${vines("M380 240 C460 200 520 280 640 230", 10)}
-                ${A.place(A.DART, 80, 70, 1.2)}
-                ${A.place(A.LIBRARIAN, 160, 240, 0.95)}
-                ${A.place(A.worker("#e0b090"), 560, 200, 0.6)}
-                ${A.place(A.DRIVE, 300, 400, 1)}
-                <g transform="translate(680 360)">
-                    <rect x="0" y="20" width="70" height="50" rx="8" fill="#5c6168" stroke="${INK}" stroke-width="3"/>
-                    <circle cx="24" cy="44" r="12" fill="#7d8f3a" stroke="${INK}" stroke-width="3"/>
-                    <circle cx="48" cy="44" r="12" fill="#7d8f3a" stroke="${INK}" stroke-width="3"/>
-                    <text x="35" y="16" text-anchor="middle" font-size="12" font-family="Fredoka, sans-serif" fill="${INK}">CLEAN UP</text>
-                </g>
-                ${sign(40, 20, 240, 64, "DATA LIBRARY", "")}
-            `, "Data Library covered in weeds, with the librarian, new-data screen, dendrite dart, archives, and proteasome");
-        },
-        ending: function () {
-            return svgWrap(`
-                <rect width="900" height="540" fill="#1d2a28"/>
-                <rect width="900" height="540" fill="#e2b33a" opacity="0.18"/>
-                <rect x="520" y="40" width="300" height="170" rx="8" fill="#101820" stroke="#e2b33a" stroke-width="4"/>
-                <circle cx="600" cy="110" r="26" fill="#f4e7c2" stroke="${INK}" stroke-width="3"/>
-                <path d="M700 130 C720 90 760 90 770 130" fill="none" stroke="#f7f4ee" stroke-width="4"/>
-                <circle cx="760" cy="150" r="16" fill="#9fd7e6" stroke="${INK}" stroke-width="3"/>
-                <rect x="80" y="300" width="740" height="24" fill="#5c4630"/>
-                <rect x="460" y="250" width="90" height="50" rx="8" fill="#c23b3b" stroke="${INK}" stroke-width="4"/>
-                <circle cx="505" cy="275" r="16" fill="#e2b33a" stroke="${INK}" stroke-width="3"/>
-                <path d="M700 40 L760 0" stroke="#e2b33a" stroke-width="8"/>
-                <circle cx="770" cy="16" r="10" fill="#f4e7a8" stroke="${INK}" stroke-width="2"/>
-                ${vines("M760 360 C800 400 820 450 860 480", 10)}
-                ${A.place(A.BOSS, 80, 160, 1)}
-                ${A.place(A.HM, 250, 190, 0.85)}
-                ${A.place(A.DRIVE, 230, 390, 1.1)}
-                <text x="450" y="40" font-family="Fredoka, sans-serif" font-size="28" fill="#f4e7a8" font-weight="700">GOLD SIGNAL</text>
-            `, "Brain HQ glowing gold, with memory screens, a big button, the archive drive, and weeds that remain");
-        }
+    const SCENE_LABEL = {
+        hq: "Brain HQ office with Big Boss, Agent H.M., a missing cookie recipe, glitching screens, tangles, and sleepy cells",
+        express: "White train on a myelin-wrapped rail with Agent H.M., sparks, and brakes",
+        warehouse: "Messy word warehouse with glowing word orbs, tangles, the manager, and Agent H.M.",
+        scooter: "Signal scooter jumping a synaptic gap beside neurotransmitter bubbles",
+        emotion: "Emotion-Land park with the marquee, a stalled scooter, weeds, workers, and an ATP jug",
+        library: "Data Library covered in weeds, with the librarian, new-data screen, dendrite dart, archives, and proteasome",
+        ending: "Brain HQ glowing gold, with memory screens, a big button, the archive drive, and weeds that remain"
     };
 
-    const thumbs = {
-        hq: "#243044",
-        express: "#f7f4ee",
-        warehouse: "#8d6b3e",
-        scooter: "#9fd7e6",
-        emotion: "#c23b3b",
-        library: "#6e8f62",
-        ending: "#e2b33a"
+    const WHO = {
+        boss: { file: "synaptic-express-boss.webp", blink: "se-boss-blink.webp", label: "Big Boss", w: 191, h: 580 },
+        hm: { file: "synaptic-express-hm.webp", label: "Agent H.M.", w: 152, h: 580 },
+        manager: { file: "synaptic-express-manager.webp", blink: "se-manager-blink.webp", label: "The Word Warehouse manager", w: 263, h: 580 },
+        librarian: { file: "synaptic-express-librarian.webp", blink: "se-librarian-blink.webp", label: "The Data Library librarian", w: 148, h: 580 },
+        scooter: { file: "synaptic-express-scooter.webp", label: "The Signal Scooter", w: 500, h: 381 },
+        drive: { file: "synaptic-express-drive.webp", label: "The golden drive", w: 300, h: 278 }
     };
+
+    /* Feet sit on the open floor. Pin coordinates stay on the character. */
+    const CAST = {
+        hq: [
+            { who: "boss", x: 20, y: 62, h: 33 },
+            { who: "hm", x: 38, y: 64, h: 34, delay: "0.4s" }
+        ],
+        express: [
+            { who: "hm", x: 40, y: 52, h: 27 },
+            { train: true, x: 46, y: 58.5, w: 42 }
+        ],
+        warehouse: [
+            { who: "manager", x: 22, y: 64, h: 34 },
+            { who: "hm", x: 40, y: 68, h: 34, delay: "0.45s" }
+        ],
+        scooter: [
+            { who: "scooter", x: 42, y: 66, h: 28, anchor: "-94%", hover: true },
+            { who: "manager", x: 40, y: 57, h: 20, anchor: "-90%" },
+            { who: "hm", x: 33, y: 56, h: 18, anchor: "-90%", delay: "0.25s" }
+        ],
+        emotion: [
+            { who: "manager", x: 18, y: 66, h: 32 },
+            { who: "hm", x: 36, y: 78, h: 34, delay: "0.35s" }
+        ],
+        library: [
+            { who: "hm", x: 17, y: 72, h: 32 },
+            { who: "librarian", x: 30, y: 68, h: 34, delay: "0.4s" }
+        ],
+        ending: [
+            { who: "boss", x: 22, y: 74, h: 34 },
+            { who: "drive", x: 32, y: 78, h: 13, anchor: "-50%" },
+            { who: "hm", x: 42, y: 74, h: 32, delay: "0.4s" }
+        ]
+    };
+
+    let loops = [];
+    let riding = false;
+    let rideReady = false;
+    let stageInView = true;
+    let parallaxOff = function () {};
+    let orbStop = false;
+
+    function phoneX(x) {
+        return Math.min(94, Math.max(6, (x - 12.5) / 0.75));
+    }
+
+    function motionOff() {
+        return reduceMq.matches || document.documentElement.classList.contains("is-calm");
+    }
+
+    function imgEl(src, cls, w, h) {
+        const el = document.createElement("img");
+        el.src = src;
+        el.alt = "";
+        el.decoding = "async";
+        el.draggable = false;
+        if (cls) el.className = cls;
+        if (w) el.width = w;
+        if (h) el.height = h;
+        return el;
+    }
+
+    function preload(src) {
+        const el = new Image();
+        el.decoding = "async";
+        el.src = src;
+    }
+
+    function clearLoops() {
+        orbStop = true;
+        loops.forEach(function (id) { window.clearTimeout(id); });
+        loops = [];
+        parallaxOff();
+        parallaxOff = function () {};
+    }
+
+    function later(fn, ms) {
+        const id = window.setTimeout(fn, ms);
+        loops.push(id);
+        return id;
+    }
 
     let sessionBag = {};
     let region = null;
     let quizIndex = 0;
     let quizLocked = false;
-    let rideTimer = 0;
     let lastFocus = null;
+    let waved = {};
 
     const mapView = document.getElementById("map-view");
     const sceneView = document.getElementById("scene-view");
     const quizView = document.getElementById("quiz-view");
     const finishView = document.getElementById("finish-view");
     const cardDialog = document.getElementById("fact-card");
+    const sceneFrame = document.getElementById("scene-frame");
 
     function has(key) {
         if (sessionBag[key]) return true;
@@ -626,10 +508,6 @@
         document.getElementById("live").textContent = text;
     }
 
-    function previewQuery() {
-        return P.isPreview() ? "?preview=1" : "";
-    }
-
     function paintStatus() {
         const total = hotspotTotal();
         document.getElementById("progress-line").textContent =
@@ -640,36 +518,46 @@
         else xp.textContent = P.readXp() + " XP";
     }
 
+    function syncPause() {
+        const sceneOpen = !sceneView.hidden;
+        const pause = document.hidden || (sceneOpen && !stageInView);
+        document.documentElement.classList.toggle("is-paused", pause);
+        if (!window.gsap) return;
+        if (pause) gsap.globalTimeline.pause();
+        else gsap.globalTimeline.resume();
+    }
+
     function show(which) {
-        document.getElementById("ride").hidden = true;
         mapView.hidden = which !== "map";
         sceneView.hidden = which !== "scene";
         quizView.hidden = which !== "quiz";
         finishView.hidden = which !== "finish";
         paintStatus();
+        syncPause();
     }
 
     function hero() {
-        document.getElementById("map-hero").innerHTML = `
-            <svg viewBox="0 0 900 200" role="img" aria-label="Synaptic Express map header, a white train on gold myelin rings">
-                <rect width="900" height="200" rx="16" fill="#8ea4b5"/>
-                <ellipse cx="140" cy="40" rx="90" ry="22" fill="#d7cbb8"/>
-                <ellipse cx="700" cy="36" rx="120" ry="26" fill="#6d7f90"/>
-                <path d="M40 130 H860" stroke="#5c4630" stroke-width="18" stroke-linecap="round"/>
-                <g fill="#e2b33a" stroke="#1c140f" stroke-width="3">
-                    <rect x="60" y="112" width="34" height="36" rx="8"/>
-                    <rect x="140" y="112" width="34" height="36" rx="8"/>
-                    <rect x="230" y="112" width="34" height="36" rx="8"/>
-                    <rect x="620" y="112" width="34" height="36" rx="8"/>
-                    <rect x="720" y="112" width="34" height="36" rx="8"/>
-                    <rect x="810" y="112" width="34" height="36" rx="8"/>
-                </g>
-                <image href="images/games/synaptic-express-train.webp" x="300" y="78" width="260" height="46" aria-label="The Synaptic Express train"/>
-                <text x="450" y="48" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="28" font-weight="700" fill="#1c140f">SYNAPTIC EXPRESS</text>
-            </svg>`;
+        const holder = document.getElementById("map-hero");
+        holder.innerHTML = "";
+        const wrap = document.createElement("div");
+        wrap.className = "se-map-hero";
+        wrap.setAttribute("role", "img");
+        wrap.setAttribute("aria-label", "Synaptic Express map header, a white train on a myelin tunnel track");
+        const strip = document.createElement("div");
+        strip.className = "se-map-strip";
+        const train = document.createElement("div");
+        train.className = "se-map-train";
+        train.appendChild(imgEl(ART + "se-train-rear.webp", "rear", 234, 143));
+        train.appendChild(imgEl(ART + "se-train-middle.webp", "mid", 229, 143));
+        train.appendChild(imgEl(ART + "se-train-front.webp", "front", 337, 143));
+        wrap.appendChild(strip);
+        wrap.appendChild(train);
+        holder.appendChild(wrap);
     }
 
     function renderMap() {
+        if (riding) return;
+        clearLoops();
         hero();
         const list = document.getElementById("route");
         list.innerHTML = "";
@@ -683,7 +571,7 @@
             if (has("visit:" + item.id)) btn.classList.add("is-open");
             const thumb = document.createElement("span");
             thumb.className = "thumb";
-            thumb.style.background = thumbs[item.id];
+            thumb.style.backgroundImage = "url(\"" + ART + "se-" + item.id + "-bg.webp\")";
             thumb.setAttribute("aria-hidden", "true");
             const text = document.createElement("span");
             const title = document.createElement("strong");
@@ -707,32 +595,271 @@
         show("map");
     }
 
-    function renderScene() {
-        document.getElementById("scene-kicker").textContent = region.kicker + " · " + region.real;
-        document.getElementById("scene-title").textContent = region.name;
-        document.getElementById("scene-lead").textContent = region.lead;
-        document.getElementById("scene-art").innerHTML = scenes[region.id]();
-        const pins = document.getElementById("scene-pins");
-        pins.innerHTML = "";
-        region.hotspots.forEach(function (hot) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "hotspot" + (has("found:" + hot.id) ? " is-found" : "");
-            btn.style.setProperty("--x", hot.x + "%");
-            btn.style.setProperty("--y", hot.y + "%");
-            btn.setAttribute("aria-label", hot.name + (has("found:" + hot.id) ? ", discovered" : ", fact card"));
-            btn.setAttribute("aria-expanded", "false");
-            const pin = document.createElement("span");
-            pin.className = "pin";
-            pin.setAttribute("aria-hidden", "true");
-            const name = document.createElement("span");
-            name.className = "hot-name";
-            name.textContent = hot.name;
-            btn.appendChild(pin);
-            btn.appendChild(name);
-            btn.addEventListener("click", function () { openCard(hot, btn); });
-            pins.appendChild(btn);
+    function pictureLayer(stop, kind, cls) {
+        const layer = document.createElement("div");
+        layer.className = "se-layer " + cls;
+        const pic = document.createElement("picture");
+        const source = document.createElement("source");
+        source.media = "(max-width: 640px)";
+        source.srcset = ART + "se-" + stop + "-" + kind + "-phone.webp";
+        source.type = "image/webp";
+        const image = imgEl(ART + "se-" + stop + "-" + kind + ".webp", "", 1600, 900);
+        pic.appendChild(source);
+        pic.appendChild(image);
+        layer.appendChild(pic);
+        return layer;
+    }
+
+    function addZap(parent, x, y) {
+        const zap = document.createElement("div");
+        zap.className = "se-zap";
+        zap.style.left = x;
+        zap.style.top = y;
+        zap.appendChild(imgEl(ART + "se-fx-zap-a.webp", "a", 400, 322));
+        zap.appendChild(imgEl(ART + "se-fx-zap-b.webp", "b", 400, 302));
+        parent.appendChild(zap);
+    }
+
+    function addBubble(parent, file, x, y, size, dur, delay) {
+        const wrap = document.createElement("div");
+        wrap.className = "se-bubble";
+        wrap.style.left = x;
+        wrap.style.top = y;
+        wrap.style.width = size;
+        wrap.style.setProperty("--dur", dur);
+        wrap.style.setProperty("--delay", delay);
+        wrap.appendChild(imgEl(SPRITE + file));
+        parent.appendChild(wrap);
+    }
+
+    function addVine(parent, x) {
+        const vine = imgEl(ART + "se-prop-vine.webp", "se-vine", 99, 600);
+        vine.style.left = x;
+        parent.appendChild(vine);
+    }
+
+    function spawnPuff(parent, x, y) {
+        const puff = document.createElement("span");
+        puff.className = "se-puff";
+        puff.style.left = x;
+        puff.style.top = y;
+        for (let f = 1; f <= 4; f += 1) puff.appendChild(imgEl(ART + "se-fx-puff-" + f + ".webp", "f" + f));
+        parent.appendChild(puff);
+        later(function () { puff.remove(); }, 1200);
+    }
+
+    function loopPuffs(parent, spots) {
+        let i = 0;
+        function tick() {
+            if (!parent.isConnected) return;
+            later(function () {
+                if (!parent.isConnected) return;
+                if (!motionOff() && !document.documentElement.classList.contains("is-paused")) {
+                    const spot = spots[i % spots.length];
+                    spawnPuff(parent, spot[0], spot[1]);
+                    i += 1;
+                }
+                tick();
+            }, 1200);
+        }
+        tick();
+    }
+
+    function armBlink(el, blinkFile, openSrc) {
+        function tick() {
+            if (!el.isConnected) return;
+            later(function () {
+                if (!el.isConnected) return;
+                if (motionOff() || document.documentElement.classList.contains("is-paused")) {
+                    tick();
+                    return;
+                }
+                el.src = ART + blinkFile;
+                later(function () { if (el.isConnected) el.src = openSrc; }, 120);
+                tick();
+            }, 3000 + Math.random() * 3000);
+        }
+        tick();
+    }
+
+    function addNeuron(fx) {
+        const box = document.createElement("div");
+        box.className = "se-neuron";
+        const painting = imgEl(ART + "se-neuron.webp", "se-neuron-img", 1200, 492);
+        box.appendChild(painting);
+        const orb = imgEl(ART + "se-fx-signal-orb.webp", "se-orb", 200, 190);
+        box.appendChild(orb);
+        for (let i = 0; i < 6; i += 1) {
+            const bit = document.createElement("span");
+            bit.className = "se-myelin-bit";
+            bit.style.left = (36 + i * 9) + "%";
+            box.appendChild(bit);
+        }
+        fx.appendChild(box);
+        if (!window.gsap || !window.MotionPathPlugin || motionOff()) return;
+        orbStop = false;
+        function play() {
+            if (orbStop || !box.isConnected) return;
+            if (document.documentElement.classList.contains("is-paused") || motionOff()) {
+                later(play, 700);
+                return;
+            }
+            const w = painting.clientWidth;
+            const h = painting.clientHeight || Math.round(w * 492 / 1200);
+            if (!w) {
+                later(play, 200);
+                return;
+            }
+            const pt = function (x, y) { return { x: (x / 100) * w, y: (y / 100) * h }; };
+            const bits = box.querySelectorAll(".se-myelin-bit");
+            gsap.set(orb, { x: pt(20, 53).x, y: pt(20, 53).y, opacity: 1 });
+            const tl = gsap.timeline({ onComplete: function () { later(play, 1600); } });
+            tl.to(orb, {
+                duration: 1.2,
+                ease: "none",
+                motionPath: { path: [pt(20, 53), pt(35, 52.5), pt(92, 52)], curviness: 0 },
+                onUpdate: function () {
+                    const p = this.progress();
+                    bits.forEach(function (bit, index) {
+                        bit.style.opacity = Math.abs(p - (0.22 + index * 0.11)) < 0.07 ? "1" : "0";
+                    });
+                }
+            });
+            [pt(97, 31), pt(97, 52), pt(97, 72)].forEach(function (dest) {
+                const bit = orb.cloneNode(true);
+                bit.className = "se-orb";
+                box.appendChild(bit);
+                gsap.set(bit, { x: pt(92, 52).x, y: pt(92, 52).y, opacity: 0, scale: 0.65 });
+                tl.to(bit, { x: dest.x, y: dest.y, opacity: 1, duration: 0.22, ease: "none" }, 1.05);
+                tl.to(bit, { opacity: 0, duration: 0.28, onComplete: function () { bit.remove(); } }, 1.28);
+            });
+        }
+        later(play, 400);
+    }
+
+    function addAmbience(stop, fx) {
+        if (stop === "hq") {
+            addZap(fx, "68%", "4%");
+            loopPuffs(fx, [["66%", "8%"], ["72%", "8%"], ["80%", "8%"], ["88%", "8%"]]);
+        }
+        if (stop === "express") {
+            addZap(fx, "66%", "16%");
+            addBubble(fx, "synaptic-express-bubble-large.webp", "8%", "18%", "70px", "9s", "0s");
+            addBubble(fx, "synaptic-express-bubble-medium.webp", "22%", "8%", "46px", "7.5s", "1.4s");
+            addBubble(fx, "synaptic-express-bubble-small.webp", "78%", "62%", "34px", "8s", "0.6s");
+            addBubble(fx, "synaptic-express-bubble-medium.webp", "60%", "70%", "40px", "10s", "2s");
+            addNeuron(fx);
+        }
+        if (stop === "warehouse") {
+            const alarm = document.createElement("div");
+            alarm.className = "se-alarm";
+            alarm.style.left = "38%";
+            alarm.style.top = "12%";
+            fx.appendChild(alarm);
+            addVine(fx, "2%");
+            addVine(fx, "78%");
+        }
+        if (stop === "scooter") {
+            addBubble(fx, "synaptic-express-bubble-large.webp", "18%", "28%", "64px", "8s", "0s");
+            addBubble(fx, "synaptic-express-bubble-medium.webp", "48%", "18%", "42px", "7s", "1.2s");
+            addBubble(fx, "synaptic-express-bubble-small.webp", "62%", "40%", "30px", "9s", "0.4s");
+            addBubble(fx, "synaptic-express-bubble-medium.webp", "70%", "58%", "36px", "10s", "2.1s");
+            addBubble(fx, "synaptic-express-bubble-small.webp", "30%", "62%", "28px", "6.5s", "1.8s");
+            addZap(fx, "48%", "30%");
+            if (has("found:sc-scooter")) loopPuffs(fx, [["36%", "58%"], ["44%", "60%"]]);
+        }
+        if (stop === "emotion") {
+            [[56, 14], [64, 13], [72, 15], [60, 24], [69, 25], [78, 20]].forEach(function (spot, index) {
+                const bulb = document.createElement("span");
+                bulb.className = "se-bulb";
+                bulb.style.left = spot[0] + "%";
+                bulb.style.top = spot[1] + "%";
+                bulb.style.animationDelay = (index * 0.28) + "s";
+                fx.appendChild(bulb);
+            });
+        }
+        if (stop === "library") {
+            const glow = document.createElement("div");
+            glow.className = "se-glow";
+            glow.style.left = "42%";
+            glow.style.top = "82%";
+            fx.appendChild(glow);
+            addVine(fx, "0%");
+            addVine(fx, "70%");
+        }
+        if (stop === "ending") {
+            for (let i = 0; i < 3; i += 1) {
+                const ring = document.createElement("span");
+                ring.className = "se-ring";
+                ring.style.left = "8%";
+                ring.style.top = "25%";
+                ring.style.animationDelay = (i * 0.8) + "s";
+                fx.appendChild(ring);
+            }
+            [[6, 8], [88, 6], [92, 18], [14, 34], [78, 12]].forEach(function (spot, index) {
+                const star = imgEl(ART + "se-fx-sparkle.webp", "se-twinkle", 174, 200);
+                star.style.left = spot[0] + "%";
+                star.style.top = spot[1] + "%";
+                star.style.animationDelay = (index * 0.35) + "s";
+                fx.appendChild(star);
+            });
+        }
+    }
+
+    function bindParallax(stage) {
+        if (!window.gsap || motionOff() || phoneMq.matches) return;
+        const layers = stage.querySelectorAll(":scope > .se-layer");
+        const maxOf = { "se-bg": 4, "se-fx": 8, "se-cast": 10, "se-fg": 16 };
+        const qx = [];
+        const qy = [];
+        layers.forEach(function (el) {
+            let max = 0;
+            Object.keys(maxOf).forEach(function (key) {
+                if (el.classList.contains(key)) max = maxOf[key];
+            });
+            el._max = max;
+            qx.push(gsap.quickTo(el, "x", { duration: 0.6, ease: "power3.out" }));
+            qy.push(gsap.quickTo(el, "y", { duration: 0.6, ease: "power3.out" }));
         });
+        function move(e) {
+            const rect = stage.getBoundingClientRect();
+            if (!rect.width) return;
+            const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            layers.forEach(function (el, index) {
+                qx[index](-dx * el._max);
+                qy[index](-dy * el._max * 0.6);
+            });
+            stage.classList.add("is-parallax");
+        }
+        function leave() {
+            layers.forEach(function (el, index) {
+                qx[index](0);
+                qy[index](0);
+            });
+            later(function () { stage.classList.remove("is-parallax"); }, 700);
+        }
+        stage.addEventListener("pointermove", move);
+        stage.addEventListener("pointerleave", leave);
+        parallaxOff = function () {
+            stage.removeEventListener("pointermove", move);
+            stage.removeEventListener("pointerleave", leave);
+            stage.classList.remove("is-parallax");
+        };
+    }
+
+    function markNext() {
+        const buttons = document.querySelectorAll("#scene-pins .hotspot");
+        let marked = false;
+        buttons.forEach(function (btn) {
+            const next = !btn.classList.contains("is-found") && !marked;
+            btn.classList.toggle("is-next", next);
+            if (next) marked = true;
+        });
+    }
+
+    function updateActions() {
+        if (!region) return;
         const ready = foundAll(region);
         const quizBtn = document.getElementById("quiz-btn");
         quizBtn.disabled = !ready;
@@ -741,33 +868,318 @@
         const index = indexOf(region.id);
         if (index >= REGIONS.length - 1) {
             nextBtn.textContent = "Mission report";
-            nextBtn.disabled = !region.quiz.every(function (q) { return has("quiz:" + q.id); });
+            nextBtn.disabled = riding || !region.quiz.every(function (q) { return has("quiz:" + q.id); });
         } else {
             nextBtn.textContent = "Board the express";
-            nextBtn.disabled = !ready;
+            nextBtn.disabled = riding || !ready;
         }
-        show("scene");
     }
 
-    function go(id) {
-        const item = REGIONS[indexOf(id)];
-        if (!unlocked(item)) return;
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const ride = document.getElementById("ride");
-        document.getElementById("ride-text").textContent = "The Synaptic Express is heading to " + item.name + ".";
+    function renderScene() {
+        clearLoops();
+        orbStop = false;
+        document.getElementById("scene-kicker").textContent = region.kicker + " · " + region.real;
+        document.getElementById("scene-title").textContent = region.name;
+        document.getElementById("scene-lead").textContent = region.lead;
+        const stage = document.getElementById("scene-art");
+        stage.innerHTML = "";
+        stage.dataset.stop = region.id;
+        stage.setAttribute("role", "img");
+        stage.setAttribute("aria-label", SCENE_LABEL[region.id]);
+        stage.appendChild(pictureLayer(region.id, "bg", "se-bg"));
+        const fx = document.createElement("div");
+        fx.className = "se-layer se-fx";
+        stage.appendChild(fx);
+        const cast = document.createElement("div");
+        cast.className = "se-layer se-cast";
+        (CAST[region.id] || []).forEach(function (member) {
+            if (member.train) {
+                const train = document.createElement("div");
+                train.className = "se-train";
+                train.style.cssText = "--x:" + member.x + "%;--y:" + member.y + "%;--w:" + member.w + "%;--xp:" + phoneX(member.x).toFixed(2) + "%;";
+                train.appendChild(imgEl(ART + "se-train-rear.webp", "se-car rear", 234, 143));
+                train.appendChild(imgEl(ART + "se-train-middle.webp", "se-car mid", 229, 143));
+                train.appendChild(imgEl(ART + "se-train-front.webp", "se-car front", 337, 143));
+                const light = imgEl(ART + "se-train-headlight.webp", "se-headlight", 160, 156);
+                train.appendChild(light);
+                cast.appendChild(train);
+                return;
+            }
+            const who = WHO[member.who];
+            const actor = imgEl(SPRITE + who.file, "se-actor" + (member.hover ? " is-hover" : " is-person"), who.w, who.h);
+            actor.style.cssText = "--x:" + member.x + "%;--y:" + member.y + "%;--xp:" + phoneX(member.x).toFixed(2) + "%;--h:" + member.h + "%;";
+            if (member.anchor) actor.style.setProperty("--anchor", member.anchor);
+            if (member.delay) actor.style.setProperty("--delay", member.delay);
+            actor.setAttribute("alt", who.label);
+            cast.appendChild(actor);
+            if (who.blink) armBlink(actor, who.blink, SPRITE + who.file);
+        });
+        stage.appendChild(cast);
+        stage.appendChild(pictureLayer(region.id, "fg", "se-fg"));
+        addAmbience(region.id, fx);
+        const pins = document.getElementById("scene-pins");
+        pins.innerHTML = "";
+        region.hotspots.forEach(function (hot) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "hotspot" + (has("found:" + hot.id) ? " is-found" : "");
+            if (hot.y > 72) btn.classList.add("flip");
+            btn.style.setProperty("--x", hot.x + "%");
+            btn.style.setProperty("--y", hot.y + "%");
+            btn.style.setProperty("--xp", phoneX(hot.x).toFixed(2) + "%");
+            btn.setAttribute("aria-label", hot.name + (has("found:" + hot.id) ? ", discovered" : ", fact card"));
+            btn.setAttribute("aria-expanded", "false");
+            const halo = document.createElement("span");
+            halo.className = "pin-halo";
+            halo.setAttribute("aria-hidden", "true");
+            const bob = document.createElement("span");
+            bob.className = "pin-bob";
+            const pin = document.createElement("span");
+            pin.className = "pin";
+            pin.setAttribute("aria-hidden", "true");
+            bob.appendChild(pin);
+            const name = document.createElement("span");
+            name.className = "hot-name";
+            name.textContent = hot.name;
+            btn.appendChild(halo);
+            btn.appendChild(bob);
+            btn.appendChild(name);
+            btn.addEventListener("click", function () { openCard(hot, btn); });
+            pins.appendChild(btn);
+        });
+        markNext();
+        updateActions();
+        show("scene");
+        bindParallax(stage);
+        const next = REGIONS[indexOf(region.id) + 1];
+        if (next) {
+            const suffix = phoneMq.matches ? "-phone" : "";
+            preload(ART + "se-" + next.id + "-bg" + suffix + ".webp");
+            preload(ART + "se-" + next.id + "-fg" + suffix + ".webp");
+        }
+        if (!rideReady) {
+            rideReady = true;
+            ["se-tunnel-side-loop.webp", "se-tunnel-front.webp", "se-tunnel-front-phone.webp",
+                "se-train-rear.webp", "se-train-middle.webp", "se-train-front.webp", "se-train-headlight.webp",
+                "se-fx-screech.webp", "se-fx-puff-1.webp", "se-fx-puff-2.webp", "se-fx-puff-3.webp", "se-fx-puff-4.webp"
+            ].forEach(function (file) { preload(ART + file); });
+            preload(SPRITE + "synaptic-express-scooter.webp");
+        }
+    }
+
+    function sparkles(btn) {
+        const count = 4 + Math.floor(Math.random() * 2);
+        for (let i = 0; i < count; i += 1) {
+            const star = imgEl(ART + "se-fx-sparkle.webp", "se-spark", 174, 200);
+            btn.appendChild(star);
+            const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+            const dist = 30 + Math.random() * 20;
+            gsap.fromTo(star, { x: 0, y: 0, opacity: 1, scale: 0.4 }, {
+                x: Math.cos(angle) * dist,
+                y: Math.sin(angle) * dist,
+                opacity: 0,
+                scale: 1,
+                duration: 0.45,
+                onComplete: function () { star.remove(); }
+            });
+        }
+    }
+
+    function popPin(btn, first) {
+        const pin = btn.querySelector(".pin");
+        if (!window.gsap || motionOff()) {
+            btn.classList.add("is-found");
+            markNext();
+            return;
+        }
+        if (first) sparkles(btn);
+        gsap.fromTo(pin, { scale: 1 }, {
+            keyframes: [
+                { scale: 0.88, duration: 0.08 },
+                { scale: 1.25, duration: 0.14, ease: "back.out(2)" },
+                { scale: 1, duration: 0.13 }
+            ],
+            onComplete: function () {
+                btn.classList.add("is-found");
+                gsap.set(pin, { clearProps: "transform" });
+                markNext();
+            }
+        });
+    }
+
+    function ensureRide() {
+        const ride = document.getElementById("se-ride");
+        if (ride.dataset.ready === "1") return ride;
+        ride.dataset.ready = "1";
+        const scroll = document.createElement("div");
+        scroll.className = "se-ride-scroll";
+        const strip = document.createElement("div");
+        strip.className = "se-ride-strip";
+        strip.id = "se-ride-strip";
+        strip.style.backgroundImage = "url(\"" + ART + "se-tunnel-side-loop.webp\")";
+        scroll.appendChild(strip);
+        const front = imgEl(ART + "se-tunnel-front.webp", "se-ride-front", 1600, 900);
+        front.id = "se-ride-front";
+        const vehicle = document.createElement("div");
+        vehicle.className = "se-ride-vehicle";
+        vehicle.id = "se-ride-vehicle";
+        const screech = imgEl(ART + "se-fx-screech.webp", "se-screech", 500, 300);
+        screech.id = "se-screech";
+        const caption = document.createElement("p");
+        caption.className = "se-ride-caption kid";
+        caption.id = "se-ride-caption";
+        ride.appendChild(scroll);
+        ride.appendChild(front);
+        ride.appendChild(screech);
+        ride.appendChild(vehicle);
+        ride.appendChild(caption);
+        return ride;
+    }
+
+    function fillVehicle(vehicle, scooter) {
+        vehicle.innerHTML = "";
+        vehicle.className = "se-ride-vehicle" + (scooter ? " is-scooter" : "");
+        if (scooter) {
+            vehicle.appendChild(imgEl(SPRITE + "synaptic-express-scooter.webp", "se-scooter-img", 500, 381));
+            return;
+        }
+        vehicle.appendChild(imgEl(ART + "se-train-rear.webp", "se-car rear", 234, 143));
+        vehicle.appendChild(imgEl(ART + "se-train-middle.webp", "se-car mid", 229, 143));
+        vehicle.appendChild(imgEl(ART + "se-train-front.webp", "se-car front", 337, 143));
+        vehicle.appendChild(imgEl(ART + "se-train-headlight.webp", "se-light", 160, 156));
+    }
+
+    function crossfade(item) {
+        const art = document.getElementById("scene-art");
+        const ms = 200;
+        const leave = !!region && !sceneView.hidden;
+        if (leave) art.classList.add("is-leaving");
+        window.setTimeout(function () {
+            region = item;
+            remember("visit:" + item.id, 0);
+            renderScene();
+            art.classList.remove("is-leaving");
+            art.classList.add("is-arriving");
+            window.setTimeout(function () { art.classList.remove("is-arriving"); }, ms + 40);
+            say(item.name + ". " + item.lead);
+            riding = false;
+            updateActions();
+        }, leave ? ms : 0);
+    }
+
+    function playRide(item, fromScene) {
+        const ride = ensureRide();
+        const stage = document.getElementById("scene-art");
+        const phone = phoneMq.matches;
+        const T = phone ? 1.4 / 2.2 : 1;
+        const at = function (sec) { return sec * T; };
+        const scooter = item.id === "scooter";
+        sceneView.hidden = false;
         mapView.hidden = true;
-        sceneView.hidden = true;
         quizView.hidden = true;
         finishView.hidden = true;
+        finishView.hidden = true;
+        sceneFrame.classList.add("is-riding");
         ride.hidden = false;
-        window.clearTimeout(rideTimer);
-        rideTimer = window.setTimeout(function () {
+        document.getElementById("se-ride-caption").textContent = "The Synaptic Express is heading to " + item.name + ".";
+        say("The Synaptic Express is heading to " + item.name + ".");
+        const strip = document.getElementById("se-ride-strip");
+        const front = document.getElementById("se-ride-front");
+        const vehicle = document.getElementById("se-ride-vehicle");
+        const screech = document.getElementById("se-screech");
+        front.src = ART + (phone ? "se-tunnel-front-phone.webp" : "se-tunnel-front.webp");
+        fillVehicle(vehicle, scooter);
+        const h = stage.clientHeight || Math.round(stage.clientWidth * (phone ? 0.75 : 9 / 16));
+        const tile = Math.max(240, Math.round(h * (1440 / 810)));
+        strip.style.width = (tile * 2) + "px";
+        const width = stage.clientWidth || 800;
+        const startX = -width * 0.62;
+        const cruiseX = width * (scooter ? 0.08 : 0.18);
+        gsap.set(strip, { x: 0 });
+        gsap.set(front, { opacity: 0, scale: 1 });
+        gsap.set(screech, { opacity: 0, x: -10 });
+        gsap.set(vehicle, { x: startX, y: 0, yPercent: scooter ? -62 : -78 });
+        gsap.set("#scene-pins", { opacity: fromScene ? 1 : 0 });
+        if (!fromScene) gsap.set(stage, { opacity: 0 });
+        updateActions();
+        const tl = gsap.timeline({
+            onComplete: function () {
+                riding = false;
+                sceneFrame.classList.remove("is-riding");
+                updateActions();
+                syncPause();
+            }
+        });
+        if (fromScene) {
+            tl.to("#scene-pins", { opacity: 0, duration: 0.15 * T }, 0);
+            tl.to(stage, { scale: 1.06, opacity: 0, duration: 0.35 * T, ease: "power2.in" }, 0);
+        }
+        tl.to(strip, { x: -tile, duration: 1.5 * T, ease: "power2.inOut" }, at(0.25));
+        tl.to(vehicle, { x: cruiseX, duration: 0.95 * T, ease: "power2.inOut" }, at(0.25));
+        vehicle.querySelectorAll(".se-car").forEach(function (car, index) {
+            tl.to(car, { y: -1.5, duration: 0.2, yoyo: true, repeat: 4, ease: "sine.inOut" }, at(0.35 + index * 0.08));
+        });
+        tl.call(function () { spawnPuff(ride, "46%", "50%"); }, null, at(0.7));
+        tl.call(function () { spawnPuff(ride, "52%", "48%"); }, null, at(1.15));
+        if (!phone) {
+            tl.to(front, { opacity: 1, duration: 0.12 }, at(0.95));
+            tl.to(front, { scale: 2.4, opacity: 0, duration: 0.55, ease: "power2.in" }, at(1.05));
+        }
+        if (scooter && window.MotionPathPlugin) {
+            const jumpFrom = cruiseX;
+            tl.to(vehicle, {
+                duration: 0.6 * T,
+                ease: "power2.inOut",
+                motionPath: {
+                    path: [
+                        { x: jumpFrom, y: 0 },
+                        { x: jumpFrom + width * 0.08, y: -110 },
+                        { x: jumpFrom + width * 0.2, y: 18 }
+                    ],
+                    curviness: 1.25
+                }
+            }, at(1.2));
+        }
+        tl.to(screech, { opacity: 1, x: 24, duration: 0.16 }, at(1.75));
+        tl.to(screech, { opacity: 0, duration: 0.22 }, at(1.95));
+        tl.call(function () {
+            riding = false;
+            sceneFrame.classList.remove("is-riding");
+            gsap.set(stage, { opacity: 0, scale: 1.06 });
             ride.hidden = true;
             region = item;
             remember("visit:" + item.id, 0);
             renderScene();
+            gsap.set(stage, { opacity: 0, scale: 1.06 });
+            gsap.set("#scene-pins", { opacity: 1 });
+            gsap.set("#scene-pins .pin", { scale: 0 });
+            gsap.to(stage, {
+                opacity: 1, scale: 1, duration: 0.34 * T, ease: "power2.out",
+                onComplete: function () { gsap.set(stage, { clearProps: "opacity,transform" }); }
+            });
+            gsap.to("#scene-pins .pin", {
+                scale: 1, duration: 0.32, stagger: 0.06, ease: "back.out(2)",
+                onComplete: function () { gsap.set("#scene-pins .pin", { clearProps: "transform" }); }
+            });
             say(item.name + ". " + item.lead);
-        }, reduce ? 0 : 900);
+        }, null, at(1.85));
+    }
+
+    function go(id) {
+        const item = REGIONS[indexOf(id)];
+        if (!item || !unlocked(item) || riding) return;
+        riding = true;
+        const fromScene = !sceneView.hidden && !!region;
+        if (motionOff() || !window.gsap) {
+            crossfade(item);
+            return;
+        }
+        try {
+            playRide(item, fromScene);
+        } catch (err) {
+            riding = false;
+            crossfade(item);
+        }
     }
 
     function xpNote(result, amount) {
@@ -778,9 +1190,11 @@
     }
 
     function openCard(hot, btn) {
+        if (riding) return;
         lastFocus = btn;
         document.querySelectorAll(".hotspot").forEach(function (el) { el.setAttribute("aria-expanded", "false"); });
         btn.setAttribute("aria-expanded", "true");
+        const first = !has("found:" + hot.id);
         const result = remember("found:" + hot.id, XP);
         document.getElementById("card-tag").textContent = region.name;
         document.getElementById("card-title").textContent = hot.name;
@@ -789,10 +1203,28 @@
         document.getElementById("card-alz").textContent = hot.card.alz;
         if (!cardDialog.open) cardDialog.showModal();
         document.getElementById("card-close").focus();
-        btn.classList.add("is-found");
         btn.setAttribute("aria-label", hot.name + ", discovered");
+        popPin(btn, first);
+        if (first && hot.id === "sc-scooter") {
+            const fx = document.querySelector("#scene-art .se-fx");
+            if (fx) loopPuffs(fx, [["36%", "58%"], ["44%", "60%"]]);
+        }
         say(hot.name + ". " + xpNote(result, XP));
         paintStatus();
+    }
+
+    function unlockStop() {
+        if (!region || !foundAll(region)) return;
+        document.getElementById("quiz-btn").disabled = false;
+        document.getElementById("quiz-btn").textContent = "Security check";
+        if (indexOf(region.id) < REGIONS.length - 1) document.getElementById("next-btn").disabled = riding;
+        if (!waved[region.id] && window.gsap && !motionOff()) {
+            waved[region.id] = true;
+            gsap.fromTo("#scene-pins .hotspot.is-found .pin", { scale: 1 }, {
+                scale: 1.18, duration: 0.16, yoyo: true, repeat: 1, stagger: 0.05, ease: "back.out(2)",
+                onComplete: function () { gsap.set("#scene-pins .pin", { clearProps: "transform" }); }
+            });
+        }
     }
 
     function closeCard() {
@@ -802,9 +1234,7 @@
             lastFocus.focus();
         }
         if (region && foundAll(region)) {
-            document.getElementById("quiz-btn").disabled = false;
-            document.getElementById("quiz-btn").textContent = "Security check";
-            if (indexOf(region.id) < REGIONS.length - 1) document.getElementById("next-btn").disabled = false;
+            unlockStop();
             say("All pins found in " + region.name + ". The security check is ready.");
         }
     }
@@ -869,18 +1299,17 @@
     document.getElementById("card-close").addEventListener("click", closeCard);
     cardDialog.addEventListener("close", function () {
         document.querySelectorAll(".hotspot").forEach(function (el) { el.setAttribute("aria-expanded", "false"); });
-        if (!region || !foundAll(region)) return;
-        document.getElementById("quiz-btn").disabled = false;
-        document.getElementById("quiz-btn").textContent = "Security check";
-        if (indexOf(region.id) < REGIONS.length - 1) document.getElementById("next-btn").disabled = false;
+        unlockStop();
     });
     document.getElementById("map-btn").addEventListener("click", renderMap);
     document.getElementById("quiz-btn").addEventListener("click", function () {
-        if (!region || !foundAll(region)) return;
+        if (!region || !foundAll(region) || riding) return;
         quizIndex = 0;
         renderQuiz();
     });
-    document.getElementById("quiz-back").addEventListener("click", renderScene);
+    document.getElementById("quiz-back").addEventListener("click", function () {
+        if (region) renderScene();
+    });
     document.getElementById("quiz-next").addEventListener("click", function () {
         if (quizIndex < region.quiz.length - 1) {
             quizIndex += 1;
@@ -891,6 +1320,7 @@
         else renderScene();
     });
     document.getElementById("next-btn").addEventListener("click", function () {
+        if (riding || !region) return;
         const index = indexOf(region.id);
         if (index >= REGIONS.length - 1) {
             if (region.quiz.every(function (q) { return has("quiz:" + q.id); })) finish();
@@ -900,6 +1330,36 @@
         go(REGIONS[index + 1].id);
     });
     document.getElementById("finish-map").addEventListener("click", renderMap);
+
+    const calmBtn = document.getElementById("calm-toggle");
+    function paintCalm() {
+        const on = document.documentElement.classList.contains("is-calm");
+        calmBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        calmBtn.textContent = on ? "Calm mode on" : "Calm mode";
+    }
+    calmBtn.addEventListener("click", function () {
+        document.documentElement.classList.toggle("is-calm");
+        const on = document.documentElement.classList.contains("is-calm");
+        try { localStorage.setItem("synaptic-calm", on ? "1" : "0"); } catch (err) {}
+        paintCalm();
+        if (on && window.gsap) gsap.globalTimeline.pause();
+        else syncPause();
+    });
+    paintCalm();
+
+    if (window.gsap && window.MotionPathPlugin) gsap.registerPlugin(MotionPathPlugin);
+
+    document.addEventListener("visibilitychange", syncPause);
+    if ("IntersectionObserver" in window) {
+        const watch = new IntersectionObserver(function (entries) {
+            stageInView = entries.some(function (entry) { return entry.isIntersecting; });
+            syncPause();
+        }, { threshold: 0.08 });
+        watch.observe(sceneFrame);
+    }
+    phoneMq.addEventListener("change", function () {
+        if (region && !riding && !sceneView.hidden) bindParallax(document.getElementById("scene-art"));
+    });
 
     if (P.isPreview()) {
         document.getElementById("preview-banner").hidden = false;

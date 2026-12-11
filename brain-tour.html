@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script>
+        try { if (localStorage.getItem("synaptic-calm") === "1") document.documentElement.classList.add("is-calm"); } catch (e) {}
+    </script>
     <style>
         :root {
             --bg: #050b14;
@@ -38,8 +41,15 @@
         header a { color: #fff; text-decoration: none; }
         header a:hover { color: var(--gold); }
         .brand { color: var(--neon); font-size: 1rem; }
-        nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+        nav { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
         nav a { font-size: 0.82rem; padding: 8px 0; }
+        .calm-toggle {
+            min-height: 44px; min-width: 44px; padding: 8px 12px; border-radius: 999px;
+            border: 1px solid var(--gold); background: transparent; color: var(--gold);
+            font-family: "Share Tech Mono", ui-monospace, monospace; letter-spacing: 1px;
+            text-transform: uppercase; cursor: pointer; font-size: 0.78rem;
+        }
+        .calm-toggle[aria-pressed="true"] { background: var(--gold); color: #050b14; }
         main { width: min(980px, 100%); margin: 0 auto; padding: 16px 14px 48px; }
         h1 { font-size: clamp(1.5rem, 5vw, 2.2rem); color: var(--neon); margin: 8px 0; }
         h2 { font-size: clamp(1.25rem, 4vw, 1.7rem); margin: 0 0 8px; }
@@ -53,11 +63,194 @@
             background: rgba(255, 215, 0, 0.12); border: 1px solid var(--gold); color: #fff;
             border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; line-height: 1.4;
         }
-        .map-hero, .scene-frame { width: 100%; max-width: 100%; }
-        .map-hero svg { width: 100%; height: auto; display: block; border-radius: 16px; }
-        .scene-frame { position: relative; margin: 8px 0 48px; width: 100%; }
-        #scene-art svg { width: 100%; height: auto; aspect-ratio: 900 / 540; display: block; border-radius: 16px; }
-        #scene-pins { position: absolute; inset: 0; z-index: 2; }
+        .map-hero { width: 100%; max-width: 100%; border-radius: 16px; overflow: hidden; border: 2px solid rgba(102, 252, 241, 0.55); box-shadow: 0 0 16px rgba(102, 252, 241, 0.22); }
+        .se-map-hero { position: relative; aspect-ratio: 16 / 5.2; background: #071833; }
+        .se-map-strip {
+            position: absolute; inset: 0;
+            background: url("images/games/synaptic/se-tunnel-side-loop.webp") center / cover no-repeat;
+        }
+        .se-map-train {
+            position: absolute; left: 50%; top: 64%; width: min(46%, 420px); height: auto;
+            transform: translate(-50%, -72%); display: flex; align-items: flex-end; pointer-events: none;
+            filter: drop-shadow(0 6px 4px rgba(12, 20, 40, 0.45));
+        }
+        .se-map-train img { width: auto; height: auto; display: block; }
+        .se-map-train .rear { width: 29.25%; animation: carbob 0.5s ease-in-out infinite alternate; }
+        .se-map-train .mid { width: 28.625%; animation: carbob 0.5s ease-in-out 0.12s infinite alternate; }
+        .se-map-train .front { width: 42.125%; animation: carbob 0.5s ease-in-out 0.24s infinite alternate; }
+        .scene-frame {
+            position: relative; margin: 8px 0 12px; width: 100%;
+            border: 2px solid var(--neon); border-radius: 16px;
+            box-shadow: 0 0 18px rgba(102, 252, 241, 0.38), inset 0 0 14px rgba(102, 252, 241, 0.12);
+            background: #071422;
+        }
+        .se-stage {
+            position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+            border-radius: 14px; background: #102038; z-index: 1;
+        }
+        .se-stage.is-leaving { opacity: 0; transition: opacity 250ms linear; }
+        .se-stage.is-arriving { animation: se-fade 250ms linear; }
+        html.is-calm .se-stage.is-leaving,
+        html.is-calm .se-stage.is-arriving { transition-duration: 200ms; animation-duration: 200ms; }
+        @keyframes se-fade { from { opacity: 0; } to { opacity: 1; } }
+        .se-layer { position: absolute; inset: -3%; pointer-events: none; }
+        .se-fx, .se-cast { inset: 0; }
+        .se-bg picture, .se-fg picture { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .se-bg img, .se-fg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .se-stage.is-parallax .se-layer { will-change: transform; }
+        #scene-pins { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+        .scene-frame.is-riding .hotspot { pointer-events: none; }
+        .se-ride {
+            position: absolute; inset: 0; z-index: 4; overflow: hidden; border-radius: 14px;
+            background: #071833;
+        }
+        .se-ride[hidden] { display: none; }
+        .se-ride-scroll { position: absolute; inset: 0; overflow: hidden; }
+        .se-ride-strip { position: absolute; top: 0; left: 0; height: 100%; background-repeat: repeat-x; background-size: auto 100%; will-change: transform; }
+        .se-ride-front {
+            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+            opacity: 0; transform-origin: 50% 46%; pointer-events: none;
+        }
+        .se-ride-vehicle {
+            position: absolute; top: 62%; left: 0; width: 46%; display: flex; align-items: flex-end;
+            pointer-events: none; z-index: 2;
+            filter: drop-shadow(0 8px 4px rgba(8, 16, 32, 0.4));
+        }
+        .se-ride-vehicle .se-car { display: block; height: auto; }
+        .se-ride-vehicle .rear { width: 29.25%; }
+        .se-ride-vehicle .mid { width: 28.625%; }
+        .se-ride-vehicle .front { width: 42.125%; }
+        .se-ride-vehicle .se-light {
+            position: absolute; right: -2%; top: 8%; width: 16%; height: auto; opacity: 0.85;
+        }
+        .se-ride-vehicle.is-scooter { width: 22%; display: block; }
+        .se-ride-vehicle.is-scooter .se-scooter-img { width: 100%; height: auto; display: block; }
+        .se-screech {
+            position: absolute; top: 48%; right: 8%; width: 28%; height: auto; opacity: 0; z-index: 1; pointer-events: none;
+        }
+        .se-ride-caption {
+            position: absolute; z-index: 5; left: 50%; top: 10px; transform: translateX(-50%);
+            margin: 0; max-width: 92%; text-align: center; color: var(--ink);
+            background: rgba(244, 239, 228, 0.94); border-radius: 999px; padding: 6px 14px;
+            font-size: 1rem; line-height: 1.3;
+        }
+        .se-actor {
+            position: absolute; left: var(--x); top: var(--y); height: var(--h);
+            width: auto; transform: translate(-50%, var(--anchor, -85%));
+            transform-origin: 50% 100%; pointer-events: none; z-index: 1;
+            filter: drop-shadow(0 6px 3px rgba(28, 20, 15, 0.38));
+        }
+        .se-actor.is-person { animation: breathe 3.2s ease-in-out var(--delay, 0s) infinite alternate; }
+        .se-actor.is-hover { animation: scoot 1.6s ease-in-out infinite alternate; }
+        .se-train {
+            position: absolute; left: var(--x); top: var(--y); width: var(--w);
+            height: calc(var(--w) * 143 / 800); transform: translate(-50%, -68%);
+            pointer-events: none; z-index: 2; filter: drop-shadow(0 6px 3px rgba(12, 24, 48, 0.4));
+        }
+        .se-train .se-car { position: absolute; top: 0; height: 100%; object-fit: fill; display: block; }
+        .se-train .se-car.rear { left: 0; width: 29.25%; animation: carbob 0.5s ease-in-out infinite alternate; }
+        .se-train .se-car.mid { left: 29.25%; width: 28.625%; animation: carbob 0.5s ease-in-out 0.12s infinite alternate; }
+        .se-train .se-car.front { left: 57.875%; width: 42.125%; animation: carbob 0.5s ease-in-out 0.24s infinite alternate; }
+        .se-ride-vehicle .se-car { position: static; height: auto; object-fit: contain; }
+        .se-headlight {
+            position: absolute; right: 1%; top: 18%; width: 12%; height: auto;
+            animation: head 1.1s ease-in-out infinite alternate; pointer-events: none;
+        }
+        .se-neuron { position: absolute; left: 3%; top: 6%; width: 26%; pointer-events: none; z-index: 1; }
+        .se-neuron .se-neuron-img { width: 100%; height: auto; display: block; object-fit: contain; }
+        .se-orb {
+            position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+            pointer-events: none; object-fit: contain;
+        }
+        .se-myelin-bit {
+            position: absolute; width: 7%; height: 16%; top: 44%; border-radius: 6px;
+            background: radial-gradient(circle, rgba(255, 220, 90, 0.95), rgba(255, 220, 90, 0));
+            opacity: 0; pointer-events: none;
+        }
+        .se-bubble { position: absolute; pointer-events: none; animation: rise var(--dur, 8s) linear var(--delay, 0s) infinite; }
+        .se-bubble img { width: 100%; height: auto; display: block; object-fit: contain; }
+        .se-zap { position: absolute; width: 16%; pointer-events: none; }
+        .se-zap img { position: absolute; left: 0; top: 0; width: 100%; height: auto; opacity: 0; }
+        .se-zap .a { animation: zap 3.1s linear infinite; }
+        .se-zap .b { animation: zap 3.1s linear 0.09s infinite; }
+        .se-puff {
+            position: absolute; width: 64px; height: 48px; margin-left: -32px; pointer-events: none;
+            animation: puff-rise 1.15s ease-out forwards;
+        }
+        .se-puff img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+        .se-puff .f1 { animation: puff-frame 1.15s linear forwards; }
+        .se-puff .f2 { animation: puff-frame 1.15s linear 0.12s forwards; }
+        .se-puff .f3 { animation: puff-frame 1.15s linear 0.24s forwards; }
+        .se-puff .f4 { animation: puff-frame 1.15s linear 0.36s forwards; }
+        .se-vine {
+            position: absolute; top: 0; width: 46px; height: auto; transform-origin: top center;
+            animation: sway 3.6s ease-in-out infinite alternate; pointer-events: none;
+        }
+        .se-alarm, .se-glow {
+            position: absolute; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+        }
+        .se-alarm {
+            width: 16%; height: 18%;
+            background: radial-gradient(circle, rgba(230, 30, 30, 0.85), rgba(230, 30, 30, 0) 68%);
+            animation: alarm 1.4s ease-in-out infinite alternate;
+        }
+        .se-glow {
+            width: 26%; height: 20%;
+            background: radial-gradient(circle, rgba(255, 186, 70, 0.72), rgba(255, 186, 70, 0) 70%);
+            animation: alarm 2.2s ease-in-out infinite alternate;
+        }
+        .se-bulb {
+            position: absolute; width: 10px; height: 10px; border-radius: 50%;
+            background: radial-gradient(circle, #fff4b0, #e2b33a 60%, transparent 72%);
+            animation: twinkle 1.8s ease-in-out infinite alternate; pointer-events: none;
+        }
+        .se-ring {
+            position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px;
+            background: url("images/games/synaptic/se-pin-halo.webp") center / contain no-repeat;
+            animation: ring 2.4s ease-out infinite; pointer-events: none;
+        }
+        .se-twinkle {
+            position: absolute; width: 28px; height: auto; pointer-events: none;
+            animation: twinkle 1.6s ease-in-out infinite alternate;
+        }
+        .se-stage[data-stop="hq"] .se-fg { animation: bulb 2.8s ease-in-out infinite alternate; }
+        .se-stage[data-stop="emotion"] .se-fg {
+            transform-origin: top center; animation: bunting 4s ease-in-out infinite alternate;
+        }
+        .hotspot {
+            position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+            width: 48px; height: 48px; min-width: 44px; min-height: 44px; padding: 0; border: 0;
+            background: transparent; cursor: pointer; color: inherit; pointer-events: auto;
+        }
+        .pin-halo {
+            position: absolute; inset: -46%; background: url("images/games/synaptic/se-pin-halo.webp") center / contain no-repeat;
+            opacity: 0; pointer-events: none;
+        }
+        .hotspot.is-next .pin-halo { animation: halo 1.6s ease-out infinite; }
+        .pin-bob { display: block; width: 48px; height: 48px; animation: pinbob 3s ease-in-out infinite; }
+        .hotspot.is-found .pin-bob { animation: none; }
+        .pin {
+            display: block; width: 48px; height: 48px; transform-origin: center;
+            background: url("images/games/synaptic/se-pin-idle.webp") center / contain no-repeat;
+        }
+        .hotspot.is-found .pin { background-image: url("images/games/synaptic/se-pin-found.webp"); }
+        .hotspot:hover .pin, .hotspot:focus-visible .pin {
+            background-image: url("images/games/synaptic/se-pin-glow.webp");
+            transform: scale(1.12);
+        }
+        .hot-name {
+            position: absolute; top: 50px; left: 50%; transform: translateX(-50%);
+            width: max-content; max-width: 7.2rem; pointer-events: none;
+            background: rgba(28, 20, 15, 0.92); color: #f7f3ea; border-radius: 8px; padding: 3px 7px;
+            font-family: Fredoka, ui-rounded, sans-serif; font-size: 0.82rem; line-height: 1.15; text-align: center;
+            opacity: 0;
+        }
+        .hotspot.is-next .hot-name, .hotspot:hover .hot-name, .hotspot:focus-visible .hot-name { opacity: 1; }
+        .hotspot.flip .hot-name { top: auto; bottom: 50px; }
+        .se-spark {
+            position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+            pointer-events: none;
+        }
         .route { list-style: none; margin: 14px 0 0; padding: 0 0 0 26px; position: relative; display: flex; flex-direction: column; gap: 10px; }
         .route::before {
             content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 10px; border-radius: 8px;
@@ -75,24 +268,7 @@
         .stop:hover { border-color: var(--neon); }
         .stop.is-open { border-color: var(--green); }
         .stop:disabled { opacity: 0.55; cursor: not-allowed; }
-        .thumb { width: 74px; height: 54px; flex: 0 0 auto; border-radius: 8px; border: 2px solid #1c140f; }
-        .hotspot {
-            position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
-            width: 48px; height: 48px; padding: 0; border: 0; background: transparent; cursor: pointer; color: inherit;
-        }
-        .pin {
-            width: 48px; height: 48px; border-radius: 50%; border: 3px solid #1c140f; background: #f4e7a8;
-            box-shadow: 0 2px 0 #1c140f; display: grid; place-items: center; flex: 0 0 auto;
-        }
-        .pin::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: #c23b3b; }
-        .hotspot.is-found .pin { background: #b7e38b; }
-        .hotspot.is-found .pin::after { background: #243044; }
-        .hot-name {
-            position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
-            width: max-content; max-width: 7rem; pointer-events: none;
-            background: #1c140f; color: #f7f3ea; border-radius: 8px; padding: 4px 7px;
-            font-family: Fredoka, ui-rounded, sans-serif; font-size: 0.85rem; line-height: 1.15; text-align: center;
-        }
+        .thumb { width: 74px; height: 54px; flex: 0 0 auto; border-radius: 8px; border: 2px solid #1c140f; background-size: cover; background-position: center; }
         .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
         .spy-btn {
             min-height: 48px; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--neon);
@@ -124,46 +300,138 @@
         #fact-card p, #fact-card li { font-family: Fredoka, ui-rounded, sans-serif; font-size: 1.05rem; line-height: 1.45; margin: 0 0 10px; }
         #fact-card .tag { font-family: "Share Tech Mono", ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 1px; color: #5c4a32; margin: 0 0 2px; }
         .card-close { width: 100%; min-height: 48px; border-radius: 10px; border: 3px solid #1c140f; background: #1c140f; color: #f7f3ea; font-family: Fredoka, sans-serif; font-size: 1.05rem; cursor: pointer; }
-        #ride {
-            position: fixed; inset: 0; z-index: 40; background: rgba(5, 11, 20, 0.94);
-            display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;
-        }
-        #ride[hidden] { display: none; }
-        #ride svg { width: min(640px, 100%); height: auto; }
         .panel {
             background: rgba(10, 25, 47, 0.92); border: 2px solid var(--neon); border-radius: 16px; padding: 14px;
         }
         footer { text-align: center; color: var(--neon); padding: 18px 12px 28px; font-size: 0.78rem; }
         footer a { color: var(--gold); margin: 0 8px; }
         a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-        svg image.cast { filter: drop-shadow(0 5px 3px rgba(28, 20, 15, 0.4)); }
+        .hotspot:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 50%; }
         .sr-only {
             position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
             clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
         }
         [hidden] { display: none !important; }
+        #scene-view:not([hidden]) { display: block; }
+        @keyframes breathe {
+            from { transform: translate(-50%, var(--anchor, -85%)) translateY(0); }
+            to { transform: translate(-50%, var(--anchor, -85%)) translateY(-2px); }
+        }
+        @keyframes scoot {
+            from { transform: translate(-50%, var(--anchor, -85%)) translateY(-4px); }
+            to { transform: translate(-50%, var(--anchor, -85%)) translateY(4px); }
+        }
+        @keyframes pinbob {
+            from { transform: translateY(0); }
+            to { transform: translateY(-2px); }
+        }
+        @keyframes halo {
+            0% { transform: scale(0.8); opacity: 0.9; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        @keyframes carbob {
+            from { transform: translateY(0); }
+            to { transform: translateY(-1.5px); }
+        }
+        @keyframes head { from { opacity: 0.45; } to { opacity: 1; } }
+        @keyframes bulb { from { opacity: 0.92; } to { opacity: 1; } }
+        @keyframes bunting { from { transform: rotate(-0.6deg); } to { transform: rotate(0.6deg); } }
+        @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+        @keyframes alarm { from { opacity: 0.2; } to { opacity: 0.65; } }
+        @keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
+        @keyframes zap {
+            0%, 84% { opacity: 0; }
+            86% { opacity: 1; }
+            90% { opacity: 0; }
+            92% { opacity: 1; }
+            96%, 100% { opacity: 0; }
+        }
+        @keyframes puff-rise {
+            0% { transform: translateY(0) scale(0.55); opacity: 0; }
+            18% { opacity: 1; }
+            100% { transform: translateY(-52px) scale(1.2); opacity: 0; }
+        }
+        @keyframes puff-frame {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            28% { opacity: 1; }
+            40%, 100% { opacity: 0; }
+        }
+        @keyframes rise {
+            0% { transform: translateY(24px); opacity: 0; }
+            14% { opacity: 0.9; }
+            100% { transform: translateY(-150px); opacity: 0; }
+        }
+        @keyframes ring {
+            0% { transform: scale(0.3); opacity: 0.75; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        @keyframes drift {
+            from { transform: translate3d(-6px, 0, 0); }
+            to { transform: translate3d(6px, 0, 0); }
+        }
+        @keyframes drift-sway {
+            from { transform: translate3d(-6px, 0, 0) rotate(-0.6deg); }
+            to { transform: translate3d(6px, 0, 0) rotate(0.6deg); }
+        }
+        @media (max-width: 640px) {
+            .se-stage { aspect-ratio: 4 / 3; border-radius: 0; }
+            .scene-frame {
+                width: 100vw; margin-left: calc(50% - 50vw); border-radius: 0;
+                border-left: 0; border-right: 0;
+            }
+            .se-ride { border-radius: 0; }
+            .hotspot, .pin-bob, .pin { width: 44px; height: 44px; }
+            .hotspot { left: var(--xp); }
+            .se-actor, .se-train { left: var(--xp); }
+            .se-actor.is-person { height: max(20%, calc(var(--h) * 0.9)); }
+            .hot-name { display: none; }
+            .se-neuron { width: 34%; top: 4%; }
+            .se-ring { left: 2% !important; }
+            .se-fg { animation: drift 8s ease-in-out infinite alternate; }
+            .se-stage[data-stop="emotion"] .se-fg { animation: drift-sway 8s ease-in-out infinite alternate; }
+            .se-stage[data-stop="hq"] .se-fg { animation: bulb 2.8s ease-in-out infinite alternate, drift 8s ease-in-out infinite alternate; }
+            #scene-view:not([hidden]) { display: flex; flex-direction: column; }
+            .scene-frame { order: 1; }
+            #scene-kicker { order: 2; margin-top: 10px; }
+            #scene-title { order: 3; }
+            #scene-lead { order: 4; }
+            #scene-view .row { order: 5; padding: 0 14px; }
+            #scene-kicker, #scene-title, #scene-lead { padding-left: 14px; padding-right: 14px; }
+        }
         @media (max-width: 420px) {
-            .hot-name { font-size: 0.72rem; }
             .thumb { width: 58px; height: 44px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            * { scroll-behavior: auto !important; }
+            .se-stage *, .se-stage, .pin-bob, .pin-halo, .se-map-train img, .se-ride * {
+                animation: none !important;
+            }
+            .hotspot:hover .pin, .hotspot:focus-visible .pin { transform: none; }
+            .se-stage.is-leaving, .se-stage.is-arriving { transition-duration: 200ms; animation-duration: 200ms; }
         }
+        html.is-calm .se-stage *,
+        html.is-calm .se-stage,
+        html.is-calm .pin-bob,
+        html.is-calm .pin-halo,
+        html.is-calm .se-map-train img,
+        html.is-calm .se-ride * { animation: none !important; }
+        html.is-calm .hotspot:hover .pin,
+        html.is-calm .hotspot:focus-visible .pin { transform: none; }
+        html.is-paused .se-stage *,
+        html.is-paused .pin-bob,
+        html.is-paused .pin-halo,
+        html.is-paused .se-map-train img,
+        html.is-paused .se-ride * { animation-play-state: paused !important; }
     </style>
 </head>
 <body>
-    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-        <filter id="page-grain">
-            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3"/>
-            <feColorMatrix type="saturate" values="0"/>
-        </filter>
-    </svg>
     <header>
         <div class="brand spy">BRAIN HQ // BRAIN TOUR</div>
         <nav class="spy" aria-label="Brain HQ">
             <a href="training-zone.html" id="back-zone">TRAINING ZONE</a>
             <a href="case-alzheimers.html">CASE ALZHEIMER'S</a>
             <a href="parent-guide.html">PARENT GUIDE</a>
+            <button type="button" class="calm-toggle" id="calm-toggle" aria-pressed="false">Calm mode</button>
         </nav>
     </header>
     <main>
@@ -186,7 +454,8 @@
             <h2 class="kid" id="scene-title"></h2>
             <p class="lede kid" id="scene-lead"></p>
             <div class="scene-frame" id="scene-frame">
-                <div id="scene-art"></div>
+                <div id="scene-art" class="se-stage"></div>
+                <div id="se-ride" class="se-ride" hidden></div>
                 <div id="scene-pins"></div>
             </div>
             <div class="row">
@@ -226,26 +495,6 @@
         </div>
     </footer>
 
-    <div id="ride" hidden>
-        <svg viewBox="0 0 900 220" role="img" aria-label="The Synaptic Express speeding along a myelin track">
-            <rect width="900" height="220" fill="#8ea4b5"/>
-            <path d="M0 150 H900" stroke="#1c140f" stroke-width="10" stroke-linecap="round"/>
-            <g fill="#e2b33a" stroke="#1c140f" stroke-width="3">
-                <rect x="40" y="132" width="36" height="36" rx="8"/>
-                <rect x="140" y="132" width="36" height="36" rx="8"/>
-                <rect x="250" y="132" width="36" height="36" rx="8"/>
-                <rect x="520" y="132" width="36" height="36" rx="8"/>
-                <rect x="640" y="132" width="36" height="36" rx="8"/>
-                <rect x="760" y="132" width="36" height="36" rx="8"/>
-            </g>
-            <g id="ride-train">
-                <image href="images/games/synaptic-express-train.webp" x="280" y="78" width="320" height="57" aria-label="The Synaptic Express train"/>
-            </g>
-            <text x="450" y="48" text-anchor="middle" fill="#1c140f" font-family="Fredoka, sans-serif" font-size="42" font-weight="700">ZOOM!</text>
-        </svg>
-        <p id="ride-text" class="kid" style="font-size: 1.25rem; max-width: 36rem;"></p>
-    </div>
-
     <dialog id="fact-card" aria-labelledby="card-title">
         <p class="tag" id="card-tag"></p>
         <h3 id="card-title"></h3>
@@ -258,7 +507,8 @@
         <button type="button" class="card-close" id="card-close">Close</button>
     </dialog>
 
-    <script src="brain-art.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MotionPathPlugin.min.js"></script>
     <script src="hq-progress.js"></script>
     <script src="brain-tour.js"></script>
 </body>
