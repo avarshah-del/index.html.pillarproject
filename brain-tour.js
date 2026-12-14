@@ -1,330 +1,134 @@
-/* Brain Tour. Book order from Case Alzheimer's:
-   Brain HQ, Synaptic Express, Word Warehouse, Signal Scooter (the big jump),
-   Emotion-Land, Data Library, then the return to Brain HQ. */
+/* Synaptic Express stops, in tour order. Card text is the approved wording. */
 (function () {
     const P = window.HQProgress;
     const XP = 10;
 
-    function card(story, brain, alz) {
-        return { story: story, brain: brain, alz: alz };
+    function withPins(region, coords) {
+        region.hotspots = region.slides.map(function (slide, index) {
+            return {
+                id: slide.id,
+                name: slide.title,
+                x: coords[index][0],
+                y: coords[index][1],
+                slide: index
+            };
+        });
+        return region;
     }
 
     const REGIONS = [
-        {
+        withPins({
             id: "hq",
-            name: "Brain HQ",
-            real: "Prefrontal cortex",
             kicker: "Stop 1",
-            lead: "Big Boss calls Agent H.M. in. The brain is glitching, machines are broken, and the double-chocolate-chunk cookie recipe is gone.",
-            next: "the Synaptic Express",
-            hotspots: [
-                { id: "hq-boss", name: "Big Boss", x: 16, y: 50, card: card(
-                    "Big Boss runs Brain HQ. He sends Agent H.M. on Case Alzheimer's before the pancakes disappear too.",
-                    "Brain HQ is the prefrontal cortex, just behind your forehead. It helps you make plans and big decisions, working with many other brain parts.",
-                    "Alzheimer's is the condition in this case. Later on it can reach the cortex, so planning and decisions get harder. The person is still the person."
-                ) },
-                { id: "hq-hm", name: "Agent H.M.", x: 36, y: 58, card: card(
-                    "Agent H.M. is the spy on the case. She grabs the mission and runs for the train.",
-                    "Following a plan uses the prefrontal cortex: remember the goal, pick the next step, and keep going.",
-                    "When this part is affected, a person may need more time for plans. Kindness and a simple next step help more than rushing them."
-                ) },
-                { id: "hq-cookie", name: "Cookie recipe", x: 14, y: 20, card: card(
-                    "The double-chocolate-chunk cookie recipe is the missing file. H.M. cannot believe the cookies are gone.",
-                    "A recipe is a plan with steps. The prefrontal cortex helps you hold those steps in mind and do them in order.",
-                    "Alzheimer's can make multi-step tasks slippery. The missing recipe is the story's picture of a plan that will not stay put. Cookies do not cause or cure the disease."
-                ) },
-                { id: "hq-machines", name: "Glitching machines", x: 74, y: 32, card: card(
-                    "Files have disappeared and the HQ machines are broken. The whole office is glitching.",
-                    "Those machines stand for the networks that carry plans and ideas through the front of the brain.",
-                    "As Alzheimer's damages brain cells, signals get less reliable. That is the glitch. It is not the person being careless."
-                ) },
-                { id: "hq-tangles", name: "Tangles", x: 78, y: 58, card: card(
-                    "Mysterious tangles are taking over. In the pictures they look like weeds choking the equipment.",
-                    "Tangles are twisted proteins inside neurons, the brain's messenger cells. They clog the cell's inner tracks.",
-                    "The book calls them weeds. They are a real change in Alzheimer's. This tour cannot make them disappear, and neither can the agents in the story."
-                ) },
-                { id: "hq-sleepy", name: "Sleepy Cells", x: 22, y: 78, card: card(
-                    "On the way to the train, H.M. jumps a flock of Sleepy Cells. They are droopy and not joining the mission.",
-                    "Sleepy Cells are a story picture, not a medical name. The real messengers are neurons. Healthy neurons pass signals along.",
-                    "When Alzheimer's damages neurons, they can stop sending clear messages. The cells are sick, not lazy, and not in trouble."
-                ) }
+            name: "Brain HQ — Prefrontal Cortex",
+            slides: [
+                { id: "hq-1", title: "The Decision Maker", body: "The prefrontal cortex is the brain’s decision maker, sitting in the frontal lobe right behind your forehead. It handles complex thinking, self-control, and goal-directed behavior—meaning you can pick a goal and stick with the steps to reach it. While other brain regions help with choices too, this area leads the way on hard thinking and self-control." },
+                { id: "hq-2", title: "Departments It Coordinates", body: "Think of the prefrontal cortex as a headquarters running four key departments: working memory holds a few details in mind for a short time (like the next step in a plan), planning puts those steps in order, impulse control (or inhibition) gives you the pause before you act, and attention helps you choose what to focus on and what to ignore." },
+                { id: "hq-3", title: "Partners Across the Brain", body: "The prefrontal cortex never works alone. It teams up with the amygdala for emotional regulation (handling a big feeling so you can choose your response) and with the hippocampus whenever a plan needs a memory. It also connects with the sensory cortex to use what you see, hear, and feel, and the motor cortex to plan movements before your muscles carry them out." },
+                { id: "hq-4", title: "Telecom Workers", body: "Neurons are the brain’s telecom workers—specialized cells that carry messages. Each neuron receives signals through branches called dendrites and sends messages down a long fiber called an axon. Where one neuron meets the next, there is a tiny junction called a synapse, where the arriving signal triggers the release of chemical messengers called neurotransmitters." },
+                { id: "hq-5", title: "Dopamine and Other Messengers", body: "The prefrontal cortex relies on several neurotransmitters to stay sharp. Dopamine—much of it sent from a small midbrain region called the ventral tegmental area—helps you hold a goal, update a plan, and spot what matters. Glutamate carries most of the \"go\" signals, while GABA provides the \"pause\" signals that support impulse control. Norepinephrine and acetylcholine also boost alertness and attention. When dopamine signals are too low or too noisy, focusing and planning get much harder." },
+                { id: "hq-6", title: "Later in Alzheimer’s", body: "Alzheimer’s usually starts deeper in the brain’s memory regions, but over time it can reach the outer cortex, including the prefrontal cortex. When that happens, planning, attention, and decision-making become harder. Even then, the person is still the same person—giving them extra time and one clear next step helps far more than rushing." }
             ],
             quiz: [
-                { id: "hq-1", q: "Where is Brain HQ, the prefrontal cortex?", options: ["Right behind your forehead", "In your left shoe", "In your stomach"], answer: 0 },
-                { id: "hq-2", q: "What is Brain HQ's main job?", options: ["Pumping blood", "Making big decisions and solving puzzles", "Growing hair"], answer: 1 },
-                { id: "hq-3", q: "What is the condition causing the tangles and glitches?", options: ["A scraped knee", "A tummy ache", "Alzheimer's"], answer: 2 }
+                { id: "hq-check", q: "What does the prefrontal cortex handle?", options: ["Hunger, thirst, temperature, and sleep", "Complex thinking, self-control, and goal-directed behavior", "Making and storing new memories"], answer: 1 }
             ]
-        },
-        {
+        }, [[16, 50], [36, 58], [14, 20], [74, 32], [78, 58], [22, 78]]),
+        withPins({
             id: "express",
-            name: "Synaptic Express",
-            real: "Action potential and myelin",
             kicker: "Stop 2",
-            lead: "H.M. smacks the rail and the white train blasts off, zooming through myelin speed boosters until the brakes scream.",
-            next: "the Word Warehouse",
-            hotspots: [
-                { id: "ex-train", name: "The Express", x: 48, y: 48, card: card(
-                    "The Synaptic Express is the white train that carries Agent H.M. through the brain. She jumps on as it blasts away.",
-                    "The ride is a picture of an action potential: a fast electrical zap that shoots a message down a neuron.",
-                    "Tangles and damaged cells can interrupt those zaps, so messages arrive late, fuzzy, or not at all."
-                ) },
-                { id: "ex-myelin", name: "Myelin boosters", x: 16, y: 62, card: card(
-                    "Gold speed boosters wrap the track. The express zooms where the boosters are.",
-                    "Myelin is a real wrapping around many axons. It helps the electrical message travel fast.",
-                    "The book does not show Alzheimer's peeling the myelin off. In this case the weeds clog other tracks. Myelin's job is still the speed wrap on a healthy message."
-                ) },
-                { id: "ex-hm", name: "Agent H.M.", x: 40, y: 28, card: card(
-                    "H.M. settles into her seat, then the train stops with a huge SCREECH. She holds on.",
-                    "You notice a sudden stop because your brain is built to catch changes. That noticing is part of paying attention.",
-                    "Attention can get harder when the brain is injured by Alzheimer's. A calm repeat helps more than anger."
-                ) },
-                { id: "ex-zap", name: "Action potential", x: 72, y: 28, card: card(
-                    "Speed lines and sparks mean the train is going faster than a thought. The book calls that rush a high-speed action potential.",
-                    "An action potential is the electrical spike that runs from a neuron's cell body, down the axon, toward the next cell.",
-                    "If the cell is damaged, the spike can fail. The story shows that failure as glitches, stalls, and weeds."
-                ) },
-                { id: "ex-brake", name: "The brakes", x: 85, y: 52, card: card(
-                    "SCREEEECH. The train stops dead at the next station. Something in the brain has interrupted the ride.",
-                    "Real neurons can stop firing when they are damaged or when the signal is blocked.",
-                    "A stop in the story is not a punishment. It is the case: Alzheimer's is interfering with the usual route."
-                ) },
-                { id: "ex-rail", name: "Axon rail", x: 36, y: 84, card: card(
-                    "The rail under the train is the track the message rides.",
-                    "That track is the axon, the long arm of a neuron. The message runs along it to the axon terminal, the launch pad.",
-                    "Tangles inside the cell clog transport along that arm. The book draws the clog as weeds on the tracks."
-                ) }
+            name: "Synaptic Express — The Electrical Message",
+            slides: [
+                { id: "ex-1", title: "The Spike", body: "An action potential is a fast electrical spike that starts in a neuron’s main cell body and races down its axon. Once the neuron gets excited enough to cross its threshold, it is all-or-nothing: the spike either fires at full strength or does not fire at all." },
+                { id: "ex-2", title: "Charged Particles", body: "This electrical spike is powered by ions—tiny particles with an electrical charge. First, sodium ions rush into the neuron, causing the electrical spike to shoot upward. Next, potassium ions flow out, resetting the inside of the neuron back to negative so it is ready to fire again." },
+                { id: "ex-3", title: "The Speed Wrap", body: "Many axons are wrapped in myelin, a fatty insulation that helps electrical spikes travel much faster. In the brain, myelin is made by oligodendrocytes—a type of glial cell (support cells that help neurons rather than firing spikes themselves). Not every axon has myelin; bare axons simply carry messages more slowly." },
+                { id: "ex-4", title: "The Gaps", body: "Between sections of myelin are tiny uncovered gaps called nodes of Ranvier. Instead of crawling down the entire axon, the electrical spike jumps rapidly from node to node. Even with this jump, the message is still purely electrical—myelin speeds up the spike rather than carrying a separate chemical signal." },
+                { id: "ex-5", title: "Where the Spike Is Headed", body: "The electrical spike races all the way to the axon terminal, the very end of the axon. Once it arrives there, the neuron can release neurotransmitters into the synapse—setting up the chemical jump you will see at the next stop." },
+                { id: "ex-6", title: "When the Cell Is Damaged", body: "Inside every neuron, a protein called tau normally acts like railroad ties, keeping the cell’s inner supply tracks steady. In Alzheimer’s, tau can twist into tangles, making it hard for the neuron to move supplies. The cell is sick, not lazy. Unlike some other brain conditions, Alzheimer’s does not work by peeling myelin off axons; its main changes are plaques, tangles, and lost synapses." }
             ],
             quiz: [
-                { id: "ex-1", q: "What is an action potential?", options: ["A fast electrical zap down a brain cell", "A kind of cookie", "A nap"], answer: 0 },
-                { id: "ex-2", q: "What does myelin do?", options: ["It stores old songs", "It chews food", "It wraps the message so it can zoom"], answer: 2 },
-                { id: "ex-3", q: "The Synaptic Express is a picture of what?", options: ["A school bus", "A message racing along a brain cell", "A library shelf"], answer: 1 }
+                { id: "ex-check", q: "What is an action potential?", options: ["A fatty insulation called myelin", "The energy molecule cells spend to do their work", "A fast electrical spike that races down an axon"], answer: 2 }
             ]
-        },
-        {
+        }, [[48, 48], [16, 62], [40, 28], [72, 28], [85, 52], [36, 84]]),
+        withPins({
             id: "warehouse",
-            name: "Word Warehouse",
-            real: "Broca's and Wernicke's areas",
             kicker: "Stop 3",
-            lead: "The warehouse is a giant mess. Tangles strangle the glowing word-orbs, and a huge voice turns out to be the manager.",
-            next: "the Signal Scooter",
-            hotspots: [
-                { id: "wh-manager", name: "The Manager", x: 22, y: 60, card: card(
-                    "A huge voice yells for attention. H.M. expects a giant beast and finds the Word Warehouse manager, who says there is a class 8 aphasia.",
-                    "The manager stands for the language areas doing their bossy everyday job: getting words ready to say.",
-                    "When those areas are disrupted, the 'boss voice' of speech can glitch. The person is not refusing to talk."
-                ) },
-                { id: "wh-hm", name: "Agent H.M.", x: 40, y: 64, card: card(
-                    "H.M. asks what this place is. She needs to find where the tangles start, and she has a hunch about the hippocampus.",
-                    "Asking and listening use the language areas together with the front of the brain, which holds the goal of the question.",
-                    "If someone cannot answer, the question can wait. The Training Zone teaches patience, not a pop quiz."
-                ) },
-                { id: "wh-orbs", name: "Word-orbs", x: 70, y: 30, card: card(
-                    "Glowing orbs are the words this warehouse builds so the human can speak.",
-                    "Broca's area helps produce speech. Wernicke's area helps understand words. The book calls them the language factories.",
-                    "Alzheimer's can make the right word hard to find. That trouble with words is called aphasia when speaking or understanding breaks down."
-                ) },
-                { id: "wh-tangles", name: "Tangles on the orbs", x: 78, y: 48, card: card(
-                    "Green vines wrap the word-orbs. The manager says the vines are driving the place wild.",
-                    "Those vines are the book's tangles: twisted proteins that block the cell's work, here the work of language.",
-                    "Word-finding trouble is common as Alzheimer's affects language areas. Meet a missed word with kindness. Do not shame the person."
-                ) },
-                { id: "wh-clip", name: "Clipboard", x: 22, y: 90, card: card(
-                    "The manager drops her clipboard when she hears it is a top-secret mission, then offers the Signal Scooter.",
-                    "A clipboard is the story's list of jobs. Lists live easily in a healthy language-and-planning team.",
-                    "Written notes can help a person who is losing words. A note is a tool, not a test."
-                ) },
-                { id: "wh-aphasia", name: "Class 8 aphasia", x: 38, y: 14, card: card(
-                    "The manager calls the emergency a class 8 aphasia and tells everyone to get to work.",
-                    "Aphasia means trouble using or understanding words. The book's 'class 8' is story drama, not a real medical grade.",
-                    "Alzheimer's can cause aphasia-like trouble. It is a brain change, not a trick. Give time. Offer the word only if they want it."
-                ) }
+            name: "Word Warehouse — Language Areas",
+            slides: [
+                { id: "wh-1", title: "A Network, Not One Spot", body: "Speaking and understanding language takes a whole network of brain regions, usually centered on the left side of the brain. Two of the most famous hubs are Broca’s area in the frontal lobe and Wernicke’s area in the temporal lobe (the side section of the brain near your ear)." },
+                { id: "wh-2", title: "Broca’s Area", body: "Broca’s area helps you build sentences, use grammar, and plan the mouth movements needed to speak. If it is damaged, talking becomes slow and effortful, even though the person can often still understand simple speech. Difficulty using or understanding language due to a brain change is called aphasia." },
+                { id: "wh-3", title: "Wernicke’s Area", body: "Wernicke’s area sits right next to the auditory cortex (the hearing area) and helps you make sense of words. If it is damaged, a person may speak in long, flowing sentences that are hard to follow, and they may struggle to understand what others are saying." },
+                { id: "wh-4", title: "The Cable Between Them", body: "The arcuate fasciculus is a thick bundle of axons that connects language areas in the frontal and temporal lobes, including Broca’s and Wernicke’s areas. It helps them share information—like hearing a word and repeating it back. Damage along this pathway can make repeating words difficult. Language uses other pathways too, including the prefrontal cortex to help choose words that fit your goal." },
+                { id: "wh-5", title: "When Words Slip", body: "In Alzheimer’s, finding the right word often gets harder first, and speaking or understanding can become more difficult over time. A missed word is a brain change, not a refusal to talk. Give the person plenty of time, offer a word only if they want help, and meet the moment with patience." }
             ],
             quiz: [
-                { id: "wh-1", q: "What do Broca's and Wernicke's areas help us do?", options: ["Lift weights", "Build words and talk with each other", "Digest cookies"], answer: 1 },
-                { id: "wh-2", q: "What is aphasia?", options: ["Trouble finding or speaking words", "A type of train", "A roller coaster"], answer: 0 },
-                { id: "wh-3", q: "If a loved one loses a word, what should you do?", options: ["Get angry", "Walk away and slam the door", "Be kind and patient"], answer: 2 }
+                { id: "wh-check", q: "What does Broca’s area help you do?", options: ["Build sentences, use grammar, and plan the mouth movements needed to speak", "Make sense of words next to the auditory cortex", "Flag anything that might be dangerous or important"], answer: 0 }
             ]
-        },
-        {
+        }, [[22, 60], [40, 64], [70, 30], [78, 48], [22, 90]]),
+        withPins({
             id: "scooter",
-            name: "Signal Scooter",
-            real: "Axon terminal, synapse, and ATP",
-            kicker: "Stop 4 · the big jump",
-            lead: "ZOOM! The scooter flies off an axon terminal, over the synaptic gap, beside bubbly neurotransmitters, until the ATP fuel runs out.",
-            next: "Emotion-Land",
-            hotspots: [
-                { id: "sc-manager", name: "The Manager", x: 30, y: 42, card: card(
-                    "The manager drives. She knows the jump from the warehouse to the next part of the brain.",
-                    "The launch side of a neuron is the axon terminal. Messages leave from that edge.",
-                    "Damage along the way can stop a message before the jump. The stall later in this scene is the story's tired system, not a repair guide."
-                ) },
-                { id: "sc-hm", name: "Agent H.M.", x: 44, y: 40, card: card(
-                    "H.M. rides along and yells to go full action potential when they have power again.",
-                    "The electrical zap has to reach this edge before the chemical jump can happen.",
-                    "If the zap fails, the next cell never gets the news. That is one way thinking and memory signals drop out."
-                ) },
-                { id: "sc-scooter", name: "Signal Scooter", x: 38, y: 62, card: card(
-                    "The Signal Scooter is the manager's ride. It is fast, then it sputters: BEEP! SPUTTER... PFFFT!",
-                    "The scooter is a story machine. The real 'ride' is the message moving off the axon terminal.",
-                    "Alzheimer's does not hand anyone a scooter. The breakdown in the story means a worn-out messaging system."
-                ) },
-                { id: "sc-axon", name: "Axon terminal", x: 18, y: 68, card: card(
-                    "They fly off the edge of an axon terminal, the cliff at the end of the track.",
-                    "The axon terminal is the launch pad. Dendrites on the next cell are the catchers. Neurons do not touch.",
-                    "Tangles can clog the neuron before the message ever reaches this pad."
-                ) },
-                { id: "sc-gap", name: "Synaptic gap", x: 74, y: 36, card: card(
-                    "The gap is a sparkling jump. Bright bubbles, the neurotransmitters, race them to the other side.",
-                    "The synaptic gap is the tiny space between cells. Neurotransmitters are chemicals that carry the message across.",
-                    "In Alzheimer's, synapses are lost over time, so fewer jumps succeed. The bubbles in the book are the messengers, not a medicine."
-                ) },
-                { id: "sc-atp", name: "ATP fuel", x: 60, y: 74, card: card(
-                    "The tank is empty. CLUNK. The manager says there is no more ATP fuel, and the scooter dies.",
-                    "ATP is the energy chemical that powers cells, including neurons that send messages.",
-                    "The empty tank is a picture of a tired system. It is not a set of instructions for fixing someone's body, and it is not a claim that a drink of fuel cures Alzheimer's."
-                ) }
+            kicker: "Stop 4",
+            name: "Signal Scooter — The Chemical Jump",
+            slides: [
+                { id: "sc-1", title: "The Launch Pad", body: "The axon terminal at the end of an axon acts as the launch pad for a chemical message. The electrical spike must reach this launch pad before the next neuron can receive the news." },
+                { id: "sc-2", title: "The Gap", body: "A synapse has three main parts: the sending axon terminal, the tiny space between cells called the synaptic gap (or synaptic cleft), and the receiving dendrite on the next neuron. Because neurons usually do not touch, the message has to cross that gap." },
+                { id: "sc-3", title: "Release", body: "When the electrical spike arrives, calcium ions enter the terminal and signal tiny packets called vesicles to release neurotransmitters into the gap. Those messengers float across and lock into receptors—specialized proteins on the next neuron that catch specific messengers. Afterward, the messengers are cleared away by being recycled, broken down, or drifting off." },
+                { id: "sc-4", title: "Different Messengers", body: "Glutamate is the brain’s main \"go\" messenger (making the next neuron more likely to fire), while GABA is the main \"pause\" messenger (making it less likely to fire). Other messengers—dopamine, serotonin, norepinephrine, and acetylcholine—fine-tune attention, mood, movement, and memory across different circuits. For example, serotonin helps regulate mood, sleep, and impulse control; it is much more complex than a simple \"happy chemical.\"" },
+                { id: "sc-5", title: "The Cell’s Energy", body: "ATP (adenosine triphosphate) is the energy molecule cells spend to do their work. Neurons burn through a lot of ATP to reset ions after every spike and to release neurotransmitters. When a cell cannot make enough ATP, its messages grow weaker. (Note: No snack or drink can magically refill this system or cure a brain disease.)" },
+                { id: "sc-6", title: "Lost Jumps", body: "In Alzheimer’s, synapses are gradually lost over time, meaning fewer chemical jumps succeed. This synapse loss tracks closely with changes in memory and thinking. (In our art, the bubbles represent natural chemical messengers—not medicine.)" }
             ],
             quiz: [
-                { id: "sc-1", q: "What is the synaptic gap?", options: ["A hole in a sock", "The tiny space a message must jump", "A shelf in the library"], answer: 1 },
-                { id: "sc-2", q: "What do neurotransmitters do?", options: ["Carry messages across the gap", "Paint the warehouse", "Guard the cookie jar"], answer: 0 },
-                { id: "sc-3", q: "What is ATP?", options: ["A weed", "A roller coaster", "Energy that powers cells"], answer: 2 }
+                { id: "sc-check", q: "What crosses the synaptic gap?", options: ["Myelin, which speeds an electrical spike", "Neurotransmitters, the chemical messengers", "Tau, which keeps a cell’s inner tracks steady"], answer: 1 }
             ]
-        },
-        {
+        }, [[30, 42], [44, 40], [38, 62], [18, 68], [74, 36], [60, 74]]),
+        withPins({
             id: "emotion",
-            name: "Emotion-Land",
-            real: "Amygdala",
             kicker: "Stop 5",
-            lead: "The sign buzzes on: Emotion-Land, home of the amygdala, the park's alarm system. The park is full, and nobody is having fun.",
-            next: "the Data Library",
-            hotspots: [
-                { id: "em-sign", name: "Emotion-Land sign", x: 62, y: 22, card: card(
-                    "A giant sign lights up and H.M. sounds it out: Emo-tiooo-n laaa-nd. She knows this is the amygdala.",
-                    "The amygdala is the brain's alarm system. It spots danger and sets off quick body reactions. Feelings like fear, joy, anger, and surprise come from many brain parts working together. The book turns that whole team into an amusement park.",
-                    "Alzheimer's can make feelings come out bigger or more sudden. The feeling is still real even when the reason is hard to explain."
-                ) },
-                { id: "em-hm", name: "Agent H.M.", x: 36, y: 60, card: card(
-                    "H.M. frowns. The rides are out of whack. She wants to know where the tangles come from.",
-                    "Noticing that someone feels off is empathy. The amygdala helps brains notice what matters or might be dangerous, then other parts build the feeling.",
-                    "If a person with Alzheimer's seems scared or angry, repeat some of their words to show you understand their feelings. A hug can startle someone living with brain change. A loud whistle does not help."
-                ) },
-                { id: "em-manager", name: "The Manager", x: 18, y: 52, card: card(
-                    "The manager hopes they can charge the scooter inside the park. She is stuck without ATP.",
-                    "Feelings and energy are different systems that show up together in the story because the agents are stranded here.",
-                    "Comfort can lower fear. It does not refill a medical fuel tank, and it does not erase the disease."
-                ) },
-                { id: "em-coaster", name: "Weedy coaster", x: 76, y: 38, card: card(
-                    "Roller coasters should be the fun of feelings. Thick green weeds are wrapped around the tracks.",
-                    "The coaster is the book's picture of emotions that usually move and then settle. Weeds are tangles getting in the way.",
-                    "Mood and fear can shift when the brain is changing. You did not cause it. Calm company helps the ride slow down."
-                ) },
-                { id: "em-workers", name: "Workers with saws", x: 62, y: 70, card: card(
-                    "Workers go scritch-scratch, sawing weeds off the coasters. The park is not fixed yet.",
-                    "The workers are the story's clean-up crew. Real brains have helper cells that try to clear junk.",
-                    "In Alzheimer's the junk can pile up faster than cleanup can finish. Sawing every weed is not how the disease leaves. The book never gives them a total win."
-                ) },
-                { id: "em-atp", name: "ATP jug", x: 15, y: 82, card: card(
-                    "H.M. grabs a glowing jug of ATP and they pour it into the scooter. POP! PSSH! Then they power up.",
-                    "Cells need energy to work. The jug is a story prop for that fact.",
-                    "A glowing jug is not a treatment. Do not invent home remedies from it. The agents still have to face the tangles at the library."
-                ) }
+            name: "Emotion-Land — Alarm, Body, and Inner Feelings",
+            slides: [
+                { id: "em-1", title: "The Alarm", body: "The amygdala is the brain’s alarm system, flagging anything that might be dangerous or important. It can trigger fast body reactions—like a racing heartbeat—using norepinephrine in the brain, while the adrenal glands (above the kidneys) may release the hormone adrenaline (epinephrine) into the blood. The amygdala starts the alarm, but the actual feeling of fear is built by many brain regions working together—it is not a single \"fear center.\"" },
+                { id: "em-2", title: "Tags on Memories", body: "Working alongside the hippocampus, the amygdala helps tag memories with emotion. That is why a huge, intense moment is often easier to remember later. Emotion is not just fear—joyful, exciting, or peaceful moments get tagged too." },
+                { id: "em-3", title: "Body Settings", body: "The hypothalamus helps manage basic body settings like hunger, thirst, temperature, and sleep. When the amygdala sounds a loud alarm, the hypothalamus can signal the pituitary gland to release hormones (chemical messages that travel through the blood), raising stress hormones like cortisol." },
+                { id: "em-4", title: "Feelings From Inside the Body", body: "Folded deep inside the side of the brain, the insula monitors what is happening inside your body—a sense called interoception. It notices signals like a pounding heart, a tight stomach, or a bad taste, and helps turn them into feelings like disgust. It also helps you sense when someone else is uncomfortable." },
+                { id: "em-5", title: "Choosing What to Do", body: "While many regions help build a feeling, the prefrontal cortex listens to the alarm and helps you pause to decide what to do—get help, step away, or keep going. Because the prefrontal cortex keeps maturing into early adulthood, pausing can feel harder when you are young. That is normal development, and your feelings are still completely real." },
+                { id: "em-6", title: "Feelings When Memory Changes", body: "Alzheimer’s can cause emotions to surface more suddenly or intensely. Even if a person cannot explain why they feel upset, the feeling itself is real. A calm voice helps, and repeating back a few of their words shows you heard them. Because loud noises or sudden hugs can startle someone living with brain change, always ask first and move gently." }
             ],
             quiz: [
-                { id: "em-1", q: "What is one important job of the amygdala?", options: ["Spotting danger and sounding the body's alarm", "Only your toenails", "Digesting lunch"], answer: 0 },
-                { id: "em-2", q: "Someone with Alzheimer's feels scared. What helps?", options: ["A loud whistle", "A calm voice and comfort", "Running away"], answer: 1 },
-                { id: "em-3", q: "If memories slip, are feelings still real?", options: ["Yes. Love and fear can still be felt.", "No. Feelings turn off.", "Only on Tuesdays"], answer: 0 }
+                { id: "em-check", q: "What is the amygdala?", options: ["A tiny disposal unit inside each neuron", "The gateway into the hippocampus, with grid cells", "The brain’s alarm system"], answer: 2 }
             ]
-        },
-        {
+        }, [[62, 22], [36, 60], [18, 52], [76, 38], [62, 70], [15, 82]]),
+        withPins({
             id: "library",
-            name: "Data Library",
-            real: "Hippocampus",
             kicker: "Stop 6",
-            lead: "The library is covered in weeds. H.M. zips to the New Data Section with her dendrite dart. New memories cannot get in. Old ones wait below.",
-            next: "Brain HQ, with the archives",
-            hotspots: [
-                { id: "lib-librarian", name: "The Librarian", x: 30, y: 58, card: card(
-                    "The librarian sighs. The tangles block new memories from getting inside. The supercomputer cannot save anything new. Then the librarian hands over a heavy glowing hard drive of old memories.",
-                    "The hippocampus is the memory saver. It helps make and store new memories.",
-                    "Alzheimer's often affects this area early. Recent things are usually the first to slip. That is not the person 'not trying.'"
-                ) },
-                { id: "lib-weeds", name: "Tangle weeds", x: 64, y: 28, card: card(
-                    "Weeds cover the building from top to bottom. Workers hammer at the mess blocking the controls. Thud, thud, thud.",
-                    "Those weeds are tangles, twisted proteins that block the cell's tracks, here the tracks that should file new memories.",
-                    "Clearing a few vines in a picture is not a cure. The workers never finish the job in the book."
-                ) },
-                { id: "lib-new", name: "New Data Section", x: 58, y: 42, card: card(
-                    "H.M. calls it: the tangles are blocking the new data section. That is the glitch.",
-                    "Forming a new memory usually needs the hippocampus. If that save fails, today's visit may not stick, even if the moment felt clear.",
-                    "A new memory that might not stick is something that just happened. Quizzing the person harder does not fix the file system."
-                ) },
-                { id: "lib-dart", name: "Dendrite dart", x: 18, y: 26, card: card(
-                    "H.M.'s handy-dandy dendrite dart zips them up to the top floor.",
-                    "Dendrites are the catchers, the branches that receive messages. The dart is a story gadget shaped like those branches, not a real tool in the brain.",
-                    "When neurons and their connections are lost, fewer catchers are listening. The dart cannot replace them."
-                ) },
-                { id: "lib-drive", name: "Deep archives", x: 42, y: 78, card: card(
-                    "The old memories are safe in the deep archives. The librarian trusts Big Boss with the glowing drive.",
-                    "The deep archives are the book's name for long-term memory, older favorites that can remain when new filing breaks.",
-                    "The story does not promise every old memory stays forever. Photos and old songs are a way to visit favorites together. They are not a cure."
-                ) },
-                { id: "lib-proteasome", name: "Proteasome", x: 78, y: 68, card: card(
-                    "On the way here the agents hear that the proteasome unit is backed up all over the brain.",
-                    "The proteasome is a tiny protein disposal inside cells (not Microglia). It breaks down proteins the cell does not need.",
-                    "When cleanup falls behind, junk such as tangled proteins is harder to clear. The book does not let the crew erase the disease."
-                ) }
+            name: "Data Library — Hippocampus",
+            slides: [
+                { id: "lib-1", title: "New Memories", body: "You have two hippocampi—one on each side, tucked deep in the temporal lobes. The hippocampus helps make and store new memories, especially for daily events (like what happened today) and places." },
+                { id: "lib-2", title: "Saving and Settling", body: "Encoding is turning a new experience into a memory that can be saved, and consolidation is stabilizing that memory so it lasts (sleep plays a big role here). Over time, many older memories come to rely more on the outer cortex. That is why a very old story can sometimes stay clear even when a brand-new memory will not stick—though some old memories fade too, and scientists are still studying how much the hippocampus continues to help with them." },
+                { id: "lib-3", title: "The Map", body: "Inside the hippocampus, place cells are neurons that light up when you are in a specific spot, helping your brain map where you are. Right next door is the entorhinal cortex, a gateway into the hippocampus filled with grid cells that fire in a repeating pattern to track distance and direction." },
+                { id: "lib-4", title: "How a Connection Gets Stronger", body: "Memories stick when synapses grow stronger. One key process is long-term potentiation, where a synapse responds more strongly after neurons fire together repeatedly, powered largely by glutamate and its receptors. Meanwhile, acetylcholine released from cells at the base of the brain helps the hippocampus flag something as new and worth saving." },
+                { id: "lib-5", title: "Partners", body: "The hippocampus is part of a memory team. The prefrontal cortex pulls up memories when you make a plan, the amygdala tags them with emotion, and the cortex stores much of what you learned long ago, including word meanings." },
+                { id: "lib-6", title: "Cleanup Inside the Cell", body: "Inside each neuron, the proteasome acts like a tiny disposal unit that breaks down proteins the cell no longer needs. Outside and around neurons, immune cells called microglia clear away debris. In Alzheimer’s, damaged proteins like tangles can pile up faster than these cleanup systems can clear them." },
+                { id: "lib-7", title: "What Slips First", body: "Alzheimer’s often reaches the entorhinal cortex and hippocampus early, which is why brand-new memories usually slip first. The person is still trying—quizzing them harder cannot repair the save. Old photos and familiar songs can bring real comfort, though they are not a cure." }
             ],
             quiz: [
-                { id: "lib-1", q: "Why is the Hippocampus important?", options: ["It helps make and store new memories.", "It controls breathing.", "It lets you see colors.", "It moves your muscles."], answer: 0 },
-                { id: "lib-2", q: "What usually gets hard to save first?", options: ["New things that just happened", "How to breathe", "A childhood name, always, before anything else"], answer: 0 },
-                { id: "lib-3", q: "Where does the book keep old favorite memories?", options: ["In the scooter's tank", "They are erased on purpose", "In the deep archives"], answer: 2 }
+                { id: "lib-check", q: "What does the hippocampus help do?", options: ["Carry most of the go signals", "Make and store new memories", "Release hormones into the blood"], answer: 1 }
             ]
-        },
-        {
+        }, [[30, 58], [64, 28], [58, 42], [18, 26], [42, 78], [78, 68], [86, 84]]),
+        withPins({
             id: "ending",
-            name: "Back at Brain HQ",
-            real: "Old memories, and tangles that stay",
-            kicker: "Stop 7 · ending",
-            lead: "H.M. brings the golden drive home. A gold signal plays happy old memories on screens across the brain. The weeds are still there.",
-            next: "",
-            hotspots: [
-                { id: "end-boss", name: "Big Boss", x: 22, y: 50, card: card(
-                    "H.M. tells Big Boss the case looked impossible, then hands him the drive. He plugs it in. They press the new button together: 1... 2... 3!",
-                    "Deciding to try comfort, not a fake fix, is a prefrontal-cortex kind of choice: a plan aimed at care.",
-                    "Families make that choice too. You cannot order the tangles to leave. You can choose kindness."
-                ) },
-                { id: "end-hm", name: "Agent H.M.", x: 40, y: 56, card: card(
-                    "H.M. smiles. They cannot fix the tangles. The old memories are still something the brain can hold for comfort.",
-                    "She is the story's agent, not a doctor. Her win is understanding, not a cure.",
-                    "Understanding lowers fear. It does not claim anyone's brain will get better on a schedule."
-                ) },
-                { id: "end-drive", name: "Golden drive", x: 32, y: 74, card: card(
-                    "The drive is heavy and glowing. It holds the deep archives, the old favorites.",
-                    "Long-term memories can be stored across the brain after the hippocampus files them. That is why older memories sometimes outlast brand-new ones.",
-                    "Some old memories fade too. The drive is hope in the story, not a guarantee about one real person."
-                ) },
-                { id: "end-button", name: "The big button", x: 64, y: 38, card: card(
-                    "A giant button pops out of the dashboard. The gold signal fires from the HQ radio tower.",
-                    "The button is story magic. Real brains do not have a single switch that replays every happy day.",
-                    "What you can do is offer a real cue: a photo, a song, a familiar joke. Sometimes a memory visits. Sometimes it does not. Stay kind either way."
-                ) },
-                { id: "end-screens", name: "Memory screens", x: 60, y: 18, card: card(
-                    "Giant screens play happy videos of old favorite memories. The brain fills with joy.",
-                    "Sights and songs can cue memories because those memories were linked to senses when they were saved.",
-                    "Joy on the screen does not mean the disease left. It means comfort is still possible. Looking back can feel good even while the weeds remain."
-                ) },
-                { id: "end-weeds", name: "Weeds that stay", x: 82, y: 74, card: card(
-                    "Big Boss asks why the tangles did not disappear. H.M. says they cannot fix the tangles.",
-                    "That matches the science in this story: tangles are not swept away by remembering an old song.",
-                    "Alzheimer's is not solved at the end of the book. The mission that remains is care. The person you love is still there."
-                ) }
+            kicker: "Stop 7",
+            name: "Back at Brain HQ — Alzheimer’s, and What Care Can Still Do",
+            slides: [
+                { id: "end-1", title: "Plaques Between Cells", body: "Amyloid plaques are clumps of a protein called beta-amyloid that build up between neurons. They are one of the two main hallmarks of Alzheimer’s and can interfere with synapses, though scientists are still studying every way they harm brain cells." },
+                { id: "end-2", title: "Tangles Inside Cells", body: "Tau tangles are twisted tau proteins inside neurons—the second main hallmark of Alzheimer’s. Because healthy tau steadies a cell’s inner tracks, tangles make it hard for the neuron to move supplies. A song or a photo cannot make these tangles disappear." },
+                { id: "end-3", title: "Fewer Connections", body: "As synapse loss reduces the connections between neurons, messages have fewer places to jump, and neurons can eventually die. This loss tracks closely with changes in memory and thinking. Starting in the entorhinal cortex and hippocampus, the disease can later reach areas of the cortex used for language, reasoning, and decisions." },
+                { id: "end-4", title: "A Weaker Memory Messenger", body: "In Alzheimer’s, some of the cells that release acetylcholine are damaged, weakening that attention-and-memory signal. Some medicines support acetylcholine to help ease symptoms for a while, and newer treatments target amyloid plaques. None of them is a cure, and this tour is for learning—not medical advice." },
+                { id: "end-5", title: "What Can Still Visit", body: "Because older memories settled into the cortex over time, some of them can remain even after saving new memories becomes hard (though some old memories fade too). A favorite song, a photo, or a familiar joke can invite an old memory back. Sometimes it visits, and sometimes it does not—stay kind either way." },
+                { id: "end-6", title: "The Person Is Still There", body: "Alzheimer’s cannot be fixed by a button, a song, or a harder quiz. The mission that remains is care—and the person you love is still there." }
             ],
             quiz: [
-                { id: "end-1", q: "Did the tangles disappear at the end?", options: ["Yes, every weed vanished", "No. The tangles were still there.", "They turned into cookies"], answer: 1 },
-                { id: "end-2", q: "What did the gold signal share?", options: ["Old favorite memories", "A brand-new math test", "Nothing at all"], answer: 0 },
-                { id: "end-3", q: "How can you visit old favorites with someone?", options: ["Give them a hard quiz", "Ignore them", "Look at photos and listen to old songs together"], answer: 2 }
+                { id: "end-check", q: "What are amyloid plaques?", options: ["Twisted tau proteins inside neurons", "A song or a photo that invites an old memory", "Clumps of beta-amyloid that build up between neurons"], answer: 2 }
             ]
-        }
+        }, [[22, 50], [40, 56], [32, 74], [64, 38], [60, 18], [82, 74]])
     ];
 
     const ART = "images/games/synaptic/";
@@ -333,23 +137,24 @@
     const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const SCENE_LABEL = {
-        hq: "Brain HQ office with Big Boss, Agent H.M., a missing cookie recipe, glitching screens, tangles, and sleepy cells",
-        express: "White train on a myelin-wrapped rail with Agent H.M., sparks, and brakes",
-        warehouse: "Messy word warehouse with glowing word orbs, tangles, the manager, and Agent H.M.",
-        scooter: "Signal scooter jumping a synaptic gap beside neurotransmitter bubbles",
-        emotion: "Emotion-Land park with the marquee, a stalled scooter, weeds, workers, and an ATP jug",
-        library: "Data Library covered in weeds, with the librarian, new-data screen, dendrite dart, archives, and proteasome",
-        ending: "Brain HQ glowing gold, with memory screens, a big button, the archive drive, and weeds that remain"
+        hq: "Painted Brain HQ station with screens and tangled vines",
+        express: "Painted train on a wrapped rail, with sparks",
+        warehouse: "Painted word warehouse with glowing word orbs",
+        scooter: "Painted scooter jumping a gap beside bubbles",
+        emotion: "Painted park with a marquee, rides, and an alarm glow",
+        library: "Painted library covered in vines, with shelves and a screen",
+        ending: "Painted Brain HQ glowing gold, with memory screens and vines that remain"
     };
 
     const WHO = {
-        boss: { file: "synaptic-express-boss.webp", blink: "se-boss-blink.webp", label: "Big Boss", w: 191, h: 580 },
-        hm: { file: "synaptic-express-hm.webp", label: "Agent H.M.", w: 152, h: 580 },
-        manager: { file: "synaptic-express-manager.webp", blink: "se-manager-blink.webp", label: "The Word Warehouse manager", w: 263, h: 580 },
-        librarian: { file: "synaptic-express-librarian.webp", blink: "se-librarian-blink.webp", label: "The Data Library librarian", w: 148, h: 580 },
-        scooter: { file: "synaptic-express-scooter.webp", label: "The Signal Scooter", w: 500, h: 381 },
-        drive: { file: "synaptic-express-drive.webp", label: "The golden drive", w: 300, h: 278 }
+        boss: { file: "synaptic-express-boss.webp", blink: "se-boss-blink.webp", label: "Painted figure", w: 191, h: 580 },
+        hm: { file: "synaptic-express-hm.webp", label: "Painted figure", w: 152, h: 580 },
+        manager: { file: "synaptic-express-manager.webp", blink: "se-manager-blink.webp", label: "Painted figure", w: 263, h: 580 },
+        librarian: { file: "synaptic-express-librarian.webp", blink: "se-librarian-blink.webp", label: "Painted figure", w: 148, h: 580 },
+        scooter: { file: "synaptic-express-scooter.webp", label: "Signal scooter", w: 500, h: 381 },
+        drive: { file: "synaptic-express-drive.webp", label: "Glowing drive", w: 300, h: 278 }
     };
+
 
     /* Feet sit on the open floor. Pin coordinates stay on the character. */
     const CAST = {
@@ -434,6 +239,7 @@
 
     let sessionBag = {};
     let region = null;
+    let slideIndex = 0;
     let quizIndex = 0;
     let quizLocked = false;
     let lastFocus = null;
@@ -576,15 +382,12 @@
             const text = document.createElement("span");
             const title = document.createElement("strong");
             title.textContent = (index + 1) + ". " + item.name;
-            const real = document.createElement("em");
-            real.textContent = item.real;
             const meta = document.createElement("span");
             meta.className = "meta";
             meta.textContent = open
-                ? (foundCount(item) + "/" + item.hotspots.length + " found")
-                : "Locked until the pins before this stop are found";
+                ? (foundCount(item) + "/" + item.hotspots.length + " cards")
+                : "Locked until the cards before this stop are read";
             text.appendChild(title);
-            text.appendChild(real);
             text.appendChild(meta);
             btn.appendChild(thumb);
             btn.appendChild(text);
@@ -863,7 +666,7 @@
         const ready = foundAll(region);
         const quizBtn = document.getElementById("quiz-btn");
         quizBtn.disabled = !ready;
-        quizBtn.textContent = ready ? "Security check" : "Security check locked";
+        quizBtn.textContent = ready ? "Check" : "Check locked";
         const nextBtn = document.getElementById("next-btn");
         const index = indexOf(region.id);
         if (index >= REGIONS.length - 1) {
@@ -878,9 +681,8 @@
     function renderScene() {
         clearLoops();
         orbStop = false;
-        document.getElementById("scene-kicker").textContent = region.kicker + " · " + region.real;
+        document.getElementById("scene-kicker").textContent = region.kicker;
         document.getElementById("scene-title").textContent = region.name;
-        document.getElementById("scene-lead").textContent = region.lead;
         const stage = document.getElementById("scene-art");
         stage.innerHTML = "";
         stage.dataset.stop = region.id;
@@ -927,8 +729,8 @@
             btn.style.setProperty("--x", hot.x + "%");
             btn.style.setProperty("--y", hot.y + "%");
             btn.style.setProperty("--xp", phoneX(hot.x).toFixed(2) + "%");
-            btn.setAttribute("aria-label", hot.name + (has("found:" + hot.id) ? ", discovered" : ", fact card"));
-            btn.setAttribute("aria-expanded", "false");
+            btn.dataset.slide = String(hot.slide);
+            btn.setAttribute("aria-label", hot.name + (has("found:" + hot.id) ? ", card read" : ", open card"));
             const halo = document.createElement("span");
             halo.className = "pin-halo";
             halo.setAttribute("aria-hidden", "true");
@@ -948,8 +750,8 @@
             pins.appendChild(btn);
         });
         markNext();
-        updateActions();
         show("scene");
+        showSlide(0);
         bindParallax(stage);
         const next = REGIONS[indexOf(region.id) + 1];
         if (next) {
@@ -1061,7 +863,6 @@
             art.classList.remove("is-leaving");
             art.classList.add("is-arriving");
             window.setTimeout(function () { art.classList.remove("is-arriving"); }, ms + 40);
-            say(item.name + ". " + item.lead);
             riding = false;
             updateActions();
         }, leave ? ms : 0);
@@ -1161,7 +962,6 @@
                 scale: 1, duration: 0.32, stagger: 0.06, ease: "back.out(2)",
                 onComplete: function () { gsap.set("#scene-pins .pin", { clearProps: "transform" }); }
             });
-            say(item.name + ". " + item.lead);
         }, null, at(1.85));
     }
 
@@ -1189,34 +989,42 @@
         return "Already saved.";
     }
 
-    function openCard(hot, btn) {
-        if (riding) return;
-        lastFocus = btn;
-        document.querySelectorAll(".hotspot").forEach(function (el) { el.setAttribute("aria-expanded", "false"); });
-        btn.setAttribute("aria-expanded", "true");
-        const first = !has("found:" + hot.id);
-        const result = remember("found:" + hot.id, XP);
-        document.getElementById("card-tag").textContent = region.name;
-        document.getElementById("card-title").textContent = hot.name;
-        document.getElementById("card-story").textContent = hot.card.story;
-        document.getElementById("card-brain").textContent = hot.card.brain;
-        document.getElementById("card-alz").textContent = hot.card.alz;
-        if (!cardDialog.open) cardDialog.showModal();
-        document.getElementById("card-close").focus();
-        btn.setAttribute("aria-label", hot.name + ", discovered");
-        popPin(btn, first);
-        if (first && hot.id === "sc-scooter") {
-            const fx = document.querySelector("#scene-art .se-fx");
-            if (fx) loopPuffs(fx, [["36%", "58%"], ["44%", "60%"]]);
+    function showSlide(index) {
+        if (!region) return;
+        const slides = region.slides;
+        slideIndex = Math.max(0, Math.min(slides.length - 1, index));
+        const slide = slides[slideIndex];
+        document.getElementById("slide-count").textContent = "Card " + (slideIndex + 1) + " of " + slides.length;
+        document.getElementById("slide-title").textContent = slide.title;
+        document.getElementById("slide-body").textContent = slide.body;
+        document.getElementById("slide-prev").disabled = slideIndex === 0;
+        document.getElementById("slide-next").disabled = slideIndex === slides.length - 1;
+        const first = !has("found:" + slide.id);
+        const result = remember("found:" + slide.id, XP);
+        const btn = document.querySelector("#scene-pins .hotspot[data-slide=\"" + slideIndex + "\"]");
+        if (btn) {
+            btn.setAttribute("aria-label", slide.title + ", card read");
+            if (first) popPin(btn, true);
+            else btn.classList.add("is-found");
         }
-        say(hot.name + ". " + xpNote(result, XP));
+        markNext();
+        updateActions();
         paintStatus();
+        say(slide.title + (first ? ". " + xpNote(result, XP) : ""));
+        if (region && foundAll(region)) unlockStop();
+    }
+
+    function openCard(hot) {
+        if (riding) return;
+        showSlide(hot.slide);
+        const panel = document.getElementById("slide-panel");
+        if (panel && panel.scrollIntoView) panel.scrollIntoView({ block: "nearest" });
     }
 
     function unlockStop() {
         if (!region || !foundAll(region)) return;
         document.getElementById("quiz-btn").disabled = false;
-        document.getElementById("quiz-btn").textContent = "Security check";
+        document.getElementById("quiz-btn").textContent = "Check";
         if (indexOf(region.id) < REGIONS.length - 1) document.getElementById("next-btn").disabled = riding;
         if (!waved[region.id] && window.gsap && !motionOff()) {
             waved[region.id] = true;
@@ -1278,7 +1086,7 @@
         const result = remember("quiz:" + q.id, XP);
         feedback.style.background = "rgba(57, 255, 20, 0.15)";
         feedback.style.color = "#b7e38b";
-        feedback.textContent = "Correct. Signals unglitched. " + xpNote(result, XP);
+        feedback.textContent = "Correct. " + xpNote(result, XP);
         document.querySelectorAll(".option").forEach(function (el) { el.disabled = true; });
         const next = document.getElementById("quiz-next");
         next.hidden = false;
@@ -1289,13 +1097,19 @@
     function finish() {
         const totalQ = REGIONS.reduce(function (sum, item) { return sum + item.quiz.length; }, 0);
         document.getElementById("finish-copy").textContent =
-            "You rode every stop. Pins found: " + discoveredCount() + " of " + hotspotTotal() +
-            ". Security checks correct and saved once: " + quizDoneCount() + " of " + totalQ +
-            ". The tangles do not vanish. Old favorites can still be visited with photos and songs. That visit is comfort, not a cure. The person you love is still there.";
+            "You rode every stop. Cards read: " + discoveredCount() + " of " + hotspotTotal() +
+            ". Checks saved: " + quizDoneCount() + " of " + totalQ +
+            ". Alzheimer’s cannot be fixed by a button, a song, or a harder quiz. The mission that remains is care—and the person you love is still there.";
         show("finish");
         say("Mission accomplished.");
     }
 
+    document.getElementById("slide-prev").addEventListener("click", function () {
+        if (region) showSlide(slideIndex - 1);
+    });
+    document.getElementById("slide-next").addEventListener("click", function () {
+        if (region) showSlide(slideIndex + 1);
+    });
     document.getElementById("card-close").addEventListener("click", closeCard);
     cardDialog.addEventListener("close", function () {
         document.querySelectorAll(".hotspot").forEach(function (el) { el.setAttribute("aria-expanded", "false"); });

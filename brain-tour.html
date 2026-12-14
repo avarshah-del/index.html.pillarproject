@@ -54,6 +54,15 @@
         h1 { font-size: clamp(1.5rem, 5vw, 2.2rem); color: var(--neon); margin: 8px 0; }
         h2 { font-size: clamp(1.25rem, 4vw, 1.7rem); margin: 0 0 8px; }
         .lede { color: #d5dde8; font-size: 1.05rem; line-height: 1.45; margin: 0 0 12px; }
+        .slide-panel {
+            margin: 10px 0 12px; padding: 14px 14px 12px; border: 2px solid var(--neon);
+            border-radius: 16px; background: rgba(5, 11, 20, 0.92);
+        }
+        #slide-title { font-size: 1.35rem; line-height: 1.25; margin: 0 0 8px; color: #fff; }
+        .slide-body {
+            font-size: 1.0625rem; line-height: 1.5; color: #f4f7fb; margin: 0;
+            overflow-wrap: break-word;
+        }
         .status-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
         .pill {
             background: rgba(5, 11, 20, 0.75); border: 1px solid rgba(102, 252, 241, 0.45);
@@ -395,9 +404,11 @@
             .scene-frame { order: 1; }
             #scene-kicker { order: 2; margin-top: 10px; }
             #scene-title { order: 3; }
-            #scene-lead { order: 4; }
+            #slide-panel { order: 4; margin-left: 14px; margin-right: 14px; }
             #scene-view .row { order: 5; padding: 0 14px; }
-            #scene-kicker, #scene-title, #scene-lead { padding-left: 14px; padding-right: 14px; }
+            #scene-kicker, #scene-title { padding-left: 14px; padding-right: 14px; }
+            #slide-title { font-size: 1.25rem; }
+            .slide-body { font-size: 1.0625rem; }
         }
         @media (max-width: 420px) {
             .thumb { width: 58px; height: 44px; }
@@ -437,7 +448,7 @@
     <main>
         <p id="preview-banner" class="banner kid" hidden><strong>PREVIEW.</strong> You can ride the whole tour. Nothing is saved on this device.</p>
         <h1 class="spy">Synaptic Express</h1>
-        <p class="lede kid">Travel the brain in the order Agent H.M. does. Tap the pins in each picture. Each pin tells you what it is, what it does, and what Alzheimer's can change.</p>
+        <p class="lede kid">Read the cards at each stop, in order. Tap a pin to open that card. Then take the Check.</p>
         <div class="status-row">
             <div class="pill kid" id="progress-line">Stops 0/7 · Found 0/0</div>
             <div class="pill kid" id="xp-line">XP</div>
@@ -452,21 +463,29 @@
         <section id="scene-view" hidden>
             <p class="spy" id="scene-kicker" style="color: var(--gold); margin: 0 0 4px;"></p>
             <h2 class="kid" id="scene-title"></h2>
-            <p class="lede kid" id="scene-lead"></p>
             <div class="scene-frame" id="scene-frame">
                 <div id="scene-art" class="se-stage"></div>
                 <div id="se-ride" class="se-ride" hidden></div>
                 <div id="scene-pins"></div>
             </div>
+            <div id="slide-panel" class="slide-panel">
+                <p class="spy" id="slide-count" style="color: var(--gold); margin: 0 0 4px;"></p>
+                <h3 class="kid" id="slide-title"></h3>
+                <p class="kid slide-body" id="slide-body"></p>
+                <div class="row">
+                    <button type="button" class="spy-btn" id="slide-prev">Previous card</button>
+                    <button type="button" class="spy-btn" id="slide-next">Next card</button>
+                </div>
+            </div>
             <div class="row">
                 <button type="button" class="spy-btn" id="map-btn">Route map</button>
-                <button type="button" class="spy-btn" id="quiz-btn">Security check</button>
+                <button type="button" class="spy-btn" id="quiz-btn">Check</button>
                 <button type="button" class="spy-btn solid" id="next-btn">Board the express</button>
             </div>
         </section>
 
         <section id="quiz-view" class="panel" hidden>
-            <p class="spy" style="color: var(--neon); margin: 0 0 6px;" id="quiz-kicker">Security check</p>
+            <p class="spy" style="color: var(--neon); margin: 0 0 6px;" id="quiz-kicker">Check</p>
             <h2 class="kid" id="quiz-title"></h2>
             <p class="kid" id="quiz-q" style="font-size: 1.25rem; line-height: 1.35;"></p>
             <div id="quiz-options" class="options"></div>
