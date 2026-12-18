@@ -1134,6 +1134,19 @@
             }
         }
 
+        function brainBitsLinkRequested() {
+            return /^#brain-bits$/i.test(location.hash || '');
+        }
+
+        function openLinkedBrainBits() {
+            showScreen('screen-brain-bits');
+            try {
+                history.replaceState(null, '', location.pathname + location.search);
+            } catch (e) {
+                location.hash = '';
+            }
+        }
+
         function loginUser(username, userData) {
             agentName = username;
             avatarLayers = userData.avatarLayers || avatarLayers;
@@ -1156,8 +1169,8 @@
             updateBadgeDisplay();
             updateHubStatus();
             document.getElementById('status-indicator').textContent = "ACTIVE MISSION";
-            showScreen('screen-hub');
-            if (location.hash === '#brain-bits') showScreen('screen-brain-bits');
+            if (brainBitsLinkRequested()) openLinkedBrainBits();
+            else showScreen('screen-hub');
             if (masterUnlocked && hallOfFameState !== "listed" && hallOfFameState !== "blocked") {
                 submitMasterToHall();
             }
