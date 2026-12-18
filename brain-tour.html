@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brain Tour | Agent Training Zone</title>
-    <meta name="description" content="Ride the Synaptic Express and tap through Case Alzheimer's brain regions. A learning tour for ages 6 to 12.">
+    <meta name="description" content="Ride the Synaptic Express and tap through Case Alzheimer's brain regions. Choose a Junior, Field, or Lead briefing.">
     <link rel="icon" href="favicon-hq.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
             --paper: #f4efe4;
         }
         * { box-sizing: border-box; }
-        html, body { margin: 0; max-width: 100%; overflow-x: hidden; }
+        html, body { margin: 0; max-width: 100%; overflow-x: clip; }
         body {
             min-height: 100vh;
             background: #050b14;
@@ -35,8 +35,9 @@
         .kid { font-family: Fredoka, ui-rounded, sans-serif; }
         header {
             padding: 12px 14px; border-bottom: 2px solid var(--neon);
-            background: rgba(5, 11, 20, 0.95); display: flex; flex-wrap: wrap;
+            background: rgba(5, 11, 20, 0.96); display: flex; flex-wrap: wrap;
             gap: 8px 14px; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 40;
         }
         header a { color: #fff; text-decoration: none; }
         header a:hover { color: var(--gold); }
@@ -433,7 +434,96 @@
         html.is-paused .pin-halo,
         html.is-paused .se-map-train img,
         html.is-paused .se-ride * { animation-play-state: paused !important; }
+        .level-picker {
+            margin: 8px 0 20px; padding: 18px 16px 16px; border: 2px solid var(--neon);
+            border-radius: 18px; background: rgba(5, 11, 20, 0.9);
+            box-shadow: 0 0 18px rgba(102, 252, 241, 0.22);
+        }
+        .level-kicker { color: var(--gold); margin: 0 0 6px; font-size: 0.8rem; }
+        .level-picker h2 { color: #fff; font-size: clamp(1.6rem, 5vw, 2rem); margin: 0 0 8px; }
+        .level-saved { color: var(--gold); margin: 0 0 12px; }
+        .level-grid { display: grid; gap: 12px; }
+        @media (min-width: 800px) { .level-grid { grid-template-columns: repeat(3, 1fr); } }
+        .level-choice {
+            display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+            width: 100%; min-height: 132px; text-align: left; cursor: pointer; font: inherit;
+            padding: 16px; border-radius: 16px; color: #fff;
+            border: 2px solid rgba(102, 252, 241, 0.55); background: rgba(10, 25, 47, 0.95);
+        }
+        .level-choice .age { color: var(--gold); font-size: 0.78rem; }
+        .level-choice strong { color: var(--neon); font-size: 1.25rem; font-weight: 700; }
+        .level-choice .blurb { color: #d5dde8; font-size: 1.02rem; }
+        .level-choice:hover, .level-choice:focus-visible { border-color: var(--neon); box-shadow: 0 0 16px rgba(102, 252, 241, 0.35); }
+        .level-choice.is-saved { border-color: var(--gold); box-shadow: 0 0 14px rgba(255, 215, 0, 0.35); }
+        .level-switch { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
+        .level-switch-label { color: var(--gold); font-size: 0.72rem; }
+        .level-switch button {
+            min-height: 44px; padding: 8px 12px; border-radius: 999px; cursor: pointer;
+            border: 1px solid var(--neon); background: transparent; color: var(--neon);
+            font-family: "Share Tech Mono", ui-monospace, monospace; letter-spacing: 0.5px;
+            text-transform: uppercase; font-size: 0.75rem;
+        }
+        .level-switch button.is-selected, .level-switch button[aria-pressed="true"] {
+            background: var(--gold); color: #050b14; border-color: var(--gold);
+        }
+        .explore-btn {
+            display: flex; align-items: center; justify-content: center; width: 100%;
+            min-height: 48px; margin-top: 12px; padding: 12px 14px; cursor: pointer;
+            border-radius: 12px; border: 2px solid var(--gold); background: rgba(255, 215, 0, 0.08);
+            color: var(--gold); font-family: Fredoka, ui-rounded, sans-serif; font-size: 1.05rem;
+        }
+        .explore-btn:hover, .explore-btn:focus-visible { background: var(--gold); color: #050b14; }
+        #pillar-chat-btn {
+            position: fixed; bottom: max(16px, env(safe-area-inset-bottom));
+            right: max(16px, env(safe-area-inset-right)); z-index: 1000;
+            width: 60px; height: 60px; padding: 0; border: none; background: none; cursor: pointer;
+        }
+        #pillar-chat-btn img { width: 60px; height: 60px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3)); }
+        #pillar-chat-window {
+            display: none; position: fixed; right: max(16px, env(safe-area-inset-right));
+            bottom: calc(env(safe-area-inset-bottom) + 88px);
+            width: min(24rem, calc(100vw - 32px)); max-height: min(70vh, 520px); z-index: 1000;
+            background: #fff; border: 1px solid #d6d3d1; border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.28); flex-direction: column; overflow: hidden;
+        }
+        .chat-head {
+            background: #050b14; color: var(--neon); padding: 12px 14px;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            border-bottom: 1px solid #45A29E;
+        }
+        .chat-head span { font-family: Fredoka, ui-rounded, sans-serif; }
+        .chat-head button { background: none; border: 0; color: var(--gold); cursor: pointer; font-size: 0.95rem; min-height: 44px; }
+        #pillar-chat-body {
+            padding: 14px; height: 220px; overflow-y: auto; background: var(--paper);
+            display: flex; flex-direction: column; gap: 10px; font-size: 0.95rem; color: var(--ink);
+        }
+        #pillar-chat-body > div { padding: 12px; border-radius: 10px; max-width: 88%; line-height: 1.4; }
+        #pillar-chat-body > div.bg-stone-900 { align-self: flex-end; background: #1c1917; color: #fff; }
+        #pillar-chat-body > div.bg-white { align-self: flex-start; background: #fff; border: 1px solid #e7e5e4; color: #1c1917; }
+        .chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e7e5e4; background: #fff; }
+        #pillar-chat-input {
+            flex: 1; min-width: 0; border: 1px solid #d6d3d1; border-radius: 8px;
+            padding: 8px 10px; font: inherit; font-size: 1rem; min-height: 44px; color: #1c1917;
+        }
+        .chat-form button {
+            background: #050b14; color: var(--neon); border: 0; border-radius: 8px;
+            padding: 8px 12px; cursor: pointer; font-family: Fredoka, ui-rounded, sans-serif; min-height: 44px;
+        }
+        @media (max-width: 640px) {
+            header { padding: 8px 10px 6px; }
+            h1 { margin: 4px 0; }
+            main { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+            .level-picker { margin: 4px 0 10px; padding: 12px 12px 10px; }
+            .level-choice { min-height: 0; padding: 12px 14px; }
+            .lede { margin-bottom: 8px; }
+            #pillar-chat-window {
+                left: 12px; right: 12px; width: auto;
+                bottom: calc(env(safe-area-inset-bottom, 0px) + 60px);
+            }
+            .level-switch button { padding: 8px 10px; }
+        }
     </style>
+    <link rel="stylesheet" href="chat-button.css">
 </head>
 <body>
     <header>
@@ -444,11 +534,41 @@
             <a href="parent-guide.html">PARENT GUIDE</a>
             <button type="button" class="calm-toggle" id="calm-toggle" aria-pressed="false">Calm mode</button>
         </nav>
+        <div id="level-switch" class="level-switch" role="group" aria-label="Age level" hidden>
+            <span class="spy level-switch-label">Level</span>
+            <button type="button" data-level="junior" aria-pressed="false">Junior · 6–8</button>
+            <button type="button" data-level="field" aria-pressed="false">Field · 9–12</button>
+            <button type="button" data-level="lead" aria-pressed="false">Lead · 13+</button>
+        </div>
     </header>
     <main>
         <p id="preview-banner" class="banner kid" hidden><strong>PREVIEW.</strong> You can ride the whole tour. Nothing is saved on this device.</p>
         <h1 class="spy">Synaptic Express</h1>
-        <p class="lede kid">Read the cards at each stop, in order. Tap a pin to open that card. Then take the Check.</p>
+        <section id="level-picker" class="level-picker" aria-labelledby="level-heading">
+            <p class="spy level-kicker">Briefing</p>
+            <h2 class="kid" id="level-heading">Choose your level</h2>
+            <p class="lede kid">This ride works for any age. Pick a briefing. You can switch any time, and XP you already earned stays.</p>
+            <p id="level-saved-note" class="kid level-saved" hidden></p>
+            <div class="level-grid">
+                <button type="button" class="level-choice" data-level="junior">
+                    <span class="age spy">Ages 6–8</span>
+                    <strong class="kid">Junior Agent</strong>
+                    <span class="blurb kid">Short &amp; simple</span>
+                </button>
+                <button type="button" class="level-choice" data-level="field">
+                    <span class="age spy">Ages 9–12</span>
+                    <strong class="kid">Field Agent</strong>
+                    <span class="blurb kid">Middle-grade</span>
+                </button>
+                <button type="button" class="level-choice" data-level="lead">
+                    <span class="age spy">Ages 13+</span>
+                    <strong class="kid">Lead Agent</strong>
+                    <span class="blurb kid">Deeper science</span>
+                </button>
+            </div>
+        </section>
+        <div id="tour-root" hidden>
+        <p class="lede kid">Read the cards for your level, in order. Tap a pin to open that card. Then take the Check. Switch level any time. Your XP stays.</p>
         <div class="status-row">
             <div class="pill kid" id="progress-line">Stops 0/7 · Found 0/0</div>
             <div class="pill kid" id="xp-line">XP</div>
@@ -472,6 +592,7 @@
                 <p class="spy" id="slide-count" style="color: var(--gold); margin: 0 0 4px;"></p>
                 <h3 class="kid" id="slide-title"></h3>
                 <p class="kid slide-body" id="slide-body"></p>
+                <button type="button" class="explore-btn" id="explore-microglia">Explore more with Microglia</button>
                 <div class="row">
                     <button type="button" class="spy-btn" id="slide-prev">Previous card</button>
                     <button type="button" class="spy-btn" id="slide-next">Next card</button>
@@ -504,6 +625,7 @@
                 <a class="spy-btn" id="finish-zone" href="training-zone.html">Training Zone</a>
             </div>
         </section>
+        </div>
     </main>
     <footer class="spy">
         <div>CASE ALZHEIMER'S FIELD TOUR · THE PILLAR PROJECT</div>
@@ -526,9 +648,27 @@
         <button type="button" class="card-close" id="card-close">Close</button>
     </dialog>
 
+    <button type="button" id="pillar-chat-btn" onclick="toggleChat()" aria-label="Ask Microglia" data-page="Synaptic Express">
+        <img src="microglia_sprite.png" alt="" width="60" height="60">
+    </button>
+    <div id="pillar-chat-window">
+        <div class="chat-head">
+            <span>Ask Microglia</span>
+            <button type="button" onclick="toggleChat()" aria-label="Close chat">Close</button>
+        </div>
+        <div id="pillar-chat-body">
+            <div class="bg-white">Hi. I'm Microglia. Ask me about a stop on the Synaptic Express, a brain word, or the book.</div>
+        </div>
+        <form class="chat-form" onsubmit="sendGuideQuestion(); return false;">
+            <input id="pillar-chat-input" type="text" placeholder="Type a question" autocomplete="off">
+            <button type="submit">Send</button>
+        </form>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MotionPathPlugin.min.js"></script>
+    <script src="pillar-chat.js"></script>
     <script src="hq-progress.js"></script>
     <script src="brain-tour.js"></script>
+    <script src="chat-button.js"></script>
 </body>
 </html>
