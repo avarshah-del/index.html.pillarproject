@@ -108,7 +108,51 @@
         .bad { animation: shake 0.35s linear; }
         @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
         @media (prefers-reduced-motion: reduce) { .bad { animation: none; } }
+        #pillar-chat-btn {
+            position: fixed; bottom: max(16px, env(safe-area-inset-bottom));
+            right: max(16px, env(safe-area-inset-right)); z-index: 1000;
+            width: 60px; height: 60px; padding: 0; border: none; background: none; cursor: pointer;
+        }
+        #pillar-chat-btn img { width: 60px; height: 60px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3)); }
+        #pillar-chat-window {
+            display: none; position: fixed; right: max(16px, env(safe-area-inset-right));
+            bottom: calc(env(safe-area-inset-bottom) + 88px);
+            width: min(24rem, calc(100vw - 32px)); max-height: min(70vh, 520px); z-index: 1000;
+            background: #fff; border: 1px solid #d6d3d1; border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.28); flex-direction: column; overflow: hidden;
+        }
+        .chat-head {
+            background: #050b14; color: var(--neon); padding: 12px 14px;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            border-bottom: 1px solid #45A29E;
+        }
+        .chat-head span { font-family: Fredoka, sans-serif; }
+        .chat-head button { background: none; border: 0; color: var(--gold); cursor: pointer; min-height: 44px; font-size: 0.95rem; }
+        #pillar-chat-body {
+            padding: 14px; height: 220px; overflow-y: auto; background: var(--paper);
+            display: flex; flex-direction: column; gap: 10px; font-size: 0.95rem; color: var(--ink);
+        }
+        #pillar-chat-body > div { padding: 12px; border-radius: 10px; max-width: 88%; line-height: 1.4; }
+        #pillar-chat-body > div.bg-stone-900 { align-self: flex-end; background: #1c1917; color: #fff; }
+        #pillar-chat-body > div.bg-white { align-self: flex-start; background: #fff; border: 1px solid #e7e5e4; color: #1c1917; }
+        .chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #e7e5e4; background: #fff; }
+        #pillar-chat-input {
+            flex: 1; min-width: 0; border: 1px solid #d6d3d1; border-radius: 8px;
+            padding: 8px 10px; font: inherit; font-size: 1rem; min-height: 44px; color: #1c1917;
+        }
+        .chat-form button {
+            background: #050b14; color: var(--neon); border: 0; border-radius: 8px;
+            padding: 8px 12px; cursor: pointer; font-family: Fredoka, sans-serif; min-height: 44px;
+        }
+        @media (max-width: 640px) {
+            main { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+            #pillar-chat-window {
+                left: 12px; right: 12px; width: auto;
+                bottom: calc(env(safe-area-inset-bottom, 0px) + 60px);
+            }
+        }
     </style>
+    <link rel="stylesheet" href="chat-button.css">
 </head>
 <body>
     <header>
@@ -166,7 +210,25 @@
             <button type="button" id="win-select">Level select</button>
         </div>
     </dialog>
+    <button type="button" id="pillar-chat-btn" onclick="toggleChat()" aria-label="Ask Microglia" data-page="Defense Simulator">
+        <img src="microglia_sprite.png" alt="" width="60" height="60">
+    </button>
+    <div id="pillar-chat-window">
+        <div class="chat-head">
+            <span>Ask Microglia</span>
+            <button type="button" onclick="toggleChat()" aria-label="Close chat">Close</button>
+        </div>
+        <div id="pillar-chat-body">
+            <div class="bg-white">Hi. I'm Microglia. Ask me about a Defense Simulator word, a brain job, or the book.</div>
+        </div>
+        <form class="chat-form" onsubmit="sendGuideQuestion(); return false;">
+            <input id="pillar-chat-input" type="text" placeholder="Type a question" autocomplete="off">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+    <script src="pillar-chat.js"></script>
     <script src="hq-progress.js"></script>
     <script src="defense-simulator.js"></script>
+    <script src="chat-button.js"></script>
 </body>
 </html>
