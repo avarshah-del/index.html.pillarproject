@@ -1,0 +1,16 @@
+{
+  "name": "Case Alzheimer's: Brain HQ",
+  "short_name": "Brain HQ",
+  "description": "Brain spy missions for ages 6-12 from The Pillar Project.",
+  "start_url": "/case-alzheimers.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050b14",
+  "theme_color": "#050b14",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

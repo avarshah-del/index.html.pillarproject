@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b14">
+    <link rel="manifest" href="/manifest.webmanifest">
 
     <link rel="icon" href="favicon-hq.png">
     <meta name="description" content="The Agent Training Zone for Case Alzheimer's. Create an agent and play through the brain's four zones.">
@@ -669,7 +671,7 @@
                 <iframe
                     width="100%"
                     height="600"
-                    src="https://www.youtube.com/embed/VAJMqWQIIhI?rel=0"
+                    src="https://www.youtube-nocookie.com/embed/VAJMqWQIIhI?rel=0"
                     title="Intro: Brain Bits with Saara"
                     frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -688,7 +690,7 @@
                 <iframe
                     width="100%"
                     height="600"
-                    src="https://www.youtube.com/embed/N8VHo_vITxY?rel=0"
+                    src="https://www.youtube-nocookie.com/embed/N8VHo_vITxY?rel=0"
                     title="Brain Bits: The Amygdala"
                     frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -2230,5 +2232,12 @@ function submitDoodleSheet() {
         }
     </script>
     <script src="chat-button.js"></script>
+    <script>
+        window.addEventListener("load", function () {
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("/sw.js");
+            }
+        });
+    </script>
 </body>
 </html>
