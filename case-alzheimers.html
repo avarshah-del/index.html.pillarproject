@@ -117,11 +117,38 @@
         .endorsement p { margin: 0; }
 
         /* Brain Map CSS */
+        .brain-map-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(10, 25, 47, 0.6);
+            border: 2px dashed #45A29E;
+            border-radius: 10px;
+            padding: 16px;
+            backdrop-filter: blur(5px);
+            box-sizing: border-box;
+        }
+        .brain-map-stage {
+            position: relative;
+            width: min(100%, 560px);
+            margin: 0 auto;
+            aspect-ratio: 900 / 813;
+        }
+        .brain-map-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            opacity: 0.88;
+            filter: drop-shadow(0 0 10px #45A29E);
+        }
         .hotspot {
             cursor: pointer; z-index: 10; background: none; border: 0; padding: 0;
             width: 44px; height: 44px;
             display: flex; align-items: center; justify-content: center;
-            transform: translate(-4px, -4px);
+            position: absolute;
+            transform: translate(-50%, -50%);
         }
         .pulse-dot { width: 20px; height: 20px; background-color: #FFD700; border-radius: 50%; box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); animation: pulse 2s infinite; display: block; }
         .hotspot:hover .pulse-dot, .hotspot.is-open .pulse-dot { background-color: #66FCF1; box-shadow: 0 0 0 0 rgba(102, 252, 241, 0.7); }
@@ -186,7 +213,8 @@
                 height: 52px;
                 margin: 0 auto 12px;
             }
-            .brain-map-container { height: 340px !important; max-width: 100%; overflow: visible; }
+            .brain-map-container { max-width: 100%; overflow: visible; padding: 10px; }
+            .brain-map-stage { width: 100%; }
             .top-bar { font-size: 15px; }
             .brain-map-container .tooltip { display: none; }
             .map-readout {
@@ -469,10 +497,8 @@
             <a href="case-alzheimers.html" style="color:#FFD700;">HOME</a>
             <a href="the-book.html">THE BOOK</a>
             <a href="training-zone.html">AGENT TRAINING ZONE</a>
-            <a href="rec-room.html">HQ REC ROOM</a>
             <a href="parent-guide.html">PARENT GUIDE</a>
             <a href="educators.html">EDUCATORS</a>
-            <a href="media.html">MEDIA HUB</a>
             <a href="https://hcb.hackclub.com/donations/start/the-pillar-project" target="_blank" rel="noopener noreferrer" class="donate-btn">Donate</a>
             <a href="sponsor-portal.html" class="sponsor-btn">SPONSOR PORTAL [RESTRICTED]</a>
         </div>
@@ -569,75 +595,88 @@
         <h2 class="spy-font" style="color: #66FCF1; border-bottom: 1px solid #45A29E; padding-bottom: 10px; display: inline-block;">INTERACTIVE HQ MAP: EXPLORE THE BRAIN</h2>
         <p style="color: #c4c4c4; max-width: 600px; margin: 10px auto 30px;">Tap a glowing dot, or hover it, to read that part of Brain HQ.</p>
         
-        <div class="brain-map-container" style="position: relative; width: 100%; max-width: 800px; height: 500px; margin: 0 auto; background: rgba(10, 25, 47, 0.6); border: 2px dashed #45A29E; border-radius: 10px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
-            
-            <img src="brain-map.png" alt="Illustrated map of the brain, labeled as Brain HQ" style="width: 70%; opacity: 0.8; filter: drop-shadow(0 0 10px #45A29E);">
-        
-            <button type="button" class="hotspot" style="position: absolute; top: 20%; left: 25%;" aria-expanded="false" aria-label="Brain HQ, the prefrontal cortex">
+        <div class="brain-map-container">
+            <div class="brain-map-stage">
+            <img src="brain-map.png" alt="Illustrated side view of the brain" width="900" height="813">
+
+            <button type="button" class="hotspot" style="top: 32%; left: 22%;" aria-expanded="false" aria-label="Prefrontal Cortex, Brain HQ">
                 <span class="pulse-dot" aria-hidden="true"></span>
                 <span class="tooltip spy-font">
-                    <strong>Brain HQ</strong><br>
-                    (Prefrontal Cortex)<br>
-                    <span class="tip-copy">Helps you make plans and big decisions, working with many other brain parts.</span>
+                    <strong>Prefrontal Cortex</strong><br>
+                    Brain HQ<br>
+                    <span class="tip-copy">Helps make plans and big decisions, working with many other brain parts. It sits right behind your forehead.</span>
                 </span>
             </button>
 
-            <button type="button" class="hotspot" style="position: absolute; top: 40%; left: 15%;" aria-expanded="false" aria-label="Word Warehouse, Broca's and Wernicke's areas">
+            <button type="button" class="hotspot" style="top: 68%; left: 24%;" aria-expanded="false" aria-label="Temporal Lobe, Word Warehouse">
                 <span class="pulse-dot" aria-hidden="true"></span>
                 <span class="tooltip spy-font">
-                    <strong>Word Warehouse</strong><br>
-                    (Broca's &amp; Wernicke's)<br>
-                    <span class="tip-copy">The language factories that help us build words and talk to each other.</span>
+                    <strong>Temporal Lobe</strong><br>
+                    Word Warehouse<br>
+                    <span class="tip-copy">The side of the brain near your ear. It helps with hearing, language, and making sense of words.</span>
                 </span>
             </button>
 
-            <button type="button" class="hotspot" style="position: absolute; top: 60%; left: 50%;" aria-expanded="false" aria-label="Emotion Land, the amygdala">
+            <button type="button" class="hotspot" style="top: 58%; left: 36%;" aria-expanded="false" aria-label="Amygdala, Emotion Land">
                 <span class="pulse-dot" aria-hidden="true"></span>
                 <span class="tooltip spy-font">
-                    <strong>Emotion Land</strong><br>
-                    (Amygdala)<br>
-                    <span class="tip-copy">The brain's alarm system. It spots danger and sets off quick body reactions. It works with many other parts to make feelings, including sudden mood shifts.</span>
+                    <strong>Amygdala</strong><br>
+                    Emotion Land<br>
+                    <span class="tip-copy">The brain's alarm system. It spots danger and sets off quick body reactions. It works with many other parts to make feelings.</span>
                 </span>
             </button>
 
-            <button type="button" class="hotspot" style="position: absolute; top: 50%; left: 65%;" aria-expanded="false" aria-label="The Data Library, the hippocampus">
+            <button type="button" class="hotspot" style="top: 50%; left: 50%;" aria-expanded="false" aria-label="Hippocampus, the Data Library">
                 <span class="pulse-dot" aria-hidden="true"></span>
                 <span class="tooltip spy-font">
-                    <strong>The Data Library</strong><br>
-                    (Hippocampus)<br>
-                    <span class="tip-copy">The memory saver that helps make and store new memories. Older favorites are kept across the brain, in the book's 'deep archives.'</span>
+                    <strong>Hippocampus</strong><br>
+                    The Data Library<br>
+                    <span class="tip-copy">Helps make and store new memories of events and places. Older favorites are kept across the brain.</span>
                 </span>
             </button>
+
+            <button type="button" class="hotspot" style="top: 36%; left: 56%;" aria-expanded="false" aria-label="Thalamus">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span class="tooltip spy-font">
+                    <strong>Thalamus</strong><br>
+                    <span class="tip-copy">A relay station near the middle of the brain. It passes along signals from the senses so other parts can use them.</span>
+                </span>
+            </button>
+
+            <button type="button" class="hotspot" style="top: 18%; left: 62%;" aria-expanded="false" aria-label="Parietal Lobe">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span class="tooltip spy-font">
+                    <strong>Parietal Lobe</strong><br>
+                    <span class="tip-copy">Helps you notice touch, know where your body is, and put space and movement together.</span>
+                </span>
+            </button>
+
+            <button type="button" class="hotspot" style="top: 40%; left: 82%;" aria-expanded="false" aria-label="Occipital Lobe">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span class="tooltip spy-font">
+                    <strong>Occipital Lobe</strong><br>
+                    <span class="tip-copy">At the back of the brain. It helps you see and make sense of shapes, colors, and motion.</span>
+                </span>
+            </button>
+
+            <button type="button" class="hotspot" style="top: 70%; left: 78%;" aria-expanded="false" aria-label="Cerebellum">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span class="tooltip spy-font">
+                    <strong>Cerebellum</strong><br>
+                    <span class="tip-copy">Helps with balance and smooth movement, like walking, catching, or writing without wobbling.</span>
+                </span>
+            </button>
+
+            <button type="button" class="hotspot" style="top: 88%; left: 62%;" aria-expanded="false" aria-label="Brainstem">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span class="tooltip spy-font">
+                    <strong>Brainstem</strong><br>
+                    <span class="tip-copy">Connects the brain to the spinal cord. It helps run automatic jobs like breathing and heartbeat.</span>
+                </span>
+            </button>
+            </div>
         </div>
         <div id="map-readout" class="map-readout spy-font" role="status" aria-live="polite" hidden></div>
-    </section>
-
-    <!-- NEW: Portal Links to Rec Room & Parent Guide -->
-    <section style="padding: 80px 20px; text-align: center; border-top: 1px solid rgba(102, 252, 241, 0.2); border-bottom: 2px solid #45A29E; background: rgba(5, 11, 20, 0.95);">
-        <h2 class="spy-font" style="color: #66FCF1; font-size: 2.5rem; margin-bottom: 10px;">ACCESS HQ TERMINALS</h2>
-        <p style="color: #c4c4c4; max-width: 600px; margin: 0 auto 50px; font-family: 'Poppins', sans-serif; font-size: 1.1rem;">
-            Continue your mission. Access our dedicated offline activity database or read the official briefing guide for adult allies.
-        </p>
-        
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 900px; margin: 0 auto;">
-            
-            <!-- Rec Room Portal -->
-            <a href="rec-room.html" style="text-decoration: none; display: block; background: rgba(10, 25, 47, 0.8); border: 2px solid #FFD700; border-radius: 15px; padding: 40px 20px; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 25px rgba(255, 215, 0, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-                <div style="font-size: 4rem; margin-bottom: 20px;">🧩</div>
-                <h3 class="spy-font" style="color: #FFD700; font-size: 1.8rem; margin-bottom: 10px;">HQ REC ROOM</h3>
-                <p style="color: #e0e0e0; font-family: 'Poppins', sans-serif; font-size: 1rem; line-height: 1.6;">Browse our database of cognitively stimulating, fun activities to play with memory care patients.</p>
-                <div class="spy-font" style="margin-top: 20px; color: #FFD700; font-weight: bold;">ENTER PORTAL ➔</div>
-            </a>
-
-            <!-- Parent Guide Portal -->
-            <a href="parent-guide.html" style="text-decoration: none; display: block; background: rgba(10, 25, 47, 0.8); border: 2px solid #39FF14; border-radius: 15px; padding: 40px 20px; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 25px rgba(57, 255, 20, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-                <div style="font-size: 4rem; margin-bottom: 20px;">🤝</div>
-                <h3 class="spy-font" style="color: #39FF14; font-size: 1.8rem; margin-bottom: 10px;">PARENT GUIDE</h3>
-                <p style="color: #e0e0e0; font-family: 'Poppins', sans-serif; font-size: 1rem; line-height: 1.6;">The official briefing deck for caregivers to help answer tough questions and find respite.</p>
-                <div class="spy-font" style="margin-top: 20px; color: #39FF14; font-weight: bold;">READ THE GUIDE ➔</div>
-            </a>
-
-        </div>
     </section>
 
     <section id="hall-of-fame" class="hof-section" aria-labelledby="hof-heading">

@@ -34,39 +34,39 @@
         {
             "id": "hq",
             "kicker": "Stop 1",
-            "name": "Brain HQ — Prefrontal Cortex",
+            "name": "Brain HQ: Prefrontal Cortex",
             "levels": {
                 "junior": {
                     "slides": [
                         {
                             "id": "hq-1",
                             "title": "The Decision Maker",
-                            "body": "Right behind your forehead sits the prefrontal cortex. It helps make plans and big decisions, working with many other brain parts. It also helps you pause and stick with a goal."
+                            "body": "Right behind your forehead sits the prefrontal cortex. It helps make plans and big decisions, working with many other brain parts."
                         },
                         {
                             "id": "hq-2",
                             "title": "Four Big Jobs",
-                            "body": "This part of your brain juggles four jobs at once. It holds short steps in mind, puts plans in order, helps you wait before you act, and picks what to focus on."
+                            "body": "It holds a few steps in mind, puts plans in order, helps you wait, and picks what to focus on."
                         },
                         {
                             "id": "hq-3",
                             "title": "A Team Player",
-                            "body": "Your prefrontal cortex never works alone. It teams up with your memory center for facts, your alarm system for big feelings, and your movement areas before your muscles act."
+                            "body": "Your prefrontal cortex never works alone. It teams up with the hippocampus, which helps make and store new memories and events, your alarm system for big feelings, and your movement areas before your muscles act."
                         },
                         {
                             "id": "hq-4",
                             "title": "Message Workers",
-                            "body": "Your brain is packed with tiny message cells called neurons. Each cell catches signals on its branches and sends them down a long tail to pass the news along."
+                            "body": "Neurons are tiny message cells. They catch signals on branches and send them down a long tail."
                         },
                         {
                             "id": "hq-5",
                             "title": "Helper Chemicals",
-                            "body": "Neurons use tiny helper chemicals to talk across gaps. Some helpers say \"go,\" some say \"pause,\" and dopamine helps you keep your eyes on what matters most."
+                            "body": "Neurons use helper chemicals to talk across gaps. Some say go, some say pause."
                         },
                         {
                             "id": "hq-6",
                             "title": "Later in Alzheimer’s",
-                            "body": "Alzheimer’s starts in memory spots first, then can reach this planning area later. Decisions get harder, so giving extra time and one calm next step helps way more than rushing."
+                            "body": "Alzheimer’s starts in memory spots first, then can reach this planning area later. Extra time and one calm next step help more than rushing."
                         }
                     ],
                     "quiz": [
@@ -107,32 +107,32 @@
                         {
                             "id": "hq-1",
                             "title": "The Decision Maker",
-                            "body": "Sitting right behind your forehead in the frontal lobe, the prefrontal cortex helps make plans and big decisions, working with many other brain parts. It leads the way on tough thinking, self-control, and sticking with the steps of a goal."
+                            "body": "The prefrontal cortex sits behind your forehead. It helps make plans and big decisions, working with many other brain parts."
                         },
                         {
                             "id": "hq-2",
                             "title": "Departments It Coordinates",
-                            "body": "Think of this area as an HQ running four busy teams. Working memory holds a few details for a moment, planning puts steps in order, impulse control lets you pause before acting, and attention picks what to focus on or ignore."
+                            "body": "It helps hold a few details, put steps in order, pause before acting, and pick what to focus on."
                         },
                         {
                             "id": "hq-3",
                             "title": "Partners Across the Brain",
-                            "body": "The prefrontal cortex never works solo. It teams up with the amygdala to handle big feelings and the hippocampus whenever a plan needs a memory. It also links to sensory areas for what you see or hear and motor areas to plan movement."
+                            "body": "It never works alone. It teams up with the amygdala, the hippocampus, and areas that handle senses and movement."
                         },
                         {
                             "id": "hq-4",
                             "title": "Telecom Workers",
-                            "body": "Neurons are the brain’s message cells. Each neuron catches incoming signals on branches called dendrites and sends messages down a long fiber called an axon. At the tiny junction called a synapse, it releases chemical messengers called neurotransmitters."
+                            "body": "Neurons catch signals on dendrites and send messages down an axon. At a synapse, they release chemical messengers."
                         },
                         {
                             "id": "hq-5",
                             "title": "Dopamine and Other Messengers",
-                            "body": "Several neurotransmitters keep Brain HQ sharp. Dopamine helps you hold a goal and spot what matters, glutamate carries \"go\" signals, and GABA sends \"pause\" signals for self-control. When dopamine signals get too low or noisy, focusing gets much harder."
+                            "body": "Dopamine helps you hold a goal. Glutamate is a main go signal. GABA is a main pause signal."
                         },
                         {
                             "id": "hq-6",
                             "title": "Later in Alzheimer’s",
-                            "body": "Alzheimer’s usually starts deeper in memory areas, then can spread to the outer cortex, including the prefrontal cortex. Planning, focus, and choices get tougher over time. The person is still the same person—extra time and one clear step help far more than rushing."
+                            "body": "Alzheimer’s usually starts in memory areas, then can reach the prefrontal cortex. Extra time and one clear step help more than rushing."
                         }
                     ],
                     "quiz": [
@@ -173,12 +173,12 @@
                         {
                             "id": "hq-1",
                             "title": "The Decision Maker",
-                            "body": "Sitting in the frontal lobe right behind your forehead, the prefrontal cortex helps make plans and big decisions, working with many other brain parts. It drives complex reasoning, self-control, and goal-directed behavior—letting you choose a target and follow through step by step. Other regions contribute to choices too, but this area takes the lead on hard thinking and restraint."
+                            "body": "Sitting in the frontal lobe right behind your forehead, the prefrontal cortex helps make plans and big decisions, working with many other brain parts. It drives complex reasoning, self-control, and goal-directed behavior, letting you choose a target and follow through step by step. Other regions contribute to choices too, but this area takes the lead on hard thinking and restraint."
                         },
                         {
                             "id": "hq-2",
                             "title": "Departments It Coordinates",
-                            "body": "You can picture the prefrontal cortex coordinating four core functions. Working memory holds a few details online briefly, like the next step in a plan, while planning sequences those steps in order. Impulse control—also called inhibition—gives you a pause before you react, and attention filters what deserves your focus from what you should tune out."
+                            "body": "You can picture the prefrontal cortex coordinating four core functions. Working memory holds a few details online briefly, like the next step in a plan, while planning sequences those steps in order. Impulse control, also called inhibition, gives you a pause before you react, and attention filters what deserves your focus from what you should tune out."
                         },
                         {
                             "id": "hq-3",
@@ -193,12 +193,12 @@
                         {
                             "id": "hq-5",
                             "title": "Dopamine and Other Messengers",
-                            "body": "Several neurotransmitters keep the prefrontal cortex tuned. Dopamine—largely supplied by a small midbrain area called the ventral tegmental area—helps you hold a goal, update plans, and flag what matters. Glutamate drives most \"go\" signals, GABA delivers \"pause\" signals for impulse control, and norepinephrine and acetylcholine sharpen alertness. When dopamine gets too low or noisy, focus and planning drop fast."
+                            "body": "Several neurotransmitters keep the prefrontal cortex tuned. Dopamine, largely supplied by a small midbrain area called the ventral tegmental area, helps you hold a goal, update plans, and flag what matters. Glutamate drives most \"go\" signals, GABA delivers \"pause\" signals for impulse control, and norepinephrine and acetylcholine sharpen alertness. When dopamine gets too low or noisy, focus and planning drop fast."
                         },
                         {
                             "id": "hq-6",
                             "title": "Later in Alzheimer’s",
-                            "body": "Alzheimer’s typically starts deeper in memory circuits before eventually reaching the outer cortex, including the prefrontal cortex. Once those frontal networks are affected, planning, sustained attention, and everyday decisions become noticeably harder. Even as abilities shift, the person is still the same person—giving them extra time and one clear next step works far better than rushing."
+                            "body": "Alzheimer’s typically starts deeper in memory circuits before eventually reaching the outer cortex, including the prefrontal cortex. Once those frontal networks are affected, planning, sustained attention, and everyday decisions become noticeably harder. Even as abilities shift, the person is still the same person, giving them extra time and one clear next step works far better than rushing."
                         }
                     ],
                     "quiz": [
@@ -226,7 +226,7 @@
                             "id": "hq-check-3",
                             "q": "What happens when the prefrontal cortex teams up with the amygdala?",
                             "options": [
-                                "Emotional regulation—choosing your response to a strong feeling",
+                                "Emotional regulation, choosing your response to a strong feeling",
                                 "Building myelin wraps around bare axons",
                                 "Turning sound waves directly into words"
                             ],
@@ -239,39 +239,39 @@
         {
             "id": "express",
             "kicker": "Stop 2",
-            "name": "Synaptic Express — The Electrical Message",
+            "name": "Synaptic Express: The Electrical Message",
             "levels": {
                 "junior": {
                     "slides": [
                         {
                             "id": "ex-1",
                             "title": "The Spike",
-                            "body": "A neuron sends a quick spark of electricity down its long tail. Once it gets excited enough, the spark fires at full blast—all or nothing!"
+                            "body": "A neuron sends a quick spark down its long tail. The spark fires at full strength, or not at all."
                         },
                         {
                             "id": "ex-2",
                             "title": "Charged Particles",
-                            "body": "Tiny charged bits called ions power that spark. First sodium rushes in to make the spark jump up, then potassium flows out to reset the cell."
+                            "body": "Charged particles called ions power that spark. Sodium rushes in, then potassium flows out to reset the cell."
                         },
                         {
                             "id": "ex-3",
                             "title": "The Speed Wrap",
-                            "body": "Many neuron tails wear a fatty coat called myelin that helps sparks zoom faster. Helper cells make this coat, while bare tails just send sparks more slowly."
+                            "body": "Many neuron tails wear a fatty coat called myelin. Myelin helps the spark travel faster."
                         },
                         {
                             "id": "ex-4",
                             "title": "The Gaps",
-                            "body": "Little bare spots sit between each myelin wrap. Instead of crawling, the spark hops fast from spot to spot, staying electric the whole way."
+                            "body": "Bare spots sit between myelin wraps. The spark hops from spot to spot and stays electric."
                         },
                         {
                             "id": "ex-5",
                             "title": "Where the Spike Is Headed",
-                            "body": "The electric spark races straight to the very end of the neuron’s tail. When it gets there, the cell is ready to pass a chemical message onward."
+                            "body": "The spark races to the end of the tail. Then the cell can pass a chemical message onward."
                         },
                         {
                             "id": "ex-6",
                             "title": "When the Cell Is Damaged",
-                            "body": "Inside each neuron, a protein called tau keeps supply tracks steady. In Alzheimer’s, tau twists into tangles so supplies get stuck—the cell is sick, not lazy."
+                            "body": "A protein called tau keeps supply tracks steady. In Alzheimer’s, tau can twist into tangles. The cell is sick, not lazy."
                         }
                     ],
                     "quiz": [
@@ -312,32 +312,32 @@
                         {
                             "id": "ex-1",
                             "title": "The Spike",
-                            "body": "An action potential is a fast electrical spike that starts in a neuron’s main body and races down its axon. Once the cell crosses its trigger point, it’s all-or-nothing: it fires at full strength or not at all."
+                            "body": "An action potential is a fast electrical spike that races down an axon. It fires at full strength or not at all."
                         },
                         {
                             "id": "ex-2",
                             "title": "Charged Particles",
-                            "body": "This spike runs on ions—tiny particles with an electric charge. First, sodium ions rush into the neuron and shoot the spike upward. Next, potassium ions flow out, resetting the cell so it’s ready to fire again."
+                            "body": "The spike runs on charged particles called ions. Sodium ions rush in, then potassium ions flow out to reset the cell."
                         },
                         {
                             "id": "ex-3",
                             "title": "The Speed Wrap",
-                            "body": "Many axons wear myelin, a fatty wrap that lets electrical spikes travel way faster. Support cells called oligodendrocytes build myelin in the brain. Not every axon has it—bare axons still work, just at a slower speed."
+                            "body": "Myelin is a fatty wrap that helps spikes travel faster. Bare axons still work, just more slowly."
                         },
                         {
                             "id": "ex-4",
                             "title": "The Gaps",
-                            "body": "Tiny uncovered gaps called nodes of Ranvier sit between myelin sections. Instead of crawling inch by inch, the electrical spike leaps from node to node. It stays purely electrical—myelin speeds the spike up without making a new chemical signal."
+                            "body": "Nodes of Ranvier are tiny gaps between myelin sections. The spike leaps from node to node and stays electrical."
                         },
                         {
                             "id": "ex-5",
                             "title": "Where the Spike Is Headed",
-                            "body": "The electrical spike zooms all the way to the axon terminal at the very tip of the axon. Once it arrives, the neuron can release neurotransmitters into the synapse, kicking off the chemical jump at the next stop."
+                            "body": "The spike reaches the axon terminal. Then the neuron can release neurotransmitters into the synapse."
                         },
                         {
                             "id": "ex-6",
                             "title": "When the Cell Is Damaged",
-                            "body": "Inside each neuron, tau proteins steady the cell’s inner supply tracks like railroad ties. In Alzheimer’s, tau twists into tangles and blocks supplies—the cell is sick, not lazy. Unlike some conditions, Alzheimer’s doesn’t peel myelin off; its main changes are plaques, tangles, and lost synapses."
+                            "body": "Tau proteins steady a cell’s inner tracks. In Alzheimer’s, tau can twist into tangles. The main changes are plaques, tangles, and lost synapses."
                         }
                     ],
                     "quiz": [
@@ -378,22 +378,22 @@
                         {
                             "id": "ex-1",
                             "title": "The Spike",
-                            "body": "An action potential is a rapid electrical spike that begins in a neuron’s cell body and races down its axon. Once incoming signals push the neuron past its threshold, firing is strictly all-or-nothing. The spike either fires at full strength down the entire axon or doesn’t fire at all—there’s no such thing as a half-strength action potential."
+                            "body": "An action potential is a rapid electrical spike that begins in a neuron’s cell body and races down its axon. Once incoming signals push the neuron past its threshold, firing is strictly all-or-nothing. The spike either fires at full strength down the entire axon or doesn’t fire at all, there’s no such thing as a half-strength action potential."
                         },
                         {
                             "id": "ex-2",
                             "title": "Charged Particles",
-                            "body": "Action potentials are driven by ions—tiny atoms carrying an electrical charge. First, channels open and sodium ions rush into the neuron, flipping the voltage sharply upward. Right after, potassium ions flow out, pulling the inside of the neuron back to negative so the cell resets and can fire again."
+                            "body": "Action potentials are driven by charged particles, like sodium and potassium ions, carrying an electrical charge. First, channels open and sodium ions rush into the neuron, flipping the voltage sharply upward. Right after, potassium ions flow out, pulling the inside of the neuron back to negative so the cell resets and can fire again."
                         },
                         {
                             "id": "ex-3",
                             "title": "The Speed Wrap",
-                            "body": "Many axons are insulated in myelin, a fatty wrapping that lets electrical spikes travel dramatically faster. In the brain, myelin is produced by oligodendrocytes—specialized glial cells that support neurons rather than firing spikes themselves. Not every axon is myelinated; bare axons simply conduct their electrical signals at a slower pace."
+                            "body": "Many axons are insulated in myelin, a fatty wrapping that lets electrical spikes travel dramatically faster. In the brain, myelin is produced by oligodendrocytes, specialized glial cells that support neurons rather than firing spikes themselves. Not every axon is myelinated; bare axons simply conduct their electrical signals at a slower pace."
                         },
                         {
                             "id": "ex-4",
                             "title": "The Gaps",
-                            "body": "Between myelin segments sit microscopic bare spots called nodes of Ranvier. Rather than creeping along every point of the axon, the electrical spike jumps rapidly from node to node. Even with those fast hops, the signal stays purely electrical—myelin speeds up conduction rather than carrying a separate chemical message."
+                            "body": "Between myelin segments sit microscopic bare spots called nodes of Ranvier. Rather than creeping along every point of the axon, the electrical spike jumps rapidly from node to node. Even with those fast hops, the signal stays purely electrical, myelin speeds up conduction rather than carrying a separate chemical message."
                         },
                         {
                             "id": "ex-5",
@@ -403,7 +403,7 @@
                         {
                             "id": "ex-6",
                             "title": "When the Cell Is Damaged",
-                            "body": "Inside every neuron, tau proteins act like railroad ties that stabilize the cell’s internal transport tracks. In Alzheimer’s, tau twists into tangles, making it hard for the neuron to ship vital supplies—the cell is sick, not lazy. Unlike demyelinating diseases, Alzheimer’s doesn’t work by stripping myelin off axons; its core changes are plaques, tangles, and synapse loss."
+                            "body": "Inside every neuron, tau proteins act like railroad ties that stabilize the cell’s internal transport tracks. In Alzheimer’s, tau twists into tangles, making it hard for the neuron to ship vital supplies, the cell is sick, not lazy. Unlike demyelinating diseases, Alzheimer’s doesn’t work by stripping myelin off axons; its core changes are plaques, tangles, and synapse loss."
                         }
                     ],
                     "quiz": [
@@ -444,34 +444,34 @@
         {
             "id": "warehouse",
             "kicker": "Stop 3",
-            "name": "Word Warehouse — Language Areas",
+            "name": "Word Warehouse: Language Areas",
             "levels": {
                 "junior": {
                     "slides": [
                         {
                             "id": "wh-1",
                             "title": "A Team for Words",
-                            "body": "Talking and listening use a team of spots, mostly on the left side of your brain. Two big helpers sit near your forehead and near your ear."
+                            "body": "Talking and listening use a team of spots, mostly on the left side of the brain."
                         },
                         {
                             "id": "wh-2",
                             "title": "Building Words",
-                            "body": "Broca’s area helps you put words into sentences and move your mouth to speak. If it’s hurt, talking feels slow even when you understand others."
+                            "body": "Broca’s area helps you put words into sentences and move your mouth to speak."
                         },
                         {
                             "id": "wh-3",
                             "title": "Making Sense of Words",
-                            "body": "Wernicke’s area sits right by your hearing spot and helps you understand what words mean. If it’s hurt, sentences can sound mixed up and hard to follow."
+                            "body": "Wernicke’s area sits by your hearing spot and helps you understand what words mean."
                         },
                         {
                             "id": "wh-4",
                             "title": "The Bridge Between Them",
-                            "body": "A thick bundle of brain wires connects your talking spot and your listening spot. It lets you hear a word and say it right back."
+                            "body": "A bundle of brain wires connects the talking spot and the listening spot."
                         },
                         {
                             "id": "wh-5",
                             "title": "When Words Slip",
-                            "body": "In Alzheimer’s, the right word can be hard to find. That’s a brain change, not stubbornness—wait patiently and offer a word only if they want help."
+                            "body": "In Alzheimer’s, the right word can be hard to find. Wait patiently. Offer a word only if they want help."
                         }
                     ],
                     "quiz": [
@@ -512,27 +512,27 @@
                         {
                             "id": "wh-1",
                             "title": "A Network, Not One Spot",
-                            "body": "Speaking and understanding words takes a whole network, usually centered on the left side of your brain. Two famous hubs are Broca’s area in the frontal lobe and Wernicke’s area in the temporal lobe, near your ear."
+                            "body": "Language uses a network, usually on the left side. Broca’s area and Wernicke’s area are two important hubs."
                         },
                         {
                             "id": "wh-2",
                             "title": "Broca’s Area",
-                            "body": "Broca’s area helps you build sentences, use grammar, and plan the mouth movements needed to talk. If it’s damaged, speaking becomes slow and effortful, even if simple speech still makes sense. Language trouble from brain change is called aphasia."
+                            "body": "Broca’s area helps you build sentences and plan speech. Language trouble from a brain change is called aphasia."
                         },
                         {
                             "id": "wh-3",
                             "title": "Wernicke’s Area",
-                            "body": "Wernicke’s area sits right next to your hearing area, the auditory cortex, and helps you make sense of words. If it’s damaged, someone might speak in long, flowing sentences that are hard to follow and struggle to understand others."
+                            "body": "Wernicke’s area sits next to the hearing area and helps you make sense of words."
                         },
                         {
                             "id": "wh-4",
                             "title": "The Cable Between Them",
-                            "body": "A thick bundle of axons called the arcuate fasciculus connects language hubs like Broca’s and Wernicke’s areas. It lets them share info—like hearing a word and repeating it back. Other areas, including the prefrontal cortex, also help pick the right words."
+                            "body": "The arcuate fasciculus connects language hubs so you can hear a word and say it back."
                         },
                         {
                             "id": "wh-5",
                             "title": "When Words Slip",
-                            "body": "In Alzheimer’s, finding the right word often gets tough first, and talking or understanding can grow harder over time. A missed word is a brain change, not a refusal to talk. Give plenty of time, offer help only if wanted, and stay patient."
+                            "body": "In Alzheimer’s, finding the right word often gets hard first. Give time, and offer help only if they want it."
                         }
                     ],
                     "quiz": [
@@ -583,12 +583,12 @@
                         {
                             "id": "wh-3",
                             "title": "Wernicke’s Area",
-                            "body": "Positioned right beside the auditory cortex (the brain’s hearing hub), Wernicke’s area helps you decode and make sense of spoken words. If this region is damaged, a person may still speak in long, fluent sentences, yet the words can be hard to follow—and understanding what others say becomes much tougher."
+                            "body": "Positioned right beside the auditory cortex (the brain’s hearing hub), Wernicke’s area helps you decode and make sense of spoken words. If this region is damaged, a person may still speak in long, fluent sentences, yet the words can be hard to follow, and understanding what others say becomes much tougher."
                         },
                         {
                             "id": "wh-4",
                             "title": "The Cable Between Them",
-                            "body": "The arcuate fasciculus is a thick white-matter bundle of axons linking frontal and temporal language hubs, including Broca’s and Wernicke’s areas. It lets those regions share information rapidly—such as hearing a word and repeating it back—so damage along this cable makes repetition difficult. Language also relies on other circuits, including the prefrontal cortex to choose words that fit your goal."
+                            "body": "The arcuate fasciculus is a thick white-matter bundle of axons linking frontal and temporal language hubs, including Broca’s and Wernicke’s areas. It lets those regions share information rapidly, such as hearing a word and repeating it back, so damage along this cable makes repetition difficult. Language also relies on other circuits, including the prefrontal cortex to choose words that fit your goal."
                         },
                         {
                             "id": "wh-5",
@@ -634,39 +634,39 @@
         {
             "id": "scooter",
             "kicker": "Stop 4",
-            "name": "Signal Scooter — The Chemical Jump",
+            "name": "The Chemical Jump",
             "levels": {
                 "junior": {
                     "slides": [
                         {
                             "id": "sc-1",
                             "title": "The Launch Pad",
-                            "body": "The tip of a neuron’s tail works like a launch pad. The electric spark has to reach this tip before the next cell can get the message."
+                            "body": "The tip of a neuron’s tail is a launch pad. The spark has to reach this tip first."
                         },
                         {
                             "id": "sc-2",
                             "title": "The Gap",
-                            "body": "Neurons almost never touch. Between one neuron’s tip and the next neuron’s branch is a tiny space called the synaptic gap, and messages have to cross it."
+                            "body": "Neurons almost never touch. Messages have to cross a tiny gap between them."
                         },
                         {
                             "id": "sc-3",
                             "title": "Release",
-                            "body": "When the spark arrives, tiny bubbles pop open and release helper chemicals into the gap. They float across, click into matching locks on the next cell, and then clear away."
+                            "body": "When the spark arrives, tiny bubbles release helper chemicals into the gap. They float across and click into matching locks."
                         },
                         {
                             "id": "sc-4",
                             "title": "Different Messengers",
-                            "body": "Your brain uses lots of different helper chemicals. Some say \"go,\" some say \"pause,\" and others help tune your mood, sleep, focus, and memories."
+                            "body": "The brain uses many helper chemicals. Some say go. Some say pause."
                         },
                         {
                             "id": "sc-5",
                             "title": "The Cell’s Energy",
-                            "body": "Neurons spend a tiny fuel called ATP to reset and send messages. When a cell runs low on fuel, its messages get weaker—and no magic snack can cure brain disease."
+                            "body": "Neurons spend a fuel called ATP to reset and send messages. No snack can cure brain disease."
                         },
                         {
                             "id": "sc-6",
                             "title": "Lost Jumps",
-                            "body": "In Alzheimer’s, many of these tiny gaps are lost over time, so fewer messages make the jump. In our art, those bubbles stand for natural brain helpers, not medicine."
+                            "body": "In Alzheimer’s, many of these tiny gaps are lost, so fewer messages make the jump."
                         }
                     ],
                     "quiz": [
@@ -674,7 +674,7 @@
                             "id": "sc-check-1",
                             "q": "Why do messages have to jump between neurons?",
                             "options": [
-                                "Because neurons usually don’t touch—there’s a tiny gap between them",
+                                "Because neurons usually don’t touch, there’s a tiny gap between them",
                                 "Because neurons live in different parts of the body",
                                 "Because myelin blocks every neuron from meeting"
                             ],
@@ -707,32 +707,32 @@
                         {
                             "id": "sc-1",
                             "title": "The Launch Pad",
-                            "body": "The axon terminal at the very end of an axon works like a launch pad for a chemical message. The electrical spike must land here first before the next neuron can get the news."
+                            "body": "The axon terminal is the launch pad. The spike has to land here before the next neuron can get the news."
                         },
                         {
                             "id": "sc-2",
                             "title": "The Gap",
-                            "body": "A synapse has three parts: the sending axon terminal, a tiny space called the synaptic gap, and the receiving dendrite on the next neuron. Because neurons usually don’t touch, every message has to cross that gap."
+                            "body": "A synapse has a sending terminal, a tiny gap, and a receiving dendrite. Messages have to cross that gap."
                         },
                         {
                             "id": "sc-3",
                             "title": "Release",
-                            "body": "When the spike arrives, calcium ions enter and tell tiny packets called vesicles to release neurotransmitters into the gap. They float across and click into matching receptors on the next neuron, then get recycled, broken down, or drift away."
+                            "body": "When the spike arrives, vesicles release neurotransmitters into the gap. They click into matching receptors on the next neuron."
                         },
                         {
                             "id": "sc-4",
                             "title": "Different Messengers",
-                            "body": "Glutamate is the brain’s main \"go\" messenger, while GABA is the main \"pause\" messenger. Others—dopamine, serotonin, norepinephrine, and acetylcholine—tune mood, sleep, focus, and memory. Serotonin does a lot more than act like a simple \"happy chemical.\""
+                            "body": "Glutamate is the main go messenger. GABA is the main pause messenger. Other messengers help tune mood, sleep, focus, and memory."
                         },
                         {
                             "id": "sc-5",
                             "title": "The Cell’s Energy",
-                            "body": "ATP is the energy molecule cells spend to do their jobs. Neurons burn tons of ATP to reset ions after each spike and release neurotransmitters. Without enough ATP, messages weaken—and no snack or drink can magically refill it or cure brain disease."
+                            "body": "ATP is the energy cells spend to work. Neurons use a lot of it. No snack can cure brain disease."
                         },
                         {
                             "id": "sc-6",
                             "title": "Lost Jumps",
-                            "body": "In Alzheimer’s, synapses are gradually lost over time, so fewer chemical jumps succeed. That synapse loss tracks closely with changes in memory and thinking. (In our art, the bubbles represent natural chemical messengers—not medicine.)"
+                            "body": "In Alzheimer’s, synapses are lost over time, so fewer chemical jumps succeed. The bubbles in the art stand for natural messengers, not medicine."
                         }
                     ],
                     "quiz": [
@@ -778,27 +778,27 @@
                         {
                             "id": "sc-2",
                             "title": "The Gap",
-                            "body": "Every synapse includes three core parts: the sending axon terminal, the microscopic space called the synaptic gap (or synaptic cleft), and the receiving dendrite on the next neuron. Because most neurons don’t physically touch, signals can’t simply wire straight across—they have to bridge that gap chemically."
+                            "body": "Every synapse includes three core parts: the sending axon terminal, the microscopic space called the synaptic gap (or synaptic cleft), and the receiving dendrite on the next neuron. Because most neurons don’t physically touch, signals can’t simply wire straight across, they have to bridge that gap chemically."
                         },
                         {
                             "id": "sc-3",
                             "title": "Release",
-                            "body": "When the electrical spike hits the terminal, calcium ions flow in and cue tiny packets called vesicles to release neurotransmitters into the synaptic cleft. Those molecules drift across and bind to receptors—specialized proteins on the next neuron shaped to catch specific messengers. Once the signal lands, neurotransmitters are cleared by recycling, breakdown, or drifting away."
+                            "body": "When the electrical spike hits the terminal, calcium ions flow in and cue tiny packets called vesicles to release neurotransmitters into the synaptic cleft. Those molecules drift across and bind to receptors, specialized proteins on the next neuron shaped to catch specific messengers. Once the signal lands, neurotransmitters are cleared by recycling, breakdown, or drifting away."
                         },
                         {
                             "id": "sc-4",
                             "title": "Different Messengers",
-                            "body": "Glutamate serves as the brain’s primary \"go\" messenger, making the next neuron more likely to fire, while GABA is the main \"pause\" messenger. Dopamine, serotonin, norepinephrine, and acetylcholine fine-tune attention, mood, movement, and memory across distinct circuits. Serotonin, for instance, helps regulate mood, sleep, and impulse control—far more nuanced than a simple \"happy chemical.\""
+                            "body": "Glutamate serves as the brain’s primary \"go\" messenger, making the next neuron more likely to fire, while GABA is the main \"pause\" messenger. Dopamine, serotonin, norepinephrine, and acetylcholine fine-tune attention, mood, movement, and memory across distinct circuits. Serotonin, for instance, helps regulate mood, sleep, and impulse control, far more nuanced than a simple \"happy chemical.\""
                         },
                         {
                             "id": "sc-5",
                             "title": "The Cell’s Energy",
-                            "body": "ATP (adenosine triphosphate) is the energy currency cells spend to run their machinery. Neurons burn through huge amounts of ATP resetting ions after every spike and releasing neurotransmitters into the gap. When a neuron can’t generate enough ATP, its signaling weakens—and no snack or drink can magically refill this system or cure a brain disease."
+                            "body": "ATP (adenosine triphosphate) is the energy currency cells spend to run their machinery. Neurons burn through huge amounts of ATP resetting ions after every spike and releasing neurotransmitters into the gap. When a neuron can’t generate enough ATP, its signaling weakens, and no snack or drink can magically refill this system or cure a brain disease."
                         },
                         {
                             "id": "sc-6",
                             "title": "Lost Jumps",
-                            "body": "In Alzheimer’s, synapses break down and disappear gradually over time, leaving fewer places for chemical jumps to succeed. Scientists have found that this synapse loss tracks closely with changes in memory and thinking. (In our artwork, the floating bubbles stand for natural neurotransmitters—not medicine.)"
+                            "body": "In Alzheimer’s, synapses break down and disappear gradually over time, leaving fewer places for chemical jumps to succeed. Scientists have found that this synapse loss tracks closely with changes in memory and thinking. (In our artwork, the floating bubbles stand for natural neurotransmitters, not medicine.)"
                         }
                     ],
                     "quiz": [
@@ -839,39 +839,39 @@
         {
             "id": "emotion",
             "kicker": "Stop 5",
-            "name": "Emotion-Land — Alarm, Body, and Inner Feelings",
+            "name": "Emotion-Land: Alarm, Body, and Inner Feelings",
             "levels": {
                 "junior": {
                     "slides": [
                         {
                             "id": "em-1",
                             "title": "The Alarm",
-                            "body": "The amygdala is your brain’s alarm system. It watches for danger or big moments and can make your heart beat fast, working with other brain parts to build feelings."
+                            "body": "The amygdala is your brain’s alarm system. It watches for danger and can make your heart beat fast."
                         },
                         {
                             "id": "em-2",
                             "title": "Tags on Memories",
-                            "body": "Your alarm system teams up with your memory center to tag big moments with feelings. That’s why exciting, joyful, or scary days are easier to remember."
+                            "body": "The alarm system teams up with the hippocampus to tag big moments with feelings."
                         },
                         {
                             "id": "em-3",
                             "title": "Body Settings",
-                            "body": "The hypothalamus keeps track of everyday body needs like hunger, thirst, warmth, and sleep. When the alarm rings loudly, it can send stress signals through your blood."
+                            "body": "The hypothalamus tracks hunger, thirst, warmth, and sleep."
                         },
                         {
                             "id": "em-4",
                             "title": "Feelings Inside Your Body",
-                            "body": "Deep on the side of your brain, the insula notices clues inside your body—like a racing heart or tight tummy—and helps you sense when someone else feels uneasy."
+                            "body": "The insula notices clues inside your body, like a racing heart, and helps you sense how someone else feels."
                         },
                         {
                             "id": "em-5",
                             "title": "Choosing What to Do",
-                            "body": "Your prefrontal cortex listens to the alarm and helps you pause to pick a safe next step. Pausing feels harder for kids because that part is still growing!"
+                            "body": "The prefrontal cortex listens to the alarm and helps you pause to pick a safe next step."
                         },
                         {
                             "id": "em-6",
                             "title": "Feelings When Memory Changes",
-                            "body": "With Alzheimer’s, big feelings can pop up fast. Even if someone can’t explain why, their feeling is real—use a calm voice, move gently, and ask before hugging."
+                            "body": "With Alzheimer’s, big feelings can pop up fast. Use a calm voice, move gently, and ask before hugging."
                         }
                     ],
                     "quiz": [
@@ -912,32 +912,32 @@
                         {
                             "id": "em-1",
                             "title": "The Alarm",
-                            "body": "The amygdala is the brain’s alarm system, flagging anything dangerous or important. It can trigger fast body reactions like a racing heart using norepinephrine, while glands above your kidneys release adrenaline. Many brain parts build fear together—it’s not one \"fear center.\""
+                            "body": "The amygdala is the brain’s alarm system. It can trigger a racing heart. Many brain parts build fear together."
                         },
                         {
                             "id": "em-2",
                             "title": "Tags on Memories",
-                            "body": "Working beside the hippocampus, the amygdala tags memories with emotion. That’s why a big, intense moment often sticks better later on. And it isn’t just fear—joyful, exciting, and peaceful moments get tagged too."
+                            "body": "The amygdala works with the hippocampus to tag memories with feeling, including joyful ones."
                         },
                         {
                             "id": "em-3",
                             "title": "Body Settings",
-                            "body": "The hypothalamus manages basic body settings like hunger, thirst, temperature, and sleep. When the amygdala sounds a loud alarm, the hypothalamus cues the pituitary gland to send hormones through your blood, raising stress hormones like cortisol."
+                            "body": "The hypothalamus manages hunger, thirst, temperature, and sleep. When the amygdala sounds a loud alarm, the hypothalamus cues the pituitary gland. The pituitary releases ACTH, and ACTH tells the adrenal glands to release cortisol."
                         },
                         {
                             "id": "em-4",
                             "title": "Feelings From Inside the Body",
-                            "body": "Folded deep inside the side of your brain, the insula tracks what’s happening inside your body—a sense called interoception. It notices a pounding heart, a tight stomach, or a gross taste, helps create feelings like disgust, and helps you tell when someone else is uncomfortable."
+                            "body": "The insula tracks what’s happening inside your body, like a pounding heart, and helps you notice when someone else is uncomfortable."
                         },
                         {
                             "id": "em-5",
                             "title": "Choosing What to Do",
-                            "body": "While many areas build a feeling, the prefrontal cortex listens to the alarm and helps you pause to decide what to do next. Because it keeps growing into early adulthood, pausing can feel harder when you’re young—that’s normal, and your feelings are still real."
+                            "body": "The prefrontal cortex listens to the alarm and helps you pause. Pausing can feel harder when you’re young because that area is still growing."
                         },
                         {
                             "id": "em-6",
                             "title": "Feelings When Memory Changes",
-                            "body": "Alzheimer’s can make emotions surface suddenly or strongly. Even if someone can’t explain why they’re upset, the feeling is real. A calm voice and echoing a few of their words helps—and because loud noises or sudden hugs can startle them, always ask first."
+                            "body": "Alzheimer’s can make feelings rise fast. Use a calm voice, and ask before a hug."
                         }
                     ],
                     "quiz": [
@@ -978,32 +978,32 @@
                         {
                             "id": "em-1",
                             "title": "The Alarm",
-                            "body": "The amygdala acts as the brain’s alarm system, flagging anything potentially dangerous or important. It can spark rapid body responses—like a racing pulse—via norepinephrine in the brain, while the adrenal glands above your kidneys release adrenaline (epinephrine) into the blood. Even so, the amygdala isn’t a single \"fear center\"; the feeling of fear is built by many regions working together."
+                            "body": "The amygdala acts as the brain’s alarm system, flagging anything potentially dangerous or important. It can spark rapid body responses, like a racing pulse, via norepinephrine in the brain, while the adrenal glands above your kidneys release adrenaline (epinephrine) into the blood. Even so, the amygdala isn’t a single \"fear center\"; the feeling of fear is built by many regions working together."
                         },
                         {
                             "id": "em-2",
                             "title": "Tags on Memories",
-                            "body": "Teaming up with the hippocampus, the amygdala tags experiences with emotional weight. That emotional tag is why an intense moment is often much easier to recall later than an ordinary Tuesday. Emotion goes far beyond fear—joyful, thrilling, and deeply peaceful moments get tagged the same way."
+                            "body": "Teaming up with the hippocampus, the amygdala tags experiences with emotional weight. That emotional tag is why an intense moment is often much easier to recall later than an ordinary Tuesday. Emotion goes far beyond fear, joyful, thrilling, and deeply peaceful moments get tagged the same way."
                         },
                         {
                             "id": "em-3",
                             "title": "Body Settings",
-                            "body": "The hypothalamus regulates baseline body settings including hunger, thirst, temperature, and sleep. When the amygdala triggers a strong alarm, the hypothalamus signals the pituitary gland to release hormones—chemical messages carried through the bloodstream—raising stress hormones such as cortisol to prepare your body to respond."
+                            "body": "The hypothalamus regulates baseline body settings including hunger, thirst, temperature, and sleep. When the amygdala triggers a strong alarm, the hypothalamus signals the pituitary gland. The pituitary releases ACTH, which tells the adrenal glands to release cortisol so your body can respond."
                         },
                         {
                             "id": "em-4",
                             "title": "Feelings From Inside the Body",
-                            "body": "Tucked deep inside the side of the brain, the insula tracks internal body states—a sense known as interoception. It registers cues like a pounding heart, a knotted stomach, or a bitter taste, helping shape feelings such as disgust. It also supports empathy by helping you pick up on when someone else is uncomfortable."
+                            "body": "Tucked deep inside the side of the brain, the insula tracks internal body states, a sense known as interoception. It registers cues like a pounding heart, a knotted stomach, or a bitter taste, helping shape feelings such as disgust. It also supports empathy by helping you pick up on when someone else is uncomfortable."
                         },
                         {
                             "id": "em-5",
                             "title": "Choosing What to Do",
-                            "body": "While multiple networks generate an emotion, the prefrontal cortex listens to the alarm and gives you space to choose your next move—get help, step back, or keep going. Because the prefrontal cortex continues maturing into early adulthood, hitting that pause button can feel harder when you’re younger. That’s normal brain development, and your feelings are still completely real."
+                            "body": "While multiple networks generate an emotion, the prefrontal cortex listens to the alarm and gives you space to choose your next move, get help, step back, or keep going. Because the prefrontal cortex continues maturing into early adulthood, hitting that pause button can feel harder when you’re younger. That’s normal brain development, and your feelings are still completely real."
                         },
                         {
                             "id": "em-6",
                             "title": "Feelings When Memory Changes",
-                            "body": "Alzheimer’s can cause emotions to rise more suddenly or intensely, even when a person can’t put into words why they feel upset. The feeling itself is real. Speaking calmly and echoing back a few of their words shows they’ve been heard—and because loud noises or sudden hugs can startle someone living with brain change, always ask first and move gently."
+                            "body": "Alzheimer’s can cause emotions to rise more suddenly or intensely, even when a person can’t put into words why they feel upset. The feeling itself is real. Speaking calmly and echoing back a few of their words shows they’ve been heard, and because loud noises or sudden hugs can startle someone living with brain change, always ask first and move gently."
                         }
                     ],
                     "quiz": [
@@ -1044,44 +1044,44 @@
         {
             "id": "library",
             "kicker": "Stop 6",
-            "name": "Data Library — Hippocampus",
+            "name": "Data Library: Hippocampus",
             "levels": {
                 "junior": {
                     "slides": [
                         {
                             "id": "lib-1",
                             "title": "New Memories",
-                            "body": "Deep on both sides of your brain sit two memory helpers called hippocampi. They help you save brand-new memories, like what happened today and places you visited."
+                            "body": "You have two hippocampi, one on each side. They help make and store new memories of events and places."
                         },
                         {
                             "id": "lib-2",
                             "title": "Saving and Settling",
-                            "body": "First your brain saves a new moment, then sleep helps lock it in. Over time, older stories settle into the outer brain, so very old memories can sometimes stay clear."
+                            "body": "First the brain saves a new moment. Sleep helps lock it in. Older stories can settle into the outer brain."
                         },
                         {
                             "id": "lib-3",
                             "title": "The Map",
-                            "body": "Special map cells inside your hippocampus light up when you’re in a certain spot. Neighbor cells track distance and direction so you know where you are."
+                            "body": "Map cells in the hippocampus help you know where you are."
                         },
                         {
                             "id": "lib-4",
                             "title": "Stronger Connections",
-                            "body": "Memories stick better when neuron connections grow stronger from firing together again and again. Helper chemicals also flag new moments as worth saving."
+                            "body": "Memories stick better when connections between neurons grow stronger."
                         },
                         {
                             "id": "lib-5",
                             "title": "Memory Partners",
-                            "body": "Your hippocampus works with a whole team. The planning area pulls up memories, the alarm system adds feelings, and the outer brain stores facts you learned long ago."
+                            "body": "The hippocampus works with a team. The planning area, the alarm system, and the outer brain all help."
                         },
                         {
                             "id": "lib-6",
                             "title": "Cleanup Crew",
-                            "body": "Tiny cleanup units inside cells break down old proteins, while helper cells called microglia sweep outside. In Alzheimer’s, damaged proteins pile up faster than cleanup can clear them."
+                            "body": "Cleanup crews break down old proteins. In Alzheimer’s, damaged proteins pile up faster than cleanup can clear them."
                         },
                         {
                             "id": "lib-7",
                             "title": "What Slips First",
-                            "body": "Alzheimer’s often hits this memory spot early, so brand-new memories slip first. Quizzing harder can’t fix the save, but old photos and favorite songs bring real comfort."
+                            "body": "Alzheimer’s often hits this memory spot early, so new memories slip first. Old photos and songs can still bring comfort."
                         }
                     ],
                     "quiz": [
@@ -1122,37 +1122,37 @@
                         {
                             "id": "lib-1",
                             "title": "New Memories",
-                            "body": "You have two hippocampi—one on each side, tucked deep inside your temporal lobes. The hippocampus helps make and store new memories, especially for everyday events (like what happened today) and the places you go."
+                            "body": "You have two hippocampi, one on each side. The hippocampus helps make and store new memories of events and places."
                         },
                         {
                             "id": "lib-2",
                             "title": "Saving and Settling",
-                            "body": "Encoding turns a new moment into a memory, and consolidation locks it in—with sleep doing big work here. Over time, older memories lean more on the outer cortex, which is why an old story can sometimes stay clear even when new ones don’t stick."
+                            "body": "Encoding turns a moment into a memory. Sleep helps lock it in. Older memories lean more on the outer cortex."
                         },
                         {
                             "id": "lib-3",
                             "title": "The Map",
-                            "body": "Inside the hippocampus, place cells light up when you’re in a specific spot to help map your world. Right next door sits the entorhinal cortex, a gateway filled with grid cells that fire in a repeating pattern to track distance and direction."
+                            "body": "Place cells in the hippocampus help map where you are. Grid cells next door track distance and direction."
                         },
                         {
                             "id": "lib-4",
                             "title": "How a Connection Gets Stronger",
-                            "body": "Memories stick when synapses grow stronger. Through long-term potentiation, a synapse fires harder after neurons team up repeatedly, powered mostly by glutamate. Meanwhile, acetylcholine helps the hippocampus flag something as new and worth saving."
+                            "body": "Memories stick when synapses grow stronger. Acetylcholine helps flag something as new and worth saving."
                         },
                         {
                             "id": "lib-5",
                             "title": "Partners",
-                            "body": "The hippocampus is part of a memory team. The prefrontal cortex pulls up memories when you make a plan, the amygdala tags them with emotion, and the outer cortex holds much of what you learned long ago, including word meanings."
+                            "body": "The hippocampus works with a team. The prefrontal cortex, amygdala, and outer cortex all help with memory."
                         },
                         {
                             "id": "lib-6",
                             "title": "Cleanup Inside the Cell",
-                            "body": "Inside each neuron, the proteasome works like a tiny disposal unit breaking down unneeded proteins. Outside neurons, immune cells called microglia sweep away debris. In Alzheimer’s, damaged proteins like tangles pile up faster than these cleanup crews can clear them."
+                            "body": "Inside a neuron, the proteasome breaks down unneeded proteins. Microglia sweep debris outside. In Alzheimer’s, damaged proteins pile up faster than cleanup can clear them."
                         },
                         {
                             "id": "lib-7",
                             "title": "What Slips First",
-                            "body": "Alzheimer’s often reaches the entorhinal cortex and hippocampus early, so brand-new memories usually slip first. The person is still trying—quizzing them harder can’t fix the save. Old photos and familiar songs bring comfort, even though they aren’t a cure."
+                            "body": "Alzheimer’s often reaches the hippocampus early, so new memories slip first. Quizzing harder can’t fix the save. Photos and songs can bring comfort."
                         }
                     ],
                     "quiz": [
@@ -1193,17 +1193,17 @@
                         {
                             "id": "lib-1",
                             "title": "New Memories",
-                            "body": "You have two hippocampi—one in each hemisphere, tucked deep within the temporal lobes. The hippocampus helps form and store new memories, especially for daily events (what happened today) and spatial locations. Without it working smoothly, new experiences struggle to save."
+                            "body": "You have two hippocampi, one in each hemisphere, tucked deep within the temporal lobes. The hippocampus helps form and store new memories, especially for daily events (what happened today) and spatial locations. Without it working smoothly, new experiences struggle to save."
                         },
                         {
                             "id": "lib-2",
                             "title": "Saving and Settling",
-                            "body": "Encoding converts a fresh experience into a storable memory, and consolidation stabilizes it so it lasts—a step where sleep plays a major role. Over time, many older memories rely more heavily on the outer cortex. That’s why a decades-old story can stay clear while today’s news won’t stick, though some old memories fade too and researchers are still studying the hippocampus’s ongoing role."
+                            "body": "Encoding converts a fresh experience into a storable memory, and consolidation stabilizes it so it lasts, a step where sleep plays a major role. Over time, many older memories rely more heavily on the outer cortex. That’s why a decades-old story can stay clear while today’s news won’t stick, though some old memories fade too and researchers are still studying the hippocampus’s ongoing role."
                         },
                         {
                             "id": "lib-3",
                             "title": "The Map",
-                            "body": "Inside the hippocampus, specialized neurons called place cells fire when you’re in a specific location, helping your brain build an internal map. Right next door sits the entorhinal cortex—a gateway into the hippocampus packed with grid cells that fire in repeating patterns to track distance and direction."
+                            "body": "Inside the hippocampus, specialized neurons called place cells fire when you’re in a specific location, helping your brain build an internal map. Right next door sits the entorhinal cortex, a gateway into the hippocampus packed with grid cells that fire in repeating patterns to track distance and direction."
                         },
                         {
                             "id": "lib-4",
@@ -1223,7 +1223,7 @@
                         {
                             "id": "lib-7",
                             "title": "What Slips First",
-                            "body": "Because Alzheimer’s often affects the entorhinal cortex and hippocampus early, brand-new memories are usually the first to slip. The person is still trying—quizzing them harder can’t repair the memory save. Familiar songs and old photos can bring genuine comfort, though they aren’t a cure."
+                            "body": "Because Alzheimer’s often affects the entorhinal cortex and hippocampus early, brand-new memories are usually the first to slip. The person is still trying, quizzing them harder can’t repair the memory save. Familiar songs and old photos can bring genuine comfort, though they aren’t a cure."
                         }
                     ],
                     "quiz": [
@@ -1264,39 +1264,39 @@
         {
             "id": "ending",
             "kicker": "Stop 7",
-            "name": "Back at Brain HQ — Alzheimer’s, and What Care Can Still Do",
+            "name": "Back at Brain HQ: Alzheimer’s, and What Care Can Still Do",
             "levels": {
                 "junior": {
                     "slides": [
                         {
                             "id": "end-1",
                             "title": "Plaques Between Cells",
-                            "body": "In Alzheimer’s, sticky clumps called amyloid plaques build up between neurons. They can get in the way of how brain cells pass messages."
+                            "body": "Sticky clumps called amyloid plaques build up between neurons and can get in the way of messages."
                         },
                         {
                             "id": "end-2",
                             "title": "Tangles Inside Cells",
-                            "body": "Inside neurons, tau proteins can twist into tangles and block supply tracks. A song or a photo is kind, but it can’t make tangles disappear."
+                            "body": "Inside neurons, tau can twist into tangles. A song or photo is kind, but it can’t make tangles disappear."
                         },
                         {
                             "id": "end-3",
                             "title": "Fewer Connections",
-                            "body": "As connections between neurons are lost, messages have fewer places to jump. Starting in memory spots, these changes can later reach word and planning areas."
+                            "body": "When connections are lost, messages have fewer places to jump."
                         },
                         {
                             "id": "end-4",
                             "title": "A Weaker Memory Helper",
-                            "body": "Cells that send an important memory helper called acetylcholine get hurt in Alzheimer’s. Some medicines ease symptoms for a while, though none is a cure."
+                            "body": "Some cells that send a memory helper called acetylcholine get hurt. Some medicines ease symptoms for a while. None is a cure."
                         },
                         {
                             "id": "end-5",
                             "title": "What Can Still Visit",
-                            "body": "Some older memories settled into the outer brain can still stick around. A favorite song or photo might invite one back—and stay kind whether it visits or not."
+                            "body": "Some older memories can still stick around. A song or photo might invite one back. Stay kind either way."
                         },
                         {
                             "id": "end-6",
                             "title": "The Person Is Still There",
-                            "body": "No button, song, or harder quiz can fix Alzheimer’s. The mission that stays is care—and the person you love is still right there."
+                            "body": "No button, song, or harder quiz can fix Alzheimer’s. The mission that stays is care. The person you love is still there."
                         }
                     ],
                     "quiz": [
@@ -1326,7 +1326,7 @@
                             "options": [
                                 "Giving harder quizzes every day",
                                 "Rushing the person to answer faster",
-                                "Care—because the person you love is still there"
+                                "Care, because the person you love is still there"
                             ],
                             "answer": 2
                         }
@@ -1337,32 +1337,32 @@
                         {
                             "id": "end-1",
                             "title": "Plaques Between Cells",
-                            "body": "Amyloid plaques are clumps of beta-amyloid protein that build up between neurons. They’re one of the two main hallmarks of Alzheimer’s and can get in the way of synapses, though scientists are still studying every way they harm cells."
+                            "body": "Amyloid plaques build up between neurons. They are one main hallmark of Alzheimer’s."
                         },
                         {
                             "id": "end-2",
                             "title": "Tangles Inside Cells",
-                            "body": "Tau tangles are twisted tau proteins inside neurons—the second main hallmark of Alzheimer’s. Because healthy tau steadies a cell’s inner tracks, tangles make moving supplies tough. A song or photo brings comfort, but it can’t make tangles disappear."
+                            "body": "Tau tangles form inside neurons. They make it hard to move supplies. A song or photo can’t make tangles disappear."
                         },
                         {
                             "id": "end-3",
                             "title": "Fewer Connections",
-                            "body": "As synapse loss shrinks the connections between neurons, messages have fewer places to jump, and cells can eventually die. Starting in the entorhinal cortex and hippocampus, Alzheimer’s can later reach cortex areas used for language, reasoning, and decisions."
+                            "body": "When synapses are lost, messages have fewer places to jump. Alzheimer’s can later reach language and planning areas."
                         },
                         {
                             "id": "end-4",
                             "title": "A Weaker Memory Messenger",
-                            "body": "In Alzheimer’s, some cells that release acetylcholine get damaged, weakening that focus-and-memory signal. Some medicines support acetylcholine to ease symptoms for a while, and newer ones target amyloid plaques. None is a cure—and this tour is for learning, not medical advice."
+                            "body": "Some acetylcholine cells get damaged. Some medicines ease symptoms for a while. None is a cure. This tour is for learning, not medical advice."
                         },
                         {
                             "id": "end-5",
                             "title": "What Can Still Visit",
-                            "body": "Because older memories settled into the cortex over time, some can stick around even after saving new ones gets hard (though some old ones fade too). A favorite song, photo, or familiar joke can invite an old memory back—stay kind either way."
+                            "body": "Some older memories can stick around. A song or photo might invite one back. Stay kind either way."
                         },
                         {
                             "id": "end-6",
                             "title": "The Person Is Still There",
-                            "body": "Alzheimer’s can’t be fixed by a button, a song, or a harder quiz. What matters most is how we show up for someone living with brain change. The mission that remains is care—and the person you love is still there."
+                            "body": "Alzheimer’s can’t be fixed by a button, a song, or a harder quiz. The mission that remains is care. The person you love is still there."
                         }
                     ],
                     "quiz": [
@@ -1408,7 +1408,7 @@
                         {
                             "id": "end-2",
                             "title": "Tangles Inside Cells",
-                            "body": "Tau tangles—twisted strands of tau protein inside neurons—are the second main hallmark of Alzheimer’s. Because healthy tau stabilizes a neuron’s internal transport tracks, tangles make it hard for the cell to move vital supplies. While a favorite song or photo can bring warmth, it can’t make tangles disappear."
+                            "body": "Tau tangles, twisted strands of tau protein inside neurons, are the second main hallmark of Alzheimer’s. Because healthy tau stabilizes a neuron’s internal transport tracks, tangles make it hard for the cell to move vital supplies. While a favorite song or photo can bring warmth, it can’t make tangles disappear."
                         },
                         {
                             "id": "end-3",
@@ -1418,17 +1418,17 @@
                         {
                             "id": "end-4",
                             "title": "A Weaker Memory Messenger",
-                            "body": "In Alzheimer’s, some of the cells that release acetylcholine are damaged, weakening an important attention-and-memory signal. Certain medicines support acetylcholine to ease symptoms for a time, and newer treatments target amyloid plaques. None of them is a cure, and this tour is for learning—not medical advice."
+                            "body": "In Alzheimer’s, some of the cells that release acetylcholine are damaged, weakening an important attention-and-memory signal. Certain medicines support acetylcholine to ease symptoms for a time, and newer treatments target amyloid plaques. None of them is a cure, and this tour is for learning, not medical advice."
                         },
                         {
                             "id": "end-5",
                             "title": "What Can Still Visit",
-                            "body": "Because many older memories settled into the outer cortex over time, some can remain accessible even after encoding new memories becomes difficult—though some older memories fade too. A familiar song, photo, or family joke can sometimes invite an old memory back. Sometimes it visits, and sometimes it doesn’t; stay kind either way."
+                            "body": "Because many older memories settled into the outer cortex over time, some can remain accessible even after encoding new memories becomes difficult, though some older memories fade too. A familiar song, photo, or family joke can sometimes invite an old memory back. Sometimes it visits, and sometimes it doesn’t; stay kind either way."
                         },
                         {
                             "id": "end-6",
                             "title": "The Person Is Still There",
-                            "body": "Alzheimer’s can’t be reversed by a button, a playlist, or a harder quiz. Even when memories and words shift, the person living through those changes still deserves patience, dignity, and warmth. The mission that remains is care—and the person you love is still there."
+                            "body": "Alzheimer’s can’t be reversed by a button, a playlist, or a harder quiz. Even when memories and words shift, the person living through those changes still deserves patience, dignity, and warmth. The mission that remains is care, and the person you love is still there."
                         }
                     ],
                     "quiz": [
@@ -1446,7 +1446,7 @@
                             "id": "end-check-2",
                             "q": "How do current Alzheimer’s treatments work?",
                             "options": [
-                                "Some support acetylcholine to ease symptoms for a while, and newer ones target amyloid plaques—none is a cure",
+                                "Some support acetylcholine to ease symptoms for a while, and newer ones target amyloid plaques, none is a cure",
                                 "They replace damaged myelin wraps around every axon",
                                 "They permanently cure the disease by dissolving tau tangles"
                             ],
@@ -1470,23 +1470,23 @@
 };
 
     const PIN_COORDS = {
-        hq: [[16, 50], [36, 58], [14, 20], [74, 32], [78, 58], [22, 78]],
-        express: [[48, 48], [16, 62], [40, 28], [72, 28], [85, 52], [36, 84]],
-        warehouse: [[22, 60], [40, 64], [70, 30], [78, 48], [22, 90]],
-        scooter: [[30, 42], [44, 40], [38, 62], [18, 68], [74, 36], [60, 74]],
-        emotion: [[62, 22], [36, 60], [18, 52], [76, 38], [62, 70], [15, 82]],
-        library: [[30, 58], [64, 28], [58, 42], [18, 26], [42, 78], [78, 68], [86, 84]],
-        ending: [[22, 50], [40, 56], [32, 74], [64, 38], [60, 18], [82, 74]]
+        hq: [[46, 30], [70, 38], [28, 48], [22, 78], [12, 42], [86, 72]],
+        express: [[78, 32], [20, 34], [42, 52], [86, 44], [84, 62], [50, 86]],
+        warehouse: [[22, 38], [30, 76], [58, 34], [78, 42], [34, 86]],
+        scooter: [[32, 44], [52, 50], [22, 34], [80, 36], [68, 74], [84, 44]],
+        emotion: [[64, 30], [32, 36], [14, 42], [40, 62], [16, 78], [84, 68]],
+        library: [[30, 62], [18, 36], [54, 44], [28, 30], [32, 78], [78, 64], [72, 76]],
+        ending: [[16, 48], [42, 32], [58, 32], [80, 32], [58, 52], [86, 72]]
     };
 
     const REGION_META = [
-        { id: "hq", kicker: "Stop 1", name: "Brain HQ — Prefrontal Cortex" },
-        { id: "express", kicker: "Stop 2", name: "Synaptic Express — The Electrical Message" },
-        { id: "warehouse", kicker: "Stop 3", name: "Word Warehouse — Language Areas" },
-        { id: "scooter", kicker: "Stop 4", name: "Signal Scooter — The Chemical Jump" },
-        { id: "emotion", kicker: "Stop 5", name: "Emotion-Land — Alarm, Body, and Inner Feelings" },
-        { id: "library", kicker: "Stop 6", name: "Data Library — Hippocampus" },
-        { id: "ending", kicker: "Stop 7", name: "Back at Brain HQ — Alzheimer’s, and What Care Can Still Do" }
+        { id: "hq", kicker: "Stop 1", name: "Brain HQ: Prefrontal Cortex" },
+        { id: "express", kicker: "Stop 2", name: "Synaptic Express: The Electrical Message" },
+        { id: "warehouse", kicker: "Stop 3", name: "Word Warehouse: Language Areas" },
+        { id: "scooter", kicker: "Stop 4", name: "The Chemical Jump" },
+        { id: "emotion", kicker: "Stop 5", name: "Emotion-Land: Alarm, Body, and Inner Feelings" },
+        { id: "library", kicker: "Stop 6", name: "Data Library: Hippocampus" },
+        { id: "ending", kicker: "Stop 7", name: "Back at Brain HQ: Alzheimer’s, and What Care Can Still Do" }
     ];
 
     const REGIONS = REGION_META.map(function (meta) {
@@ -1546,7 +1546,7 @@
         hq: "Painted Brain HQ station with screens and tangled vines",
         express: "Painted train on a wrapped rail, with sparks",
         warehouse: "Painted word warehouse with glowing word orbs",
-        scooter: "Painted scooter jumping a gap beside bubbles",
+        scooter: "Painted chemical jump with a ramp, bubbles, and receptors",
         emotion: "Painted park with a marquee, rides, and an alarm glow",
         library: "Painted library covered in vines, with shelves and a screen",
         ending: "Painted Brain HQ glowing gold, with memory screens and vines that remain"
@@ -1564,36 +1564,17 @@
 
     /* Feet sit on the open floor. Pin coordinates stay on the character. */
     const CAST = {
-        hq: [
-            { who: "boss", x: 20, y: 62, h: 33 },
-            { who: "hm", x: 38, y: 64, h: 34, delay: "0.4s" }
-        ],
+        hq: [],
         express: [
-            { who: "hm", x: 40, y: 52, h: 27 },
-            { train: true, x: 46, y: 58.5, w: 42 }
+            { train: true, x: 46, y: 78, w: 42 }
         ],
-        warehouse: [
-            { who: "manager", x: 22, y: 64, h: 34 },
-            { who: "hm", x: 40, y: 68, h: 34, delay: "0.45s" }
-        ],
+        warehouse: [],
         scooter: [
-            { who: "scooter", x: 42, y: 66, h: 28, anchor: "-94%", hover: true },
-            { who: "manager", x: 40, y: 57, h: 20, anchor: "-90%" },
-            { who: "hm", x: 33, y: 56, h: 18, anchor: "-90%", delay: "0.25s" }
+            { train: true, x: 28, y: 58, w: 34 }
         ],
-        emotion: [
-            { who: "manager", x: 18, y: 66, h: 32 },
-            { who: "hm", x: 36, y: 78, h: 34, delay: "0.35s" }
-        ],
-        library: [
-            { who: "hm", x: 17, y: 72, h: 32 },
-            { who: "librarian", x: 30, y: 68, h: 34, delay: "0.4s" }
-        ],
-        ending: [
-            { who: "boss", x: 22, y: 74, h: 34 },
-            { who: "drive", x: 32, y: 78, h: 13, anchor: "-50%" },
-            { who: "hm", x: 42, y: 74, h: 32, delay: "0.4s" }
-        ]
+        emotion: [],
+        library: [],
+        ending: []
     };
 
     let loops = [];
@@ -1710,10 +1691,15 @@
         return REGIONS.findIndex(function (item) { return item.id === id; });
     }
 
+    function quizDone(item) {
+        return item.quiz.every(function (q) { return has(quizKey(q)); });
+    }
+
     function unlocked(item) {
         const index = indexOf(item.id);
         if (index <= 0) return true;
-        return foundAll(REGIONS[index - 1]);
+        const prev = REGIONS[index - 1];
+        return foundAll(prev) && quizDone(prev);
     }
 
     function say(text) {
@@ -1792,7 +1778,7 @@
             meta.className = "meta";
             meta.textContent = open
                 ? (foundCount(item) + "/" + item.hotspots.length + " cards")
-                : "Locked until the cards before this stop are read";
+                : "Locked until the cards and Check before this stop are done";
             text.appendChild(title);
             text.appendChild(meta);
             btn.appendChild(thumb);
@@ -2070,17 +2056,23 @@
     function updateActions() {
         if (!region) return;
         const ready = foundAll(region);
+        const checked = quizDone(region);
         const quizBtn = document.getElementById("quiz-btn");
         quizBtn.disabled = !ready;
         quizBtn.textContent = ready ? "Check" : "Check locked";
         const nextBtn = document.getElementById("next-btn");
+        const hint = document.getElementById("board-hint");
         const index = indexOf(region.id);
         if (index >= REGIONS.length - 1) {
             nextBtn.textContent = "Mission report";
-            nextBtn.disabled = riding || !region.quiz.every(function (q) { return has(quizKey(q)); });
+            nextBtn.disabled = riding || !checked;
         } else {
-            nextBtn.textContent = "Board the express";
-            nextBtn.disabled = riding || !ready;
+            nextBtn.textContent = "Board the Express";
+            nextBtn.disabled = riding || !ready || !checked;
+        }
+        if (hint) {
+            hint.hidden = !(ready && !checked);
+            hint.textContent = "Answer the Check below to board the Express";
         }
     }
 
@@ -2171,7 +2163,7 @@
                 "se-train-rear.webp", "se-train-middle.webp", "se-train-front.webp", "se-train-headlight.webp",
                 "se-fx-screech.webp", "se-fx-puff-1.webp", "se-fx-puff-2.webp", "se-fx-puff-3.webp", "se-fx-puff-4.webp"
             ].forEach(function (file) { preload(ART + file); });
-            preload(SPRITE + "synaptic-express-scooter.webp");
+            
         }
     }
 
@@ -2280,7 +2272,7 @@
         const phone = phoneMq.matches;
         const T = phone ? 1.4 / 2.2 : 1;
         const at = function (sec) { return sec * T; };
-        const scooter = item.id === "scooter";
+        const scooter = false;
         sceneView.hidden = false;
         mapView.hidden = true;
         quizView.hidden = true;
@@ -2362,7 +2354,7 @@
             gsap.set("#scene-pins .pin", { scale: 0 });
             gsap.to(stage, {
                 opacity: 1, scale: 1, duration: 0.34 * T, ease: "power2.out",
-                onComplete: function () { gsap.set(stage, { clearProps: "opacity,transform" }); }
+                onComplete: function () { gsap.set(stage, { clearProps: "opacity, transform" }); }
             });
             gsap.to("#scene-pins .pin", {
                 scale: 1, duration: 0.32, stagger: 0.06, ease: "back.out(2)",
@@ -2431,7 +2423,7 @@
         if (!region || !foundAll(region)) return;
         document.getElementById("quiz-btn").disabled = false;
         document.getElementById("quiz-btn").textContent = "Check";
-        if (indexOf(region.id) < REGIONS.length - 1) document.getElementById("next-btn").disabled = riding;
+        updateActions();
         if (!waved[region.id] && window.gsap && !motionOff()) {
             waved[region.id] = true;
             gsap.fromTo("#scene-pins .hotspot.is-found .pin", { scale: 1 }, {
@@ -2500,14 +2492,30 @@
         next.focus();
     }
 
+    function saveTourBadge() {
+        if (P.isPreview() || !P.agentName()) return;
+        try {
+            const db = JSON.parse(localStorage.getItem("hq_users") || "{}");
+            const name = P.agentName();
+            if (db[name]) {
+                db[name].synapticExpressBadge = true;
+                localStorage.setItem("hq_users", JSON.stringify(db));
+            }
+        } catch (err) {}
+        remember("badge:synaptic-express", 0);
+    }
+
     function finish() {
         const totalQ = REGIONS.reduce(function (sum, item) { return sum + item.quiz.length; }, 0);
         document.getElementById("finish-copy").textContent =
             "You rode every stop. Cards read: " + discoveredCount() + " of " + hotspotTotal() +
             ". Checks saved: " + quizDoneCount() + " of " + totalQ +
-            ". Alzheimer’s cannot be fixed by a button, a song, or a harder quiz. The mission that remains is care—and the person you love is still there.";
+            ". Alzheimer’s cannot be fixed by a button, a song, or a harder quiz. The mission that remains is care. The person you love is still there.";
+        const badge = document.getElementById("finish-badge");
+        if (badge) badge.hidden = false;
+        saveTourBadge();
         show("finish");
-        say("Mission accomplished.");
+        say("Mission accomplished. Badge earned: I survived the Synaptic Express.");
     }
 
     document.getElementById("slide-prev").addEventListener("click", function () {
@@ -2546,7 +2554,7 @@
             if (region.quiz.every(function (q) { return has(quizKey(q)); })) finish();
             return;
         }
-        if (!foundAll(region)) return;
+        if (!foundAll(region) || !quizDone(region)) return;
         go(REGIONS[index + 1].id);
     });
     document.getElementById("finish-map").addEventListener("click", renderMap);
