@@ -131,7 +131,22 @@
             position: sticky; top: 8px; background: rgba(5, 11, 20, 0.8); border: 1px solid var(--neon-blue);
             border-radius: 16px; padding: 12px; text-align: center;
         }
-        .locker-preview .avatar-stage { width: min(100%, 260px); height: auto; aspect-ratio: 300 / 260; margin: 0 auto 8px; }
+        .locker-preview .avatar-stage { width: min(100%, 220px); height: auto; aspect-ratio: 1 / 1; margin: 0 auto 8px; }
+        .avatar-stage { aspect-ratio: 1 / 1; }
+        .beta-banner {
+            width: 100%; max-width: 920px; margin: 0 auto 16px; padding: 14px 16px;
+            background: rgba(255, 215, 0, 0.12); border: 2px solid var(--gold); border-radius: 14px;
+            color: #fff; text-align: left;
+        }
+        .beta-banner p { margin: 0 0 10px; line-height: 1.45; }
+        .beta-banner a { display: inline-flex; }
+        .rec-room-callout {
+            display: block; width: 100%; max-width: 720px; margin: 18px auto 8px; padding: 16px 18px;
+            border: 2px solid var(--gold); border-radius: 14px; text-decoration: none;
+            background: rgba(255, 215, 0, 0.08); color: #fff; text-align: left;
+        }
+        .rec-room-callout strong { display: block; color: var(--gold); font-size: 1.15rem; margin-bottom: 4px; }
+        .png-locker-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
         .gear-note { color: #cbd5e1; font-size: 0.95rem; line-height: 1.4; margin: 0 0 12px; }
         .gear-group { margin: 0 0 16px; }
         .gear-group h3 { color: var(--gold); font-size: 0.95rem; margin: 0 0 8px; letter-spacing: 1px; }
@@ -413,13 +428,16 @@
             <a href="case-alzheimers.html">HOME</a>
             <a href="the-book.html">THE BOOK</a>
             <a href="training-zone.html" class="nav-current" aria-current="page">AGENT TRAINING ZONE</a>
-            <a href="rec-room.html">HQ REC ROOM</a>
             <a href="parent-guide.html">PARENT GUIDE</a>
             <a href="educators.html">EDUCATORS</a>
-            <a href="media.html">MEDIA HUB</a>
             <a href="sponsor-portal.html" class="sponsor-link">SPONSOR PORTAL</a>
         </nav>
     </header>
+
+    <div class="beta-banner kid-font" role="status">
+        <p>Agent Training Zone is in beta testing. If you run into a bug or something looks off, please let us know.</p>
+        <a class="spy-btn spy-font" href="mailto:contactpillarproject@gmail.com?subject=Agent%20Training%20Zone%20Issue%20Report">Report an issue</a>
+    </div>
 
     <div id="game-container">
         <!-- 1. SECURE GATEWAY / LOGIN / REGISTER -->
@@ -496,6 +514,11 @@
             <div style="text-align: center;">
                 <h2 class="spy-font" style="margin-top: 30px; color: var(--neon-blue); font-size: 2rem;">TRAINING CENTER</h2>
                 <p class="kid-font" style="color: #cbd5e1; font-size: 1.1rem;">Select your mission portal, Agent.</p>
+                <a href="rec-room.html" class="rec-room-callout">
+                    <strong class="spy-font">HQ Rec Room</strong>
+                    <span class="kid-font">Open the lounge of short activities you can share with someone you love.</span>
+                </a>
+                <p class="kid-font" id="tour-badge-note" hidden style="color: var(--gold); margin: 8px 0 0;">Badge earned: I survived the Synaptic Express</p>
                 <div class="progress-board">
                     <div class="progress-stats">
                         <div class="progress-stat">
@@ -566,14 +589,35 @@
         <div id="screen-locker" class="game-panel">
             <button type="button" class="spy-btn spy-font" style="padding: 5px 15px; font-size: 0.85rem; align-self: flex-start; margin-bottom: 16px; min-height: 44px;" onclick="showScreen('screen-hub')">← BACK TO TRAINING CENTER</button>
             <h2 class="spy-font" style="color: var(--neon-blue); font-size: 2rem; margin-bottom: 8px;">EDIT YOUR LOOK</h2>
-            <p class="kid-font gear-note">Change your base look, outfit, pet, and gear any time. Locked pieces say what unlocks them. Earned XP stays counted even if you spend points on clearance. Preview visits are not saved.</p>
+            <p class="kid-font gear-note">Pick a character, a uniform, and gear. Your look stays on this device with your agent name. Preview visits are not saved.</p>
             <p id="gear-live" class="sr-only" role="status"></p>
             <div class="locker-layout">
                 <div class="locker-preview">
                     <div class="avatar-stage" id="locker-preview" aria-hidden="true"></div>
                     <p class="kid-font" id="locker-caption" style="color: #e2e8f0; margin: 0;"></p>
                 </div>
-                <div id="gear-board"></div>
+                <div id="gear-board">
+                    <div class="spy-font" style="color: var(--gold); font-size: 0.8rem; margin-bottom: 5px;">BASE:</div>
+                    <div class="png-locker-row locker-row" data-layer="base">
+                        <button type="button" class="locker-btn" data-file="boy_200x200.png" onclick="setAvatarItem('base', 'boy_200x200.png', this)">Boy</button>
+                        <button type="button" class="locker-btn" data-file="girl_200x200.png" onclick="setAvatarItem('base', 'girl_200x200.png', this)">Girl</button>
+                    </div>
+                    <div class="spy-font" style="color: var(--gold); font-size: 0.8rem; margin-bottom: 5px;">UNIFORM:</div>
+                    <div class="png-locker-row locker-row" data-layer="top">
+                        <button type="button" class="locker-btn" data-file="sweatshirt.png" onclick="setAvatarItem('top', 'sweatshirt.png', this)">Sweatshirt</button>
+                        <button type="button" class="locker-btn" data-file="jacket_200x200.png" onclick="setAvatarItem('top', 'jacket_200x200.png', this)">Jacket</button>
+                        <button type="button" class="locker-btn" data-file="labcoat_200x200.png" onclick="setAvatarItem('top', 'labcoat_200x200.png', this)">Lab Coat</button>
+                        <button type="button" class="locker-btn" data-file="suit_200x200.png" onclick="setAvatarItem('top', 'suit_200x200.png', this)">Suit</button>
+                        <button type="button" class="locker-btn" data-file="" onclick="setAvatarItem('top', '', this)">None</button>
+                    </div>
+                    <div class="spy-font" style="color: var(--gold); font-size: 0.8rem; margin-bottom: 5px;">GEAR:</div>
+                    <div class="png-locker-row locker-row" data-layer="acc">
+                        <button type="button" class="locker-btn" data-file="glasses_png_200x200.png" onclick="setAvatarItem('acc', 'glasses_png_200x200.png', this)">Glasses</button>
+                        <button type="button" class="locker-btn" data-file="goggles_200x200.png" onclick="setAvatarItem('acc', 'goggles_200x200.png', this)">Goggles</button>
+                        <button type="button" class="locker-btn" data-file="monacle_200x200.png" onclick="setAvatarItem('acc', 'monacle_200x200.png', this)">Monocle</button>
+                        <button type="button" class="locker-btn" data-file="" onclick="setAvatarItem('acc', '', this)">None</button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -904,7 +948,6 @@
     </div>
     <script src="hall-of-fame.js"></script>
     <script src="hq-progress.js"></script>
-    <script src="avatar-gear.js"></script>
     <script>
         let agentName = "";
         let authMode = 'login';
@@ -914,6 +957,34 @@
             top: "sweatshirt.png",
             acc: "glasses_png_200x200.png"
         };
+
+        function normalizeAvatar(layers) {
+            const next = {
+                base: "boy_200x200.png",
+                top: "sweatshirt.png",
+                acc: "glasses_png_200x200.png"
+            };
+            if (!layers || typeof layers !== "object") return next;
+            if (layers.base === "girl_200x200.png" || layers.base === "pilot" || layers.base === "reef") {
+                next.base = "girl_200x200.png";
+            } else if (layers.base === "boy_200x200.png" || layers.base === "scout" || layers.base === "nova" || !layers.base) {
+                next.base = "boy_200x200.png";
+            } else if (String(layers.base).indexOf(".png") !== -1) {
+                next.base = layers.base;
+            }
+            if (layers.top === "" || layers.outfit === "plain-shirt") next.top = "";
+            else if (layers.top === "jacket_200x200.png" || layers.outfit === "spy-coat" || layers.outfit === "emt-jacket") next.top = "jacket_200x200.png";
+            else if (layers.top === "labcoat_200x200.png" || layers.outfit === "lab-coat") next.top = "labcoat_200x200.png";
+            else if (layers.top === "suit_200x200.png" || layers.outfit === "field-vest") next.top = "suit_200x200.png";
+            else if (layers.top === "sweatshirt.png" || layers.outfit === "hoodie" || !layers.top) next.top = layers.top === "" ? "" : "sweatshirt.png";
+            else if (String(layers.top || "").indexOf(".png") !== -1) next.top = layers.top;
+            if (layers.acc === "" || layers.glasses === "no-glasses") next.acc = "";
+            else if (layers.acc === "goggles_200x200.png" || layers.glasses === "goggles") next.acc = "goggles_200x200.png";
+            else if (layers.acc === "monacle_200x200.png" || layers.glasses === "monocle") next.acc = "monacle_200x200.png";
+            else if (layers.acc === "glasses_png_200x200.png" || layers.glasses === "round-glasses" || layers.glasses === "star-shades" || !layers.acc) next.acc = "glasses_png_200x200.png";
+            else if (String(layers.acc || "").indexOf(".png") !== -1) next.acc = layers.acc;
+            return next;
+        }
         let xpPoints = 0;
         let xpEarned = 0;
         let gearSeen = null;
@@ -1047,8 +1118,11 @@
             const gearBoard = document.getElementById('gear-board');
             if (gearBoard) {
                 gearBoard.addEventListener('click', (event) => {
-                    const btn = event.target.closest('[data-gear]');
-                    if (btn) equipGear(btn.getAttribute('data-gear'));
+                    const btn = event.target.closest('.locker-btn');
+                    if (!btn) return;
+                    const row = btn.closest('.locker-row');
+                    if (!row) return;
+                    setAvatarItem(row.getAttribute('data-layer'), btn.getAttribute('data-file') || '', btn);
                 });
             }
             const toastClose = document.getElementById('gear-toast-close');
@@ -1136,7 +1210,7 @@
 
         function loginUser(username, userData) {
             agentName = username;
-            avatarLayers = userData.avatarLayers || avatarLayers;
+            avatarLayers = normalizeAvatar(userData.avatarLayers || avatarLayers);
             xpPoints = userData.xp || 0;
             completedZones = userData.zones || { hq: false, warehouse: false, emotion: false, library: false };
             brainBitsClaimed = !!userData.brainBitsClaimed;
@@ -1198,6 +1272,7 @@
         }
 
         function setAvatarItem(layer, filename, btnElement) {
+            avatarLayers = normalizeAvatar(avatarLayers);
             avatarLayers[layer] = filename;
             const previewImg = document.getElementById(`preview-${layer}`);
             if (previewImg) {
@@ -1208,21 +1283,36 @@
                     previewImg.style.display = 'none';
                 }
             }
-            const parentRow = btnElement.parentElement;
-            parentRow.querySelectorAll('.locker-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
+            if (btnElement && btnElement.parentElement) {
+                const parentRow = btnElement.parentElement;
+                parentRow.querySelectorAll('.locker-btn').forEach(btn => btn.classList.remove('active'));
+                btnElement.classList.add('active');
+            }
+            if (agentName) {
+                saveProgress();
+                updateBadgeDisplay();
+            }
         }
 
         function updateBadgeDisplay() {
             document.querySelectorAll('.player-name-display').forEach(el => el.textContent = agentName);
             document.getElementById('xp-display').textContent = `${xpPoints} XP`;
+            avatarLayers = normalizeAvatar(avatarLayers);
             paintAvatar(document.getElementById('hub-avatar'), avatarLayers);
             paintAvatar(document.getElementById('locker-preview'), avatarLayers);
             const caption = document.getElementById('locker-caption');
-            if (caption && window.AvatarGear) {
-                caption.textContent = AvatarGear.isIllustrated(avatarLayers)
-                    ? AvatarGear.label(avatarLayers)
-                    : "Pick a base look to wear the new gear.";
+            if (caption) {
+                const who = avatarLayers.base === 'girl_200x200.png' ? 'Girl' : 'Boy';
+                caption.textContent = who + ' agent';
+            }
+            const badgeNote = document.getElementById('tour-badge-note');
+            if (badgeNote) {
+                let earned = false;
+                try {
+                    const db = JSON.parse(localStorage.getItem('hq_users') || '{}');
+                    earned = !!(agentName && db[agentName] && db[agentName].synapticExpressBadge);
+                } catch (e) { earned = false; }
+                badgeNote.hidden = !earned;
             }
             const showClearanceBadge = level2Unlocked || masterUnlocked;
             document.querySelectorAll('.js-clearance-badge').forEach(img => {
@@ -1346,20 +1436,17 @@
         }
 
         function paintAvatar(el, layers) {
-            if (!el || !window.AvatarGear) return;
-            if (AvatarGear.isIllustrated(layers)) {
-                el.innerHTML = AvatarGear.render(layers, { decorative: true, uid: el.id || 'av' });
-                return;
-            }
+            if (!el) return;
+            const look = normalizeAvatar(layers);
             const stack = document.createElement('div');
             stack.className = 'legacy-stack';
             [['base', 1], ['top', 2], ['acc', 3]].forEach(([key, z]) => {
-                if (!layers[key]) return;
+                if (!look[key]) return;
                 const img = document.createElement('img');
                 img.className = 'avatar-layer';
                 img.alt = '';
                 img.style.zIndex = String(z);
-                img.src = layers[key];
+                img.src = look[key];
                 stack.appendChild(img);
             });
             el.replaceChildren(stack);
@@ -1369,93 +1456,20 @@
             showScreen('screen-locker');
         }
 
-        function renderLocker(focusId) {
-            const board = document.getElementById('gear-board');
-            if (!board || !window.AvatarGear) return;
-            const state = gearState();
-            const groups = [
-                ['base', 'BASE LOOK'],
-                ['outfit', 'OUTFITS'],
-                ['pet', 'PETS'],
-                ['hat', 'HATS'],
-                ['glasses', 'GLASSES AND GOGGLES'],
-                ['badge', 'BADGES'],
-                ['bg', 'BACKGROUNDS']
-            ];
-            board.replaceChildren();
-            groups.forEach(([slot, title]) => {
-                const group = document.createElement('section');
-                group.className = 'gear-group';
-                const heading = document.createElement('h3');
-                heading.className = 'spy-font';
-                heading.textContent = title;
-                const grid = document.createElement('div');
-                grid.className = 'gear-grid';
-                AvatarGear.items.filter(item => item.slot === slot).forEach(item => {
-                    const open = AvatarGear.isUnlocked(item, state);
-                    const wearing = AvatarGear.isIllustrated(avatarLayers) && avatarLayers[slot] === item.id;
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'gear-btn' + (wearing ? ' is-on' : '') + (open ? '' : ' is-locked');
-                    btn.setAttribute('data-gear', item.id);
-                    btn.setAttribute('aria-pressed', wearing ? 'true' : 'false');
-                    if (!open) btn.setAttribute('aria-disabled', 'true');
-                    const thumb = document.createElement('span');
-                    thumb.className = 'gear-thumb';
-                    thumb.innerHTML = AvatarGear.thumb(item);
-                    const name = document.createElement('span');
-                    name.className = 'gear-name';
-                    name.textContent = item.name;
-                    const rule = document.createElement('span');
-                    rule.className = 'gear-rule';
-                    rule.textContent = wearing ? 'Wearing this' : (open ? 'Unlocked. ' + item.rule : 'Locked. ' + item.rule);
-                    btn.append(thumb, name, rule);
-                    grid.appendChild(btn);
+        function renderLocker() {
+            avatarLayers = normalizeAvatar(avatarLayers);
+            document.querySelectorAll('#gear-board .locker-row').forEach(row => {
+                const layer = row.getAttribute('data-layer');
+                row.querySelectorAll('.locker-btn').forEach(btn => {
+                    const on = (btn.getAttribute('data-file') || '') === (avatarLayers[layer] || '');
+                    btn.classList.toggle('active', on);
                 });
-                group.append(heading, grid);
-                board.appendChild(group);
             });
-            if (focusId) {
-                const again = board.querySelector('[data-gear="' + focusId + '"]');
-                if (again) again.focus();
-            }
-        }
-
-        function equipGear(id) {
-            if (!window.AvatarGear) return;
-            const item = AvatarGear.items.find(entry => entry.id === id);
-            const live = document.getElementById('gear-live');
-            if (!item) return;
-            if (!AvatarGear.isUnlocked(item, gearState())) {
-                if (live) live.textContent = item.name + ' is locked. ' + item.rule + '.';
-                return;
-            }
-            if (!AvatarGear.isIllustrated(avatarLayers)) {
-                avatarLayers = Object.assign({}, AvatarGear.defaults);
-            }
-            avatarLayers[item.slot] = item.id;
-            saveProgress();
-            updateBadgeDisplay();
-            renderLocker(item.id);
-            if (live) live.textContent = 'Wearing ' + item.name + '.';
+            paintAvatar(document.getElementById('locker-preview'), avatarLayers);
         }
 
         function checkNewGear() {
-            if (!window.AvatarGear || !agentName) return;
-            const state = gearState();
-            const unlocked = AvatarGear.items.filter(item => AvatarGear.isUnlocked(item, state));
-            const earned = unlocked.filter(item => !item.starter);
-            if (!Array.isArray(gearSeen)) {
-                gearSeen = unlocked.map(item => item.id);
-                if (!previewMode) saveProgress();
-                if (earned.length) showGearToast(earned.map(item => item.name));
-                return;
-            }
-            const fresh = earned.filter(item => gearSeen.indexOf(item.id) === -1);
-            if (!fresh.length) return;
-            fresh.forEach(item => gearSeen.push(item.id));
-            if (!previewMode) saveProgress();
-            showGearToast(fresh.map(item => item.name));
+            return;
         }
 
         function showGearToast(names) {
