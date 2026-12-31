@@ -1,0 +1,205 @@
+/* Motion for Pillar Project org pages.
+   Defaults stay fully visible. Motion classes apply only after JS runs. */
+
+html.js-motion .hero-line {
+    display: block;
+    overflow: hidden;
+}
+html.js-motion .hero-line-inner {
+    display: block;
+    opacity: 0;
+    transform: translateY(0.55em);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+}
+html.js-motion.hero-ready .hero-line-inner {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+html.js-motion.hero-ready .hero-line {
+    overflow: visible;
+}
+html.js-motion .hero-lead,
+html.js-motion .hero-actions {
+    opacity: 0;
+    transform: translateY(0.7rem);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+html.js-motion.hero-ready .hero-lead,
+html.js-motion.hero-ready .hero-actions {
+    opacity: 1;
+    transform: none;
+}
+
+html.js-motion .title-mask {
+    display: block;
+}
+html.js-motion .title-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+html.js-motion .title-word-inner {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(118%);
+    transition: opacity 0.7s ease, transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+html.js-motion .title-mask.is-in .title-word-inner {
+    opacity: 1;
+    transform: none;
+}
+html.js-motion .title-mask.is-in .title-word {
+    overflow: visible;
+}
+
+.home-hero {
+    overflow-x: hidden;
+}
+.hero-frame {
+    overflow: hidden;
+    border-radius: 0;
+}
+html.motion-photos .hero-photo {
+    transform: scale(1.14);
+    transform-origin: 50% 42%;
+    will-change: transform;
+}
+html.motion-photos .photo-drift {
+    will-change: transform;
+}
+
+html.js-motion .caption-letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.28em);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+html.js-motion.hero-ready .caption-letter {
+    opacity: 1;
+    transform: none;
+}
+
+.type-marquee {
+    overflow: hidden;
+    background: #f3f1e6;
+    border-top: 1px solid var(--sage);
+    border-bottom: 1px solid var(--sage);
+    padding: 0.35rem 0 0.45rem;
+}
+.type-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    animation: type-marquee 42s linear infinite;
+}
+.type-marquee p {
+    margin: 0;
+    padding-right: 1.4rem;
+    font-family: Fraunces, Georgia, serif;
+    font-size: clamp(2.35rem, 7.4vw, 5.1rem);
+    font-weight: 560;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    white-space: nowrap;
+}
+.type-marquee span {
+    color: var(--plum);
+    padding: 0 0.35rem;
+}
+@keyframes type-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+html.js-motion .reveal-photo {
+    clip-path: inset(16% 0 22% 0);
+    transform: translateY(2.1rem);
+    opacity: 0.28;
+    transition: clip-path 1.05s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.05s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.8s ease;
+}
+html.js-motion .reveal-photo.is-in {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+    opacity: 1;
+}
+html.motion-photos .book-cover.photo-drift.is-in {
+    transition: clip-path 1.05s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.8s ease;
+}
+html.js-motion #recent-visits img.reveal-photo {
+    clip-path: none;
+    transform: translateY(1.35rem);
+    opacity: 0;
+    transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.8s ease;
+}
+html.js-motion #recent-visits img.reveal-photo.is-in {
+    transform: none;
+    opacity: 1;
+}
+
+@media (max-width: 700px) {
+    html.js-motion .hero-line-inner,
+    html.js-motion .hero-lead,
+    html.js-motion .hero-actions {
+        transform: translateY(0.38em);
+        transition-duration: 0.6s;
+    }
+    html.js-motion .title-word-inner {
+        transform: translateY(108%);
+        transition-duration: 0.7s;
+    }
+    html.motion-photos .hero-photo {
+        transform: scale(1.08);
+    }
+    html.js-motion .reveal-photo {
+        clip-path: inset(12% 0 16% 0);
+        transform: translateY(1.35rem);
+    }
+    .type-marquee-track {
+        animation-duration: 34s;
+    }
+    html.js-motion #recent-visits img.reveal-photo {
+        transform: translateY(0.9rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js-motion .hero-line-inner,
+    html.js-motion .hero-lead,
+    html.js-motion .hero-actions,
+    html.js-motion .title-word-inner,
+    html.js-motion .reveal-photo,
+    html.js-motion #recent-visits img.reveal-photo {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+    html.motion-photos .hero-photo,
+    html.motion-photos .photo-drift,
+    html.js-motion .caption-letter {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+    }
+    .type-marquee-track {
+        animation: none !important;
+        transform: none !important;
+        width: auto;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .type-marquee p + p {
+        display: none;
+    }
+    .type-marquee p {
+        white-space: normal;
+        text-align: center;
+        padding: 0 1rem;
+    }
+}
