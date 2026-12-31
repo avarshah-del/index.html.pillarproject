@@ -1,0 +1,242 @@
+/* Calm motion for Pillar Project org pages.
+   Defaults stay fully visible. Motion classes apply only after JS runs. */
+
+html.js-motion .hero-line {
+    display: block;
+    overflow: hidden;
+}
+html.js-motion .hero-line-inner {
+    display: block;
+    opacity: 0;
+    transform: translateY(0.42em);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+html.js-motion.hero-ready .hero-line-inner {
+    opacity: 1;
+    transform: none;
+}
+html.js-motion.hero-ready .hero-line {
+    overflow: visible;
+}
+html.js-motion .hero-lead,
+html.js-motion .hero-actions {
+    opacity: 0;
+    transform: translateY(0.45rem);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+html.js-motion.hero-ready .hero-lead,
+html.js-motion.hero-ready .hero-actions {
+    opacity: 1;
+    transform: none;
+}
+
+html.js-motion .title-mask {
+    overflow: hidden;
+}
+html.js-motion .title-mask-inner {
+    display: block;
+    opacity: 0;
+    transform: translateY(108%);
+    transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+html.js-motion .title-mask.is-in .title-mask-inner {
+    opacity: 1;
+    transform: none;
+}
+html.js-motion .title-mask.is-in {
+    overflow: visible;
+}
+
+.hero-frame {
+    overflow: hidden;
+    border-radius: 1rem;
+}
+html.motion-photos .hero-photo {
+    transform: scale(1.001);
+    transform-origin: 50% 45%;
+    animation: hero-slow-zoom 28s ease-in-out infinite alternate;
+}
+@keyframes hero-slow-zoom {
+    from { transform: scale(1.001); }
+    to { transform: scale(1.045); }
+}
+html.motion-breathe body.home .home-hero h1 {
+    transform-origin: left center;
+    animation: type-breathe 12s ease-in-out infinite;
+}
+html.motion-breathe body.home .section h2,
+html.motion-breathe body.home .book-band h2 {
+    transform-origin: left center;
+    animation: type-breathe 14s ease-in-out infinite;
+}
+@keyframes type-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.012); }
+}
+html.js-motion .caption-letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.18em);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+html.js-motion.hero-ready .caption-letter {
+    opacity: 1;
+    transform: none;
+}
+#recent-visits.visits-bleed {
+    padding-left: 0;
+    padding-right: 0;
+}
+#recent-visits.visits-bleed .wrap {
+    max-width: none;
+}
+#recent-visits.visits-bleed .kicker,
+#recent-visits.visits-bleed h2,
+#recent-visits.visits-bleed .lede,
+#recent-visits.visits-bleed .visits-controls,
+#recent-visits.visits-bleed .visit-caption {
+    max-width: 68rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+#recent-visits.visits-bleed .visits-stage {
+    border-radius: 0;
+}
+html.motion-photos .photo-drift {
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+}
+html.js-motion .title-mask {
+    display: block;
+}
+
+.visits-slideshow {
+    position: relative;
+}
+.visits-stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.9rem;
+    background: rgba(170, 173, 149, 0.18);
+    min-height: 16rem;
+}
+.visits-stage figure {
+    margin: 0;
+    position: absolute;
+    inset: 0 0 auto 0;
+    opacity: 0;
+    transition: opacity 1.15s ease;
+    pointer-events: none;
+}
+.visits-stage figure.is-active {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+}
+.visits-stage img {
+    width: 100%;
+    height: min(34rem, 68vw);
+    max-height: 34rem;
+    object-fit: cover;
+    object-position: center 32%;
+    background: #efece3;
+    border-radius: 0;
+    display: block;
+}
+.visits-stage .visit-caption {
+    margin: 0.55rem 0 0;
+}
+.visits-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+}
+.visits-nav {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--plum);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--plum);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.visits-nav:hover { background: var(--lilac); }
+.visits-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.45rem;
+    flex: 1;
+}
+.visits-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    padding: 0;
+    border: 1.5px solid var(--olive);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+}
+.visits-dot[aria-current="true"] {
+    background: var(--plum);
+    border-color: var(--plum);
+}
+
+@media (max-width: 700px) {
+    html.js-motion .hero-line-inner,
+    html.js-motion .hero-lead,
+    html.js-motion .hero-actions {
+        transform: translateY(0.22em);
+        transition-duration: 0.5s;
+    }
+    html.js-motion .title-mask-inner {
+        transform: translateY(70%);
+        transition-duration: 0.5s;
+    }
+    html.motion-photos .hero-photo {
+        animation: none;
+        transform: none;
+    }
+    html.motion-photos .photo-drift {
+        transform: none !important;
+        will-change: auto;
+    }
+    html.motion-breathe body.home .home-hero h1,
+    html.motion-breathe body.home .section h2,
+    html.motion-breathe body.home .book-band h2 {
+        animation-duration: 16s;
+    }
+    .visits-stage img {
+        height: 18.5rem;
+        max-height: 18.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js-motion .hero-line-inner,
+    html.js-motion .hero-lead,
+    html.js-motion .hero-actions,
+    html.js-motion .title-mask-inner,
+    .visits-stage figure {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+    html.motion-photos .hero-photo,
+    html.motion-photos .photo-drift,
+    html.motion-breathe body.home .home-hero h1,
+    html.motion-breathe body.home .section h2,
+    html.motion-breathe body.home .book-band h2,
+    html.js-motion .caption-letter {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+    }
+}
