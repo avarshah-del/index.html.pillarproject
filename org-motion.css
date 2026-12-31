@@ -1,4 +1,4 @@
-/* Calm motion for Pillar Project org pages.
+/* Motion for Pillar Project org pages.
    Defaults stay fully visible. Motion classes apply only after JS runs. */
 
 html.js-motion .hero-line {
@@ -8,12 +8,13 @@ html.js-motion .hero-line {
 html.js-motion .hero-line-inner {
     display: block;
     opacity: 0;
-    transform: translateY(0.42em);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transform: translateY(0.55em);
+    transition: opacity 0.75s ease, transform 0.75s ease;
 }
 html.js-motion.hero-ready .hero-line-inner {
     opacity: 1;
     transform: none;
+    transition: none;
 }
 html.js-motion.hero-ready .hero-line {
     overflow: visible;
@@ -21,7 +22,7 @@ html.js-motion.hero-ready .hero-line {
 html.js-motion .hero-lead,
 html.js-motion .hero-actions {
     opacity: 0;
-    transform: translateY(0.45rem);
+    transform: translateY(0.7rem);
     transition: opacity 0.7s ease, transform 0.7s ease;
 }
 html.js-motion.hero-ready .hero-lead,
@@ -31,58 +32,104 @@ html.js-motion.hero-ready .hero-actions {
 }
 
 html.js-motion .title-mask {
-    overflow: hidden;
-}
-html.js-motion .title-mask-inner {
     display: block;
-    opacity: 0;
-    transform: translateY(108%);
-    transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-html.js-motion .title-mask.is-in .title-mask-inner {
+html.js-motion .title-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+html.js-motion .title-word-inner {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(118%);
+    transition: opacity 0.7s ease, transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+html.js-motion .title-mask.is-in .title-word-inner {
     opacity: 1;
     transform: none;
 }
-html.js-motion .title-mask.is-in {
+html.js-motion .title-mask.is-in .title-word {
     overflow: visible;
 }
 
+.home-hero {
+    overflow-x: hidden;
+}
 .hero-frame {
     overflow: hidden;
-    border-radius: 1rem;
+    border-radius: 0;
 }
 html.motion-photos .hero-photo {
-    transform: scale(1.001);
-    transform-origin: 50% 45%;
-    animation: hero-slow-zoom 28s ease-in-out infinite alternate;
+    transform: scale(1.14);
+    transform-origin: 50% 42%;
+    will-change: transform;
 }
-@keyframes hero-slow-zoom {
-    from { transform: scale(1.001); }
-    to { transform: scale(1.045); }
+html.motion-photos .photo-drift {
+    will-change: transform;
 }
-html.motion-breathe body.home .home-hero h1 {
-    transform-origin: left center;
-    animation: type-breathe 12s ease-in-out infinite;
-}
-html.motion-breathe body.home .section h2,
-html.motion-breathe body.home .book-band h2 {
-    transform-origin: left center;
-    animation: type-breathe 14s ease-in-out infinite;
-}
-@keyframes type-breathe {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.012); }
-}
+
 html.js-motion .caption-letter {
     display: inline-block;
     opacity: 0;
-    transform: translateY(0.18em);
+    transform: translateY(0.28em);
     transition: opacity 0.45s ease, transform 0.45s ease;
 }
 html.js-motion.hero-ready .caption-letter {
     opacity: 1;
     transform: none;
 }
+
+.type-marquee {
+    overflow: hidden;
+    background: #f3f1e6;
+    border-top: 1px solid var(--sage);
+    border-bottom: 1px solid var(--sage);
+    padding: 0.35rem 0 0.45rem;
+}
+.type-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    animation: type-marquee 42s linear infinite;
+}
+.type-marquee p {
+    margin: 0;
+    padding-right: 1.4rem;
+    font-family: Fraunces, Georgia, serif;
+    font-size: clamp(2.35rem, 7.4vw, 5.1rem);
+    font-weight: 560;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    white-space: nowrap;
+}
+.type-marquee span {
+    color: var(--plum);
+    padding: 0 0.35rem;
+}
+@keyframes type-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+html.js-motion .reveal-photo {
+    clip-path: inset(16% 0 22% 0);
+    transform: translateY(2.1rem);
+    opacity: 0.28;
+    transition: clip-path 1.05s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.05s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.8s ease;
+}
+html.js-motion .reveal-photo.is-in {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+    opacity: 1;
+}
+html.motion-photos .book-cover.photo-drift.is-in {
+    transition: clip-path 1.05s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.8s ease;
+}
+
 #recent-visits.visits-bleed {
     padding-left: 0;
     padding-right: 0;
@@ -104,13 +151,6 @@ html.js-motion.hero-ready .caption-letter {
 #recent-visits.visits-bleed .visits-stage {
     border-radius: 0;
 }
-html.motion-photos .photo-drift {
-    will-change: transform;
-    transform: translate3d(0, 0, 0);
-}
-html.js-motion .title-mask {
-    display: block;
-}
 
 .visits-slideshow {
     position: relative;
@@ -119,13 +159,17 @@ html.js-motion .title-mask {
     position: relative;
     overflow: hidden;
     border-radius: 0.9rem;
-    background: rgba(170, 173, 149, 0.18);
+    background: rgba(170, 173, 149, 0.22);
     min-height: 16rem;
 }
 .visits-stage figure {
     margin: 0;
     position: absolute;
-    inset: 0 0 auto 0;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     opacity: 0;
     transition: opacity 1.15s ease;
     pointer-events: none;
@@ -137,16 +181,22 @@ html.js-motion .title-mask {
 }
 .visits-stage img {
     width: 100%;
-    height: min(34rem, 68vw);
-    max-height: 34rem;
-    object-fit: cover;
-    object-position: center 32%;
-    background: #efece3;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
     border-radius: 0;
     display: block;
 }
+.visits-stage img.is-portrait {
+    width: auto;
+    max-height: min(38rem, 78vh);
+}
 .visits-stage .visit-caption {
-    margin: 0.55rem 0 0;
+    margin: 0.55rem 0 0.85rem;
+    width: 100%;
+    box-sizing: border-box;
 }
 .visits-controls {
     display: flex;
@@ -191,29 +241,25 @@ html.js-motion .title-mask {
     html.js-motion .hero-line-inner,
     html.js-motion .hero-lead,
     html.js-motion .hero-actions {
-        transform: translateY(0.22em);
-        transition-duration: 0.5s;
+        transform: translateY(0.38em);
+        transition-duration: 0.6s;
     }
-    html.js-motion .title-mask-inner {
-        transform: translateY(70%);
-        transition-duration: 0.5s;
+    html.js-motion .title-word-inner {
+        transform: translateY(108%);
+        transition-duration: 0.7s;
     }
     html.motion-photos .hero-photo {
-        animation: none;
-        transform: none;
+        transform: scale(1.08);
     }
-    html.motion-photos .photo-drift {
-        transform: none !important;
-        will-change: auto;
+    html.js-motion .reveal-photo {
+        clip-path: inset(12% 0 16% 0);
+        transform: translateY(1.35rem);
     }
-    html.motion-breathe body.home .home-hero h1,
-    html.motion-breathe body.home .section h2,
-    html.motion-breathe body.home .book-band h2 {
-        animation-duration: 16s;
+    .type-marquee-track {
+        animation-duration: 34s;
     }
-    .visits-stage img {
-        height: 18.5rem;
-        max-height: 18.5rem;
+    .visits-stage img.is-portrait {
+        max-height: min(32rem, 72vh);
     }
 }
 
@@ -221,22 +267,36 @@ html.js-motion .title-mask {
     html.js-motion .hero-line-inner,
     html.js-motion .hero-lead,
     html.js-motion .hero-actions,
-    html.js-motion .title-mask-inner,
+    html.js-motion .title-word-inner,
+    html.js-motion .reveal-photo,
     .visits-stage figure {
         opacity: 1 !important;
         transform: none !important;
+        clip-path: none !important;
         transition: none !important;
         animation: none !important;
     }
     html.motion-photos .hero-photo,
     html.motion-photos .photo-drift,
-    html.motion-breathe body.home .home-hero h1,
-    html.motion-breathe body.home .section h2,
-    html.motion-breathe body.home .book-band h2,
     html.js-motion .caption-letter {
         animation: none !important;
         transform: none !important;
         opacity: 1 !important;
         transition: none !important;
+    }
+    .type-marquee-track {
+        animation: none !important;
+        transform: none !important;
+        width: auto;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .type-marquee p + p {
+        display: none;
+    }
+    .type-marquee p {
+        white-space: normal;
+        text-align: center;
+        padding: 0 1rem;
     }
 }

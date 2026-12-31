@@ -27,5 +27,5 @@
             loadBrain();
         });
     }, { rootMargin: "120px 0px" });
-    observer.observe(mount);
+    observer.observe(mount.closest(".brain-scanner") || mount);
 })();

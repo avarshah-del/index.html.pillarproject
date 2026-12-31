@@ -80,7 +80,7 @@
             display: flex; justify-content: space-between; align-items: center; 
             padding: 80px 50px; min-height: 60vh; 
         }
-        .hero-content { max-width: 48%; }
+        .hero-content { max-width: 44%; }
         .typewriter { 
             font-size: 3.2rem; color: #FFD700; 
             text-shadow: 0 0 15px rgba(255, 215, 0, 0.4); 
@@ -109,29 +109,121 @@
         .hero-image { width: 38%; text-align: center; }
         .hero-visuals {
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: flex-end;
-            gap: 0.85rem;
-            width: 48%;
+            gap: 1.15rem;
+            width: 52%;
         }
-        .hero-visuals .hero-image { width: min(100%, 17.5rem); }
-        .brain-stipple {
-            position: relative;
+        .hero-visuals .hero-image { width: min(100%, 16.5rem); }
+        .brain-scanner {
             flex: none;
-            width: 13.25rem;
-            height: 13.25rem;
+            width: 16.75rem;
+            padding: 0.7rem 0.7rem 0.85rem;
+            background:
+                linear-gradient(180deg, rgba(11, 26, 42, 0.92), rgba(5, 11, 20, 0.96));
+            border: 1px solid rgba(102, 252, 241, 0.55);
+            box-shadow:
+                0 0 0 1px rgba(255, 215, 0, 0.18),
+                0 0 28px rgba(102, 252, 241, 0.18),
+                0 18px 28px rgba(0, 0, 0, 0.45);
+        }
+        .brain-scanner-label {
+            margin: 0 0 0.45rem;
+            color: #FFD700;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-align: left;
+        }
+        .brain-scanner-screen {
+            position: relative;
+            height: 15.4rem;
+            overflow: hidden;
+            background-color: #07111c;
+            background-image:
+                linear-gradient(rgba(102, 252, 241, 0.09) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(102, 252, 241, 0.09) 1px, transparent 1px);
+            background-size: 18px 18px;
+            border: 1px solid rgba(102, 252, 241, 0.28);
+        }
+        .brain-scanner-screen::before {
+            content: "";
+            position: absolute;
+            top: 0.4rem;
+            left: 0.4rem;
+            width: 1.05rem;
+            height: 1.05rem;
+            z-index: 3;
+            pointer-events: none;
+            border-top: 2px solid #66FCF1;
+            border-left: 2px solid #66FCF1;
+        }
+        .brain-scanner-corner {
+            position: absolute;
+            width: 1.05rem;
+            height: 1.05rem;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .brain-scanner-corner.tr {
+            top: 0.4rem;
+            right: 0.4rem;
+            border-top: 2px solid #FFD700;
+            border-right: 2px solid #FFD700;
+        }
+        .brain-scanner-corner.bl {
+            bottom: 0.4rem;
+            left: 0.4rem;
+            border-bottom: 2px solid #FFD700;
+            border-left: 2px solid #FFD700;
+        }
+        .brain-scanner-corner.br {
+            bottom: 0.4rem;
+            right: 0.4rem;
+            border-bottom: 2px solid #66FCF1;
+            border-right: 2px solid #66FCF1;
+        }
+        .brain-scanner-scan {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(90deg, transparent, #66FCF1, #FFD700, #66FCF1, transparent);
+            box-shadow: 0 0 12px rgba(102, 252, 241, 0.7);
+            animation: brain-scan 5.6s linear infinite;
+        }
+        @keyframes brain-scan {
+            0% { top: 6%; opacity: 0.2; }
+            12% { opacity: 0.95; }
+            88% { opacity: 0.95; }
+            100% { top: 92%; opacity: 0.2; }
+        }
+        .brain-scanner-base {
+            height: 0.7rem;
+            margin: 0.15rem 1.4rem 0;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(102, 252, 241, 0.55), rgba(255, 215, 0, 0.12) 46%, transparent 72%);
+            filter: blur(0.5px);
+        }
+        .brain-stipple {
+            position: absolute;
+            inset: 0.7rem 0.55rem 1.15rem;
         }
         .brain-stipple canvas,
         .brain-stipple-still {
             display: block;
             width: 100%;
             height: 100%;
+            object-fit: contain;
         }
         .brain-stipple canvas[hidden] { display: none; }
         .brain-stipple.is-live .brain-stipple-still { display: none; }
         @media (prefers-reduced-motion: reduce) {
             .brain-stipple canvas { display: none !important; }
             .brain-stipple .brain-stipple-still { display: block !important; }
+            .brain-scanner-scan { animation: none; top: 48%; opacity: 0.55; }
         }
         .book-cover-img { max-width: 100%; height: auto; border-radius: 10px; border: 2px solid #66FCF1; box-shadow: 0 0 25px rgba(102, 252, 241, 0.3); }
         .book-credit { color: #e8e8e8; font-family: 'Poppins', sans-serif; font-size: 0.95rem; line-height: 1.45; margin: 14px auto 0; max-width: 22rem; text-align: center; }
@@ -233,11 +325,13 @@
             .hero-visuals {
                 width: 100%;
                 flex-direction: column;
+                align-items: center;
                 justify-content: center;
                 margin-top: 18px;
             }
             .hero-visuals .hero-image { width: min(260px, 78%); margin: 0 auto; }
-            .brain-stipple { width: 11rem; height: 11rem; margin: 0 auto; }
+            .brain-scanner { width: min(100%, 20.5rem); }
+            .brain-scanner-screen { height: 14.2rem; }
             .hero-image { width: min(260px, 78%); margin: 22px auto 0; }
             .typewriter { display: block; max-width: 100%; font-size: 1.65rem; min-height: 0; line-height: 1.25; overflow-wrap: normal; }
             .hero-sub { font-size: 1rem; margin: 0 auto 22px; max-width: 34rem; }
@@ -546,9 +640,19 @@
             <a href="mission-packet.pdf" download="Pillar-Mission-Packet.pdf" class="cta-btn btn-cyan">DOWNLOAD MISSION PACKET</a>
         </div>
         <div class="hero-visuals">
-            <div id="brain-stipple" class="brain-stipple">
-                <img class="brain-stipple-still" src="images/brain-stipple-still.svg" alt="A still glowing dotted brain" width="240" height="240">
-                <canvas hidden></canvas>
+            <div class="brain-scanner">
+                <p class="brain-scanner-label">BRAIN SCAN // LIVE</p>
+                <div class="brain-scanner-screen">
+                    <span class="brain-scanner-corner tr" aria-hidden="true"></span>
+                    <span class="brain-scanner-corner bl" aria-hidden="true"></span>
+                    <span class="brain-scanner-corner br" aria-hidden="true"></span>
+                    <span class="brain-scanner-scan" aria-hidden="true"></span>
+                    <div id="brain-stipple" class="brain-stipple">
+                        <img class="brain-stipple-still" src="images/brain-stipple-still.svg" alt="A still glowing dotted brain" width="240" height="240">
+                        <canvas hidden></canvas>
+                    </div>
+                </div>
+                <div class="brain-scanner-base" aria-hidden="true"></div>
             </div>
             <div class="hero-image">
                 <img src="titlenew.jpg" alt="Case Alzheimer's book cover, illustrated by Carlie Cohen" class="book-cover-img">

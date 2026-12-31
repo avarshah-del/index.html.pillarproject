@@ -74,12 +74,13 @@
 
     function resize() {
         var rect = mount.getBoundingClientRect();
-        var size = Math.max(140, Math.round(Math.min(rect.width, rect.height) || 220));
+        var w = Math.max(140, Math.round(rect.width || 220));
+        var h = Math.max(140, Math.round(rect.height || 220));
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(size * dpr);
-        canvas.height = Math.round(size * dpr);
-        canvas.style.width = size + "px";
-        canvas.style.height = size + "px";
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         draw();
     }
@@ -116,7 +117,7 @@
         var sy = Math.sin(yaw);
         var cp = Math.cos(pitch);
         var sp = Math.sin(pitch);
-        var scale = Math.min(w, h) * 1.22;
+        var scale = Math.min(w, h) * 1.28;
         var cx = w * 0.5;
         var cy0 = h * 0.5;
         var drawn = [];
@@ -169,11 +170,12 @@
 
     function onPointer(event) {
         if (reduceMotion || phoneMq.matches) return;
-        var rect = mount.getBoundingClientRect();
+        var track = mount.closest(".brain-scanner") || mount;
+        var rect = track.getBoundingClientRect();
         var nx = ((event.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
         var ny = ((event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
-        targetYaw = 0.18 + nx * 0.7;
-        targetPitch = -0.06 + ny * 0.36;
+        targetYaw = 0.18 + nx * 0.78;
+        targetPitch = -0.06 + ny * 0.4;
     }
 
     function onTilt(event) {
