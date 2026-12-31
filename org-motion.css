@@ -129,112 +129,15 @@ html.js-motion .reveal-photo.is-in {
 html.motion-photos .book-cover.photo-drift.is-in {
     transition: clip-path 1.05s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.8s ease;
 }
-
-#recent-visits.visits-bleed {
-    padding-left: 0;
-    padding-right: 0;
-}
-#recent-visits.visits-bleed .wrap {
-    max-width: none;
-}
-#recent-visits.visits-bleed .kicker,
-#recent-visits.visits-bleed h2,
-#recent-visits.visits-bleed .lede,
-#recent-visits.visits-bleed .visits-controls,
-#recent-visits.visits-bleed .visit-caption {
-    max-width: 68rem;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
-}
-#recent-visits.visits-bleed .visits-stage {
-    border-radius: 0;
-}
-
-.visits-slideshow {
-    position: relative;
-}
-.visits-stage {
-    position: relative;
-    overflow: hidden;
-    border-radius: 0.9rem;
-    background: rgba(170, 173, 149, 0.22);
-    min-height: 16rem;
-}
-.visits-stage figure {
-    margin: 0;
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+html.js-motion #recent-visits img.reveal-photo {
+    clip-path: none;
+    transform: translateY(1.35rem);
     opacity: 0;
-    transition: opacity 1.15s ease;
-    pointer-events: none;
+    transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.8s ease;
 }
-.visits-stage figure.is-active {
-    position: relative;
+html.js-motion #recent-visits img.reveal-photo.is-in {
+    transform: none;
     opacity: 1;
-    pointer-events: auto;
-}
-.visits-stage img {
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    object-fit: contain;
-    object-position: center;
-    background: transparent;
-    border-radius: 0;
-    display: block;
-}
-.visits-stage img.is-portrait {
-    width: auto;
-    max-height: min(38rem, 78vh);
-}
-.visits-stage .visit-caption {
-    margin: 0.55rem 0 0.85rem;
-    width: 100%;
-    box-sizing: border-box;
-}
-.visits-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: 0.85rem;
-}
-.visits-nav {
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1.5px solid var(--plum);
-    border-radius: 999px;
-    background: var(--paper);
-    color: var(--plum);
-    font-size: 1.25rem;
-    line-height: 1;
-    cursor: pointer;
-}
-.visits-nav:hover { background: var(--lilac); }
-.visits-dots {
-    display: flex;
-    justify-content: center;
-    gap: 0.45rem;
-    flex: 1;
-}
-.visits-dot {
-    width: 0.7rem;
-    height: 0.7rem;
-    padding: 0;
-    border: 1.5px solid var(--olive);
-    border-radius: 999px;
-    background: transparent;
-    cursor: pointer;
-}
-.visits-dot[aria-current="true"] {
-    background: var(--plum);
-    border-color: var(--plum);
 }
 
 @media (max-width: 700px) {
@@ -258,8 +161,8 @@ html.motion-photos .book-cover.photo-drift.is-in {
     .type-marquee-track {
         animation-duration: 34s;
     }
-    .visits-stage img.is-portrait {
-        max-height: min(32rem, 72vh);
+    html.js-motion #recent-visits img.reveal-photo {
+        transform: translateY(0.9rem);
     }
 }
 
@@ -269,7 +172,7 @@ html.motion-photos .book-cover.photo-drift.is-in {
     html.js-motion .hero-actions,
     html.js-motion .title-word-inner,
     html.js-motion .reveal-photo,
-    .visits-stage figure {
+    html.js-motion #recent-visits img.reveal-photo {
         opacity: 1 !important;
         transform: none !important;
         clip-path: none !important;

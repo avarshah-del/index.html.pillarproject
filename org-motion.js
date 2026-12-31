@@ -269,154 +269,6 @@
         update();
     }
 
-    function setupSlideshow() {
-        var section = document.getElementById("recent-visits");
-        if (!section || reduceMotion) return;
-        var wrap = section.querySelector(".wrap");
-        var wide = section.querySelector(".visits-wide");
-        var row = section.querySelector(".visits-row");
-        if (!wrap || !wide || !row) return;
-
-        var figures = [wide].concat(Array.prototype.slice.call(row.querySelectorAll("figure")));
-        if (figures.length < 2) return;
-
-        var slideshow = document.createElement("div");
-        slideshow.className = "visits-slideshow";
-        slideshow.setAttribute("role", "region");
-        slideshow.setAttribute("aria-roledescription", "carousel");
-        slideshow.setAttribute("aria-label", "Recent visits");
-
-        var stage = document.createElement("div");
-        stage.className = "visits-stage";
-        stage.setAttribute("aria-live", "polite");
-
-        figures.forEach(function (figure, index) {
-            var slideImg = figure.querySelector("img");
-            function markShape() {
-                if (!slideImg || !slideImg.naturalWidth) return;
-                slideImg.classList.toggle("is-portrait", slideImg.naturalHeight >= slideImg.naturalWidth);
-            }
-            markShape();
-            if (slideImg) slideImg.addEventListener("load", markShape);
-            figure.classList.add("visit-slide");
-            figure.setAttribute("aria-hidden", index === 0 ? "false" : "true");
-            if (index === 0) figure.classList.add("is-active");
-            stage.appendChild(figure);
-        });
-
-        var controls = document.createElement("div");
-        controls.className = "visits-controls";
-
-        var prev = document.createElement("button");
-        prev.type = "button";
-        prev.className = "visits-nav visits-prev";
-        prev.setAttribute("aria-label", "Previous visit photo");
-        prev.textContent = "‹";
-
-        var next = document.createElement("button");
-        next.type = "button";
-        next.className = "visits-nav visits-next";
-        next.setAttribute("aria-label", "Next visit photo");
-        next.textContent = "›";
-
-        var dots = document.createElement("div");
-        dots.className = "visits-dots";
-        dots.setAttribute("role", "tablist");
-        dots.setAttribute("aria-label", "Visit photos");
-
-        figures.forEach(function (figure, index) {
-            var img = figure.querySelector("img");
-            var dot = document.createElement("button");
-            dot.type = "button";
-            dot.className = "visits-dot";
-            dot.setAttribute("aria-label", img ? img.alt : "Visit photo " + (index + 1));
-            dot.setAttribute("aria-current", index === 0 ? "true" : "false");
-            dots.appendChild(dot);
-        });
-
-        controls.appendChild(prev);
-        controls.appendChild(dots);
-        controls.appendChild(next);
-        slideshow.appendChild(stage);
-        slideshow.appendChild(controls);
-        wrap.appendChild(slideshow);
-        if (row.parentNode) row.parentNode.removeChild(row);
-        section.classList.add("visits-bleed");
-
-        var index = 0;
-        var timer = null;
-        var paused = false;
-        var delay = phoneMq.matches ? 7200 : 6400;
-
-        function show(nextIndex) {
-            index = (nextIndex + figures.length) % figures.length;
-            figures.forEach(function (figure, i) {
-                var active = i === index;
-                figure.classList.toggle("is-active", active);
-                figure.setAttribute("aria-hidden", active ? "false" : "true");
-            });
-            Array.prototype.forEach.call(dots.children, function (dot, i) {
-                dot.setAttribute("aria-current", i === index ? "true" : "false");
-            });
-        }
-
-        function stop() {
-            if (timer) {
-                clearInterval(timer);
-                timer = null;
-            }
-        }
-
-        function start() {
-            stop();
-            if (paused || reduceMq.matches || document.hidden) return;
-            timer = setInterval(function () { show(index + 1); }, delay);
-        }
-
-        prev.addEventListener("click", function () { show(index - 1); start(); });
-        next.addEventListener("click", function () { show(index + 1); start(); });
-        Array.prototype.forEach.call(dots.children, function (dot, i) {
-            dot.addEventListener("click", function () { show(i); start(); });
-        });
-
-        slideshow.addEventListener("mouseenter", function () { paused = true; stop(); });
-        slideshow.addEventListener("mouseleave", function () { paused = false; start(); });
-        slideshow.addEventListener("focusin", function () { paused = true; stop(); });
-        slideshow.addEventListener("focusout", function (event) {
-            if (!slideshow.contains(event.relatedTarget)) {
-                paused = false;
-                start();
-            }
-        });
-        slideshow.addEventListener("keydown", function (event) {
-            if (event.key === "ArrowLeft") { show(index - 1); start(); }
-            if (event.key === "ArrowRight") { show(index + 1); start(); }
-        });
-
-        var touchX = null;
-        stage.addEventListener("touchstart", function (event) {
-            if (!event.changedTouches.length) return;
-            touchX = event.changedTouches[0].clientX;
-            paused = true;
-            stop();
-        }, { passive: true });
-        stage.addEventListener("touchend", function (event) {
-            if (touchX === null || !event.changedTouches.length) return;
-            var dx = event.changedTouches[0].clientX - touchX;
-            touchX = null;
-            if (Math.abs(dx) > 36) show(index + (dx < 0 ? 1 : -1));
-            paused = false;
-            start();
-        });
-
-        document.addEventListener("visibilitychange", function () {
-            if (document.hidden) stop();
-            else start();
-        });
-
-        start();
-    }
-
     ready(function () {
         if (!document.body.classList.contains("org")) return;
         if (reduceMotion) return;
@@ -427,13 +279,11 @@
             playHero();
             setupTitles();
             setupPhotoReveals();
-            setupSlideshow();
             setupScrollMotion();
         }).catch(function () {
             playHero();
             setupTitles();
             setupPhotoReveals();
-            setupSlideshow();
             setupScrollMotion();
         });
     });
